@@ -7,6 +7,72 @@ Format: `## [version] — YYYY-MM-DD`, then Added / Changed / Fixed / Known issu
 
 ---
 
+## [0.2.0] — 2026-07-27 — meaning, tafsir and reciters
+
+The meaning module, which the previous versions did not have at all. Prompted by a fair
+piece of pushback: other Quran apps have solved these problems, and several things I had
+deferred turned out to be reachable with open data.
+
+### Added — the Meaning study screen (`app/ayah/[id].tsx`)
+
+Long-press any ayah → **Study this ayah**. One ayah taken apart three ways:
+
+- **Word by word** — an RTL grid of every word with its root beneath it. Tap a word for
+  its root, lemma, grammar, and *every other place that root appears in the Qur'an*,
+  each one tappable. That cross-reference is the thing a plain reader cannot give you.
+- **Grammar** — every word's part of speech and features, in plain English.
+- **Tafsir** — classical commentary for that ayah.
+
+### Added — tafsir
+
+- 122 tafsirs across 34 languages from [`spa5k/tafsir_api`](https://github.com/spa5k/tafsir_api).
+  English includes Ibn Kathir, Al-Jalalayn, Maarif-ul-Quran, Al-Mukhtasar, Asbab al-Nuzul.
+- Catalogue ships in `quran.db` so the picker works offline; text is fetched per surah
+  and cached forever. Filesystem access is guarded throughout — a platform without a
+  writable filesystem degrades to network-only instead of crashing the tab.
+
+### Added — reciters and audio
+
+- 13 reciters catalogued (`src/features/audio.ts`), chosen for range: murattal, a slow
+  *mu'allim* teaching pace for memorisation, mujawwad, and a Warsh riwayah.
+- Continuous surah playback that advances ayah by ayah (`useRecitation`), with the
+  playing ayah highlighted in the reader. Tap an ayah to play from there.
+- Per-surah offline download, sequential rather than parallel — EveryAyah is a free
+  community host and 286 parallel requests would be rude and rate-limited.
+- Plays with the screen off and in the background, because that is how people listen.
+
+### Fixed — a real grammar bug, found by reading the data instead of a spec
+
+The first version of `describePos` mapped the corpus tag `P` to "preposition". It isn't.
+`pos` only ever holds **N, V or P — noun, verb, or *particle***; the fine-grained
+category lives in `features` (`NEG`, `DEM`, `PRON`, `ACT_PCPL`). The screen was calling
+لَا a preposition when it is a negation.
+
+Rewritten against actual rows from the built database. Now:
+
+```
+ذَٰلِكَ        demonstrative     masculine singular · distant ("that") · addressed to you
+ٱلْكِتَٰبُ      noun              definite · masculine · nominative (the doer)
+لَا            negative particle
+فِيهِ          preposition       he / it
+لِّلْمُتَّقِينَ  active participle definite · form VIII (reflexive) · masculine plural · genitive
+```
+
+Also fixed the redundant "masculine singular · masculine" — a specific code now subsumes
+the general one it implies.
+
+### Known gap — word-by-word English gloss
+
+Still missing, and it is the one thing standing between this and a complete WBW
+experience. Not for lack of trying: QUL is blocked by the sandbox, corpus.quran.com is
+GPL, and the MIT-licensed `NoorBayan/Quranic` keeps its token-level data in a `.rar` with
+no extractor available here. Full table of what was tried in `docs/DATA.md`.
+
+The UI and pipeline are already shaped for it — the word grid renders a gloss under each
+word the moment a `gloss` column exists on `words`.
+
+---
+
 ## [0.1.2] — 2026-07-27 — first visual pass
 
 Rendered the app for the first time (web target + Playwright) rather than only checking

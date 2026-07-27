@@ -1,12 +1,10 @@
 {
   "app.tagline": "The chain reaches you.",
-
   "tab.today": "Today",
   "tab.read": "Read",
   "tab.learn": "Learn",
   "tab.review": "Review",
   "tab.you": "You",
-
   "common.continue": "Continue",
   "common.done": "Done",
   "common.cancel": "Cancel",
@@ -20,7 +18,6 @@
   "common.search": "Search",
   "common.settings": "Settings",
   "common.of": "{current} of {total}",
-
   "onboarding.welcome.title": "Read the Qur'an.\nUnderstand it.",
   "onboarding.welcome.body": "A few minutes a day. Free forever, no ads, works offline.",
   "onboarding.welcome.cta": "Get started",
@@ -39,7 +36,6 @@
   "onboarding.reminder.none": "No reminder",
   "onboarding.ready.title": "You're ready.",
   "onboarding.ready.body": "Everything works offline. Nothing you do here leaves your device.",
-
   "today.greeting": "Assalamu alaikum",
   "today.wird.label": "Today's wird",
   "today.wird.progress": "{done} of {total} ayat",
@@ -55,7 +51,6 @@
   "today.welcomeBack.title": "Welcome back",
   "today.welcomeBack.body": "Pick up where you left off. Nothing was lost.",
   "today.rukhsah.applied": "A rukhsah was used to keep your chain. {count} left this month.",
-
   "read.title": "Read",
   "read.surahs": "Surahs",
   "read.juz": "Juz",
@@ -64,7 +59,6 @@
   "read.revelation.makkah": "Makkan",
   "read.revelation.madinah": "Madinan",
   "read.searchPlaceholder": "Search surah or ayah",
-
   "reader.settings": "Reading settings",
   "reader.arabicSize": "Arabic size",
   "reader.translation": "Translation",
@@ -77,14 +71,12 @@
   "reader.makeVideo": "Make a video",
   "reader.markRead": "Mark as read",
   "reader.bismillah": "In the name of Allah, the Most Gracious, the Most Merciful",
-
   "word.title": "Word",
   "word.root": "Root",
   "word.lemma": "Lemma",
   "word.pos": "Part of speech",
   "word.tajweed": "Tajweed here",
   "word.noMorphology": "No grammar data for this word yet.",
-
   "tajweed.ghunnah": "Ghunnah",
   "tajweed.ghunnah.desc": "Hold the nasal sound for two counts.",
   "tajweed.qalqalah": "Qalqalah",
@@ -113,7 +105,6 @@
   "tajweed.idghaam_shafawi.desc": "Merge the meem into the following meem.",
   "tajweed.iqlab": "Iqlab",
   "tajweed.iqlab.desc": "Turn the noon into a meem sound before ba.",
-
   "learn.title": "Learn",
   "learn.subtitle": "Tajweed and grammar, one small step at a time.",
   "learn.unit": "Unit {number}",
@@ -128,7 +119,6 @@
   "learn.question.identify": "Which rule applies to the highlighted letters?",
   "learn.question.find": "Tap the letters where {rule} applies.",
   "learn.question.meaning": "What does this word mean?",
-
   "review.title": "Review",
   "review.subtitle": "Ayat you're memorising come back just before you'd forget them.",
   "review.due": "{count, plural, one {# ayah to review} other {# ayat to review}}",
@@ -147,7 +137,6 @@
   "review.mastery.recited": "Recited",
   "review.mastery.memorised": "Memorised",
   "review.addToMemorise": "Memorise this ayah",
-
   "you.title": "You",
   "you.progress": "Progress",
   "you.ayatRead": "{count, plural, one {# ayah read} other {# ayat read}}",
@@ -169,16 +158,34 @@
   "you.donate": "Support Sanad",
   "you.donate.body": "Sanad is free forever, with no ads. If it helps you, you can buy me a coffee — entirely optional.",
   "you.about.sanad": "A sanad is the unbroken chain of teachers through which the Qur'an reached us. This app honours that chain — it does not replace it. For an ijazah, and for correcting your recitation properly, find a qualified teacher.",
-
   "downloads.translations": "Translations",
   "downloads.reciters": "Reciters",
   "downloads.installed": "Installed",
   "downloads.download": "Download",
   "downloads.remove": "Remove",
   "downloads.size": "{size} MB",
-
   "error.generic.title": "Something went wrong",
   "error.generic.body": "Please try again.",
   "error.db.title": "Couldn't open the Qur'an database",
-  "error.db.body": "Reinstalling the app should fix this."
+  "error.db.body": "Reinstalling the app should fix this.",
+  "study.title": "Study",
+  "study.words": "Word by word",
+  "study.grammar": "Grammar",
+  "study.tafsir": "Tafsir",
+  "study.words.hint": "Tap any word for its root, its grammar, and everywhere else that root appears in the Qur'an.",
+  "study.features": "Grammar",
+  "study.rootAppears": "This root appears {count} times in the Qur'an",
+  "study.tafsir.missing": "This tafsir has no commentary for this ayah.",
+  "study.tafsir.fetching": "Fetching this surah's tafsir — this happens once, then it works offline.",
+  "study.tafsir.offlineNote": "Tafsir is an optional download. Reading, tajweed and review always work offline.",
+  "study.open": "Study this ayah",
+  "audio.play": "Play",
+  "audio.pause": "Pause",
+  "audio.reciter": "Reciter",
+  "audio.download": "Download for offline",
+  "audio.downloading": "Downloading {done} of {total}",
+  "audio.downloaded": "Available offline",
+  "audio.remove": "Remove download",
+  "tafsir.pick": "Choose a tafsir",
+  "tafsir.cached": "{count} surahs saved"
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { ScrollView, Share, View } from 'react-native';
 import { useSQLiteContext } from 'expo-sqlite';
 import * as Linking from 'expo-linking';
+import { useRouter } from 'expo-router';
 
 import { Sheet } from './Sheet';
 import { Divider, Pressable, Row, Text } from './ui';
@@ -30,6 +31,7 @@ export function AyahActionsSheet({
   const db = useSQLiteContext();
   const { c } = useTheme();
   const { t } = useT();
+  const router = useRouter();
   const [words, setWords] = useState<Word[]>([]);
   const [selected, setSelected] = useState<Word | null>(null);
   const [rootCount, setRootCount] = useState<number | null>(null);
@@ -159,6 +161,13 @@ export function AyahActionsSheet({
 
         <Divider />
 
+        <Action
+          label={t('study.open')}
+          onPress={() => {
+            onClose();
+            router.push(`/ayah/${ayah.id}`);
+          }}
+        />
         <Action label={added ? t('review.mastery.memorised') : t('review.addToMemorise')} onPress={memorise} disabled={added} />
         <Action label={t('reader.share')} onPress={share} />
         <Action label={t('reader.makeVideo')} onPress={openStudio} />

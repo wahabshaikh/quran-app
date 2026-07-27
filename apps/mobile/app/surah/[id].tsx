@@ -19,6 +19,7 @@ import { getSurah, getSurahAyat, getTajweedFor } from '../../src/db/queries';
 import type { AyahFull, SurahWithName, TajweedSpan } from '../../src/db/types';
 import { recordAyahRead } from '../../src/db/userDb';
 import { setWirdCursor } from '../../src/features/wird';
+import { useRecitation } from '../../src/features/useRecitation';
 import { arabicFontStyle } from '../../src/theme/fonts';
 
 export default function ReaderScreen() {
@@ -38,6 +39,7 @@ export default function ReaderScreen() {
     showTajweed,
     visibleTajweedRules,
     translationEdition,
+    reciterId,
   } = useSettings();
 
   const [surah, setSurah] = useState<SurahWithName | null>(null);
@@ -46,6 +48,8 @@ export default function ReaderScreen() {
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [activeRule, setActiveRule] = useState<TajweedRule | null>(null);
   const [activeAyah, setActiveAyah] = useState<AyahFull | null>(null);
+
+  const recitation = useRecitation(db, surahId, surah?.ayah_count ?? ayat.length, reciterId);
 
   useEffect(() => {
     let alive = true;
@@ -132,15 +136,28 @@ export default function ReaderScreen() {
             ) : null}
           </View>
 
-          <Pressable
-            accessibilityLabel={t('reader.settings')}
-            onPress={() => setSettingsOpen(true)}
-            style={{ minWidth: 44, alignItems: 'flex-end' }}
-          >
-            <Text variant="body" color="accent">
-              Aa
-            </Text>
-          </Pressable>
+          <Row style={{ gap: space.md }}>
+            <Pressable
+              accessibilityLabel={recitation.isPlaying ? t('audio.pause') : t('audio.play')}
+              onPress={() =>
+                recitation.isPlaying ? recitation.stop() : recitation.playAyah(recitation.current ?? 1)
+              }
+              style={{ minWidth: 44, alignItems: 'flex-end' }}
+            >
+              <Text variant="body" color="accent">
+                {recitation.isPlaying ? '❚❚' : '▶'}
+              </Text>
+            </Pressable>
+            <Pressable
+              accessibilityLabel={t('reader.settings')}
+              onPress={() => setSettingsOpen(true)}
+              style={{ minWidth: 44, alignItems: 'flex-end' }}
+            >
+              <Text variant="body" color="accent">
+                Aa
+              </Text>
+            </Pressable>
+          </Row>
         </Row>
       </View>
       <Divider />
@@ -175,8 +192,15 @@ export default function ReaderScreen() {
           <Pressable
             accessibilityLabel={`${t('word.title')} ${item.surah}:${item.ayah}`}
             haptic={false}
+            onPress={() => recitation.toggle(item.ayah)}
             onLongPress={() => setActiveAyah(item)}
-            style={{ paddingHorizontal: space.lg, paddingVertical: space.lg, minHeight: 0 }}
+            style={{
+              paddingHorizontal: space.lg,
+              paddingVertical: space.lg,
+              minHeight: 0,
+              backgroundColor:
+                recitation.current === item.ayah ? c.accentSoft : 'transparent',
+            }}
           >
             <AyahText
               text={item.text}

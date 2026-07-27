@@ -30,6 +30,46 @@ const OUT = path.join(OUT_DIR, 'quran.db');
 const QURAN_API = 'https://raw.githubusercontent.com/fawazahmed0/quran-api/1';
 const MORPHOLOGY_URL =
   'https://raw.githubusercontent.com/mustafa0x/quran-morphology/master/quran-morphology.txt';
+const TAFSIR_API = 'https://raw.githubusercontent.com/spa5k/tafsir_api/main/tafsir';
+
+/**
+ * Reciters, served by EveryAyah.com.
+ *
+ * The URL scheme is `{base}/{surah:03}{ayah:03}.mp3`, which is stable and has
+ * been for years — it is what most Quran apps use. Audio is never bundled; a
+ * surah is downloaded on demand and then plays offline forever.
+ *
+ * Chosen for range rather than length: a murattal default, a slow teaching
+ * recitation for memorisation, a mujawwad for listening, and a warsh riwayah.
+ */
+const RECITERS = [
+  { id: 'alafasy', name: 'Mishary Rashid Alafasy', style: 'Murattal', bitrate: '128kbps',
+    url: 'https://everyayah.com/data/Alafasy_128kbps' },
+  { id: 'husary', name: 'Mahmoud Khalil Al-Husary', style: 'Murattal', bitrate: '128kbps',
+    url: 'https://everyayah.com/data/Husary_128kbps' },
+  { id: 'husary_mujawwad', name: 'Mahmoud Khalil Al-Husary', style: 'Mujawwad', bitrate: '64kbps',
+    url: 'https://everyayah.com/data/Husary_Mujawwad_64kbps' },
+  { id: 'husary_muallim', name: 'Al-Husary (teaching pace)', style: "Mu'allim", bitrate: '128kbps',
+    url: 'https://everyayah.com/data/Husary_Muallim_128kbps' },
+  { id: 'minshawi', name: 'Mohamed Siddiq Al-Minshawi', style: 'Murattal', bitrate: '128kbps',
+    url: 'https://everyayah.com/data/Minshawy_Murattal_128kbps' },
+  { id: 'minshawi_mujawwad', name: 'Al-Minshawi', style: 'Mujawwad', bitrate: '64kbps',
+    url: 'https://everyayah.com/data/Minshawy_Mujawwad_64kbps' },
+  { id: 'sudais', name: 'Abdul Rahman Al-Sudais', style: 'Murattal', bitrate: '192kbps',
+    url: 'https://everyayah.com/data/Abdurrahmaan_As-Sudais_192kbps' },
+  { id: 'shatri', name: 'Abu Bakr Ash-Shatri', style: 'Murattal', bitrate: '128kbps',
+    url: 'https://everyayah.com/data/Abu_Bakr_Ash-Shaatree_128kbps' },
+  { id: 'ajamy', name: 'Ahmed ibn Ali Al-Ajamy', style: 'Murattal', bitrate: '128kbps',
+    url: 'https://everyayah.com/data/Ahmed_ibn_Ali_al-Ajamy_128kbps' },
+  { id: 'ghamadi', name: 'Saad Al-Ghamdi', style: 'Murattal', bitrate: '40kbps',
+    url: 'https://everyayah.com/data/Ghamadi_40kbps' },
+  { id: 'shuraim', name: 'Saud Ash-Shuraim', style: 'Murattal', bitrate: '128kbps',
+    url: 'https://everyayah.com/data/Saood_ash-Shuraym_128kbps' },
+  { id: 'basfar', name: 'Abdullah Basfar', style: 'Murattal', bitrate: '32kbps',
+    url: 'https://everyayah.com/data/Abdullah_Basfar_32kbps' },
+  { id: 'warsh_dossary', name: 'Yassin Al-Dossary (Warsh)', style: 'Warsh riwayah', bitrate: '128kbps',
+    url: 'https://everyayah.com/data/warsh_yassin_al_jazaery_64kbps' },
+];
 
 /** Editions bundled in the base app. Everything else is a download. */
 const BUNDLED_TRANSLATIONS = [
@@ -153,6 +193,29 @@ CREATE TABLE words (
 );
 CREATE INDEX idx_words_ayah ON words(ayah_id);
 CREATE INDEX idx_words_root ON words(root);
+
+-- Catalogue of available tafsirs. The texts themselves are downloaded on
+-- demand (~20 MB per edition), but the catalogue ships so the picker works
+-- offline and users can see what exists before committing to a download.
+CREATE TABLE tafsirs (
+  slug     TEXT PRIMARY KEY,
+  name     TEXT NOT NULL,
+  author   TEXT,
+  lang     TEXT NOT NULL,
+  source   TEXT
+);
+CREATE INDEX idx_tafsirs_lang ON tafsirs(lang);
+
+-- Reciters, likewise catalogued offline, audio fetched on demand.
+CREATE TABLE reciters (
+  id        TEXT PRIMARY KEY,
+  name      TEXT NOT NULL,
+  style     TEXT,
+  bitrate   TEXT,
+  -- URL template with {surah} and {ayah} zero-padded to 3.
+  url       TEXT NOT NULL,
+  bundled   INTEGER NOT NULL DEFAULT 0
+);
 
 -- Character-range tajweed spans, computed against ayahs.text.
 CREATE TABLE tajweed (
@@ -326,6 +389,36 @@ async function main() {
   } catch (e) {
     log(`SKIPPED (${e.message}) — word inspector will show tajweed only`);
   }
+
+  // -- 5b. Tafsir catalogue ------------------------------------------------
+  console.log('5b. Tafsir catalogue');
+  try {
+    const tafsirs = await fetchJson(`${TAFSIR_API}/editions.json`, 'tafsir-editions.json');
+    const insTafsir = db.prepare(
+      'INSERT OR REPLACE INTO tafsirs (slug, name, author, lang, source) VALUES (?,?,?,?,?)'
+    );
+    db.exec('BEGIN');
+    for (const t of tafsirs) {
+      insTafsir.run(t.slug, t.name, t.author_name ?? null, t.language_name ?? '', t.source ?? null);
+    }
+    db.exec('COMMIT');
+    const langs = new Set(tafsirs.map((t) => t.language_name));
+    log(`${tafsirs.length} tafsirs across ${langs.size} languages`);
+  } catch (e) {
+    log(`SKIPPED (${e.message}) — tafsir picker will be empty`);
+  }
+
+  // -- 5c. Reciters --------------------------------------------------------
+  console.log('5c. Reciters');
+  const insReciter = db.prepare(
+    'INSERT OR REPLACE INTO reciters (id, name, style, bitrate, url, bundled) VALUES (?,?,?,?,?,?)'
+  );
+  db.exec('BEGIN');
+  for (const r of RECITERS) {
+    insReciter.run(r.id, r.name, r.style ?? null, r.bitrate ?? null, r.url, 0);
+  }
+  db.exec('COMMIT');
+  log(`${RECITERS.length} reciters`);
 
   // -- 6. Tajweed (computed) ----------------------------------------------
   console.log('6. Tajweed (computed against shipped text)');

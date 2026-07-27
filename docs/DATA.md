@@ -19,7 +19,7 @@ node packages/quran-data/scripts/build-db.mjs
 ```
 
 Downloads are cached in `packages/quran-data/.cache/`, so re-runs are fast and work
-offline. Output: `apps/mobile/assets/db/quran.db` — currently **17.7 MB**.
+offline. Output: `apps/mobile/assets/db/quran.db` — currently **18.5 MB**.
 
 Metro must be told `.db` is an asset (`metro.config.js` does this), and the app loads it
 via `SQLiteProvider assetSource={{ assetId: require('../assets/db/quran.db') }}`.
@@ -36,6 +36,8 @@ via `SQLiteProvider assetSource={{ assetId: require('../assets/db/quran.db') }}`
 | `words` | 77,429 | root, lemma, part of speech — powers the word inspector |
 | `tajweed` | 97,792 | character spans, computed (see below) |
 | `editions` | 492 | the full catalogue, so the download UI works offline |
+| `tafsirs` | 122 | catalogue across 34 languages; text is downloaded |
+| `reciters` | 13 | catalogue; audio is downloaded |
 
 ### Sources
 
@@ -127,12 +129,54 @@ lines in `fonts.ts`, done. No other file changes.
 
 ---
 
+## Tafsir
+
+Source: [`spa5k/tafsir_api`](https://github.com/spa5k/tafsir_api) — **122 tafsirs across
+34 languages**, static per-surah JSON. In English alone: Ibn Kathir, Al-Jalalayn,
+Maarif-ul-Quran, Al-Mukhtasar, Asbab al-Nuzul, Tanwir al-Miqbas min Tafsir Ibn 'Abbas.
+
+**The catalogue ships; the text downloads.** One tafsir is roughly 20 MB across 114
+files (Ibn Kathir's Al-Baqarah alone is 2.5 MB), and there are 122 of them. Bundling even
+one would nearly triple the app. So `quran.db` carries the `tafsirs` table — meaning the
+picker works with the radio off — and a surah's commentary is fetched once and cached
+forever.
+
+Caching is best-effort by design (`src/features/tafsir.ts`): every filesystem call is
+guarded, so a platform without a writable filesystem falls back to network-only rather
+than taking the tab down. Tafsir is an optional layer; the core promise — Arabic,
+translation, tajweed, review — never depended on it.
+
+## Recitation audio
+
+Source: [EveryAyah](https://everyayah.com), whose URL scheme
+`{base}/{surah:03}{ayah:03}.mp3` has been stable for years and is what most Quran apps
+use. **13 reciters** are catalogued in `quran.db`, chosen for range rather than count: a
+murattal default (Alafasy), a slow *mu'allim* teaching pace for memorisation (Al-Husary),
+mujawwad for listening (Al-Minshawi, Al-Husary), and a Warsh riwayah.
+
+Nothing is bundled. A surah streams until you download it, then plays offline forever.
+Downloads are sequential rather than parallel on purpose — EveryAyah is a free community
+host and 286 parallel requests for Al-Baqarah would be both rude and rate-limited.
+
 ## Not yet sourced
 
-- **Word-by-word English gloss** — needed for WBW reader mode and the Studio's
-  word-highlight style. [QUL](https://qul.tarteel.ai/) has it. Ship as a downloadable
-  pack, not in the base bundle. Until then the word inspector shows root/lemma/POS,
-  which is already useful.
+- **Word-by-word English gloss** — the one genuine gap. What we have per word is root,
+  lemma, part of speech and full grammatical features (77,429 words); what is missing is
+  the short English gloss under each Arabic word.
+
+  Searched hard for a redistributable source and came up empty *in this environment*:
+
+  | Source | Outcome |
+  |---|---|
+  | [QUL](https://qul.tarteel.ai/) | Has it. Host blocked by the sandbox network policy. |
+  | `corpus.quran.com` v0.4 | Has it. **GPL** — contaminates the app. Needs a licence decision. |
+  | [`NoorBayan/Quranic`](https://github.com/NoorBayan/Quranic) | **MIT**, has a `trans` column per token — but the token-level file is a `.rar` and no extractor is available here. The `.csv` alongside it is verse-level only. |
+  | `fawazahmed0/quran-api` | 492 editions, none word-by-word. |
+
+  **Best path when someone has normal network access:** pull the WBW gloss from QUL, or
+  extract `corpus/Quranic.rar` from NoorBayan (MIT, so no GPL problem) and add a `gloss`
+  column to the `words` table. The pipeline and the UI are already shaped for it — the
+  word-by-word grid renders gloss under each word the moment the column is populated.
 - **Audio + timestamps** — [EveryAyah](https://www.everyayah.com/) for recitation, QUL
   for per-word timings. Streamed and downloaded at runtime, never bundled.
 

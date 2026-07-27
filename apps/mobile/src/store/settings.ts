@@ -20,6 +20,8 @@ export type SettingsState = {
   showTajweed: boolean;
   visibleTajweedRules: TajweedRule[];
   translationEdition: string;
+  tafsirEdition: string;
+  reciterId: string;
 
   /** Habit. */
   wirdSize: WirdSize;
@@ -44,6 +46,8 @@ const defaults = {
   showTajweed: true,
   visibleTajweedRules: DEFAULT_VISIBLE_RULES,
   translationEdition: 'eng-abdullahyusufal',
+  tafsirEdition: 'en-tafisr-ibn-kathir',
+  reciterId: 'alafasy',
   wirdSize: 5 as WirdSize,
   reminderHour: null,
   tajweedLabels: false,
