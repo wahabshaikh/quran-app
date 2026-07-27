@@ -1,0 +1,5588 @@
+[
+ {
+  "id": 1,
+  "name_ar": "الفاتحة",
+  "translit": "Al-Fatihah",
+  "type": "meccan",
+  "ayah_count": 7,
+  "names": {
+   "en": {
+    "name": "Al-Fatihah",
+    "meaning": "The Opener"
+   },
+   "bn": {
+    "name": "Al-Fatihah",
+    "meaning": "সূচনা"
+   },
+   "es": {
+    "name": "Al-Fatihah",
+    "meaning": "La Apertura"
+   },
+   "fr": {
+    "name": "Al-Fatihah",
+    "meaning": "L'ouverture"
+   },
+   "id": {
+    "name": "Al-Fatihah",
+    "meaning": "Pembukaan"
+   },
+   "ru": {
+    "name": "Al-Fatihah",
+    "meaning": "Открывающая Коран"
+   },
+   "sv": {
+    "name": "Al-Fatihah",
+    "meaning": "Öppningen"
+   },
+   "tr": {
+    "name": "Al-Fatihah",
+    "meaning": "Fâtiha"
+   },
+   "ur": {
+    "name": "Al-Fatihah",
+    "meaning": "کھولنے والی"
+   },
+   "zh": {
+    "name": "Al-Fatihah",
+    "meaning": "开端章"
+   }
+  }
+ },
+ {
+  "id": 2,
+  "name_ar": "البقرة",
+  "translit": "Al-Baqarah",
+  "type": "medinan",
+  "ayah_count": 286,
+  "names": {
+   "en": {
+    "name": "Al-Baqarah",
+    "meaning": "The Cow"
+   },
+   "bn": {
+    "name": "Al-Baqarah",
+    "meaning": "বকনা-বাছুর"
+   },
+   "es": {
+    "name": "Al-Baqarah",
+    "meaning": "La Vaca"
+   },
+   "fr": {
+    "name": "Al-Baqarah",
+    "meaning": "La vache"
+   },
+   "id": {
+    "name": "Al-Baqarah",
+    "meaning": "Sapi Betina"
+   },
+   "ru": {
+    "name": "Al-Baqarah",
+    "meaning": "Корова"
+   },
+   "sv": {
+    "name": "Al-Baqarah",
+    "meaning": "Kon"
+   },
+   "tr": {
+    "name": "Al-Baqarah",
+    "meaning": "Bakara"
+   },
+   "ur": {
+    "name": "Al-Baqarah",
+    "meaning": "گائے"
+   },
+   "zh": {
+    "name": "Al-Baqarah",
+    "meaning": "黄牛"
+   }
+  }
+ },
+ {
+  "id": 3,
+  "name_ar": "آل عمران",
+  "translit": "Ali 'Imran",
+  "type": "medinan",
+  "ayah_count": 200,
+  "names": {
+   "en": {
+    "name": "Ali 'Imran",
+    "meaning": "Family of Imran"
+   },
+   "bn": {
+    "name": "Ali 'Imran",
+    "meaning": "ইমরানের পরিবার"
+   },
+   "es": {
+    "name": "Ali 'Imran",
+    "meaning": "La Familia de Imran"
+   },
+   "fr": {
+    "name": "Ali 'Imran",
+    "meaning": "La famille de 'imran"
+   },
+   "id": {
+    "name": "Ali 'Imran",
+    "meaning": "Keluarga Imran"
+   },
+   "ru": {
+    "name": "Ali 'Imran",
+    "meaning": "Семейство Имрана"
+   },
+   "sv": {
+    "name": "Ali 'Imran",
+    "meaning": "Imrans Ätt"
+   },
+   "tr": {
+    "name": "Ali 'Imran",
+    "meaning": "Âl-i İmrân"
+   },
+   "ur": {
+    "name": "Ali 'Imran",
+    "meaning": "عمران کا خاندان"
+   },
+   "zh": {
+    "name": "Ali 'Imran",
+    "meaning": "仪姆兰的家属"
+   }
+  }
+ },
+ {
+  "id": 4,
+  "name_ar": "النساء",
+  "translit": "An-Nisa",
+  "type": "medinan",
+  "ayah_count": 176,
+  "names": {
+   "en": {
+    "name": "An-Nisa",
+    "meaning": "The Women"
+   },
+   "bn": {
+    "name": "An-Nisa",
+    "meaning": "নারী"
+   },
+   "es": {
+    "name": "An-Nisa",
+    "meaning": "Las Mujeres"
+   },
+   "fr": {
+    "name": "An-Nisa",
+    "meaning": "Les femmes"
+   },
+   "id": {
+    "name": "An-Nisa",
+    "meaning": "Wanita"
+   },
+   "ru": {
+    "name": "An-Nisa",
+    "meaning": "Женщины"
+   },
+   "sv": {
+    "name": "An-Nisa",
+    "meaning": "Kvinnor"
+   },
+   "tr": {
+    "name": "An-Nisa",
+    "meaning": "Nisâ"
+   },
+   "ur": {
+    "name": "An-Nisa",
+    "meaning": "عورت"
+   },
+   "zh": {
+    "name": "An-Nisa",
+    "meaning": "妇女"
+   }
+  }
+ },
+ {
+  "id": 5,
+  "name_ar": "المائدة",
+  "translit": "Al-Ma'idah",
+  "type": "medinan",
+  "ayah_count": 120,
+  "names": {
+   "en": {
+    "name": "Al-Ma'idah",
+    "meaning": "The Table Spread"
+   },
+   "bn": {
+    "name": "Al-Ma'idah",
+    "meaning": "খাদ্য পরিবেশিত টেবিল"
+   },
+   "es": {
+    "name": "Al-Ma'idah",
+    "meaning": "La Mesa Servida"
+   },
+   "fr": {
+    "name": "Al-Ma'idah",
+    "meaning": "La table servie"
+   },
+   "id": {
+    "name": "Al-Ma'idah",
+    "meaning": "Jamuan (Hidangan Makanan)"
+   },
+   "ru": {
+    "name": "Al-Ma'idah",
+    "meaning": "Трапеза"
+   },
+   "sv": {
+    "name": "Al-Ma'idah",
+    "meaning": "Den Himmelska Måltiden"
+   },
+   "tr": {
+    "name": "Al-Ma'idah",
+    "meaning": "Mâide"
+   },
+   "ur": {
+    "name": "Al-Ma'idah",
+    "meaning": "دسترخوان"
+   },
+   "zh": {
+    "name": "Al-Ma'idah",
+    "meaning": "筵席"
+   }
+  }
+ },
+ {
+  "id": 6,
+  "name_ar": "الأنعام",
+  "translit": "Al-An'am",
+  "type": "meccan",
+  "ayah_count": 165,
+  "names": {
+   "en": {
+    "name": "Al-An'am",
+    "meaning": "The Cattle"
+   },
+   "bn": {
+    "name": "Al-An'am",
+    "meaning": "গৃহপালিত পশু"
+   },
+   "es": {
+    "name": "Al-An'am",
+    "meaning": "Los Rebaños"
+   },
+   "fr": {
+    "name": "Al-An'am",
+    "meaning": "Les bestiaux"
+   },
+   "id": {
+    "name": "Al-An'am",
+    "meaning": "Binatang Ternak"
+   },
+   "ru": {
+    "name": "Al-An'am",
+    "meaning": "Скот"
+   },
+   "sv": {
+    "name": "Al-An'am",
+    "meaning": "Boskap"
+   },
+   "tr": {
+    "name": "Al-An'am",
+    "meaning": "En'âm"
+   },
+   "ur": {
+    "name": "Al-An'am",
+    "meaning": "مویشی"
+   },
+   "zh": {
+    "name": "Al-An'am",
+    "meaning": "牲畜"
+   }
+  }
+ },
+ {
+  "id": 7,
+  "name_ar": "الأعراف",
+  "translit": "Al-A'raf",
+  "type": "meccan",
+  "ayah_count": 206,
+  "names": {
+   "en": {
+    "name": "Al-A'raf",
+    "meaning": "The Heights"
+   },
+   "bn": {
+    "name": "Al-A'raf",
+    "meaning": "উচু স্থান"
+   },
+   "es": {
+    "name": "Al-A'raf",
+    "meaning": "Los Lugares Elevados"
+   },
+   "fr": {
+    "name": "Al-A'raf",
+    "meaning": "Al-A'raf"
+   },
+   "id": {
+    "name": "Al-A'raf",
+    "meaning": "Tempat-tempat Tinggi"
+   },
+   "ru": {
+    "name": "Al-A'raf",
+    "meaning": "Ограды"
+   },
+   "sv": {
+    "name": "Al-A'raf",
+    "meaning": "Urskiljning"
+   },
+   "tr": {
+    "name": "Al-A'raf",
+    "meaning": "A'râf"
+   },
+   "ur": {
+    "name": "Al-A'raf",
+    "meaning": "اونچی جگہ"
+   },
+   "zh": {
+    "name": "Al-A'raf",
+    "meaning": "高处"
+   }
+  }
+ },
+ {
+  "id": 8,
+  "name_ar": "الأنفال",
+  "translit": "Al-Anfal",
+  "type": "medinan",
+  "ayah_count": 75,
+  "names": {
+   "en": {
+    "name": "Al-Anfal",
+    "meaning": "The Spoils of War"
+   },
+   "bn": {
+    "name": "Al-Anfal",
+    "meaning": "যুদ্ধ-লব্ধ ধনসম্পদ"
+   },
+   "es": {
+    "name": "Al-Anfal",
+    "meaning": "Los Botines de Guerra"
+   },
+   "fr": {
+    "name": "Al-Anfal",
+    "meaning": "Le butin"
+   },
+   "id": {
+    "name": "Al-Anfal",
+    "meaning": "Rampasan Perang"
+   },
+   "ru": {
+    "name": "Al-Anfal",
+    "meaning": "Трофеи"
+   },
+   "sv": {
+    "name": "Al-Anfal",
+    "meaning": "Krigsbyte"
+   },
+   "tr": {
+    "name": "Al-Anfal",
+    "meaning": "Enfâl"
+   },
+   "ur": {
+    "name": "Al-Anfal",
+    "meaning": "مال غنیمت"
+   },
+   "zh": {
+    "name": "Al-Anfal",
+    "meaning": "战利品"
+   }
+  }
+ },
+ {
+  "id": 9,
+  "name_ar": "التوبة",
+  "translit": "At-Tawbah",
+  "type": "medinan",
+  "ayah_count": 129,
+  "names": {
+   "en": {
+    "name": "At-Tawbah",
+    "meaning": "The Repentance"
+   },
+   "bn": {
+    "name": "At-Tawbah",
+    "meaning": "অনুশোচনা"
+   },
+   "es": {
+    "name": "At-Tawbah",
+    "meaning": "El Arrepentimiento"
+   },
+   "fr": {
+    "name": "At-Tawbah",
+    "meaning": "Le repentir"
+   },
+   "id": {
+    "name": "At-Tawbah",
+    "meaning": "Pengampunan"
+   },
+   "ru": {
+    "name": "At-Tawbah",
+    "meaning": "Покаяние"
+   },
+   "sv": {
+    "name": "At-Tawbah",
+    "meaning": "Ånger"
+   },
+   "tr": {
+    "name": "At-Tawbah",
+    "meaning": "Tevbe"
+   },
+   "ur": {
+    "name": "At-Tawbah",
+    "meaning": "توبہ"
+   },
+   "zh": {
+    "name": "At-Tawbah",
+    "meaning": "忏悔"
+   }
+  }
+ },
+ {
+  "id": 10,
+  "name_ar": "يونس",
+  "translit": "Yunus",
+  "type": "meccan",
+  "ayah_count": 109,
+  "names": {
+   "en": {
+    "name": "Yunus",
+    "meaning": "Jonah"
+   },
+   "bn": {
+    "name": "Yunus",
+    "meaning": "নবী ইউনুস"
+   },
+   "es": {
+    "name": "Yunus",
+    "meaning": "Jonás"
+   },
+   "fr": {
+    "name": "Yunus",
+    "meaning": "Jonas"
+   },
+   "id": {
+    "name": "Yunus",
+    "meaning": "Yunus"
+   },
+   "ru": {
+    "name": "Yunus",
+    "meaning": "Йунус"
+   },
+   "sv": {
+    "name": "Yunus",
+    "meaning": "Jonah"
+   },
+   "tr": {
+    "name": "Yunus",
+    "meaning": "Yûnus"
+   },
+   "ur": {
+    "name": "Yunus",
+    "meaning": "یونس"
+   },
+   "zh": {
+    "name": "Yunus",
+    "meaning": "优努斯"
+   }
+  }
+ },
+ {
+  "id": 11,
+  "name_ar": "هود",
+  "translit": "Hud",
+  "type": "meccan",
+  "ayah_count": 123,
+  "names": {
+   "en": {
+    "name": "Hud",
+    "meaning": "Hud"
+   },
+   "bn": {
+    "name": "Hud",
+    "meaning": "নবী হুদ"
+   },
+   "es": {
+    "name": "Hud",
+    "meaning": "Hud"
+   },
+   "fr": {
+    "name": "Hud",
+    "meaning": "Houd"
+   },
+   "id": {
+    "name": "Hud",
+    "meaning": "Hud"
+   },
+   "ru": {
+    "name": "Hud",
+    "meaning": "Худ"
+   },
+   "sv": {
+    "name": "Hud",
+    "meaning": "Hud"
+   },
+   "tr": {
+    "name": "Hud",
+    "meaning": "Hûd"
+   },
+   "ur": {
+    "name": "Hud",
+    "meaning": "حود"
+   },
+   "zh": {
+    "name": "Hud",
+    "meaning": "呼德"
+   }
+  }
+ },
+ {
+  "id": 12,
+  "name_ar": "يوسف",
+  "translit": "Yusuf",
+  "type": "meccan",
+  "ayah_count": 111,
+  "names": {
+   "en": {
+    "name": "Yusuf",
+    "meaning": "Joseph"
+   },
+   "bn": {
+    "name": "Yusuf",
+    "meaning": "নবী ইউসুফ"
+   },
+   "es": {
+    "name": "Yusuf",
+    "meaning": "José"
+   },
+   "fr": {
+    "name": "Yusuf",
+    "meaning": "Joseph"
+   },
+   "id": {
+    "name": "Yusuf",
+    "meaning": "Yusuf"
+   },
+   "ru": {
+    "name": "Yusuf",
+    "meaning": "Йусуф"
+   },
+   "sv": {
+    "name": "Yusuf",
+    "meaning": "Josef"
+   },
+   "tr": {
+    "name": "Yusuf",
+    "meaning": "Yûsuf"
+   },
+   "ur": {
+    "name": "Yusuf",
+    "meaning": "یوسف"
+   },
+   "zh": {
+    "name": "Yusuf",
+    "meaning": "优素福"
+   }
+  }
+ },
+ {
+  "id": 13,
+  "name_ar": "الرعد",
+  "translit": "Ar-Ra'd",
+  "type": "medinan",
+  "ayah_count": 43,
+  "names": {
+   "en": {
+    "name": "Ar-Ra'd",
+    "meaning": "The Thunder"
+   },
+   "bn": {
+    "name": "Ar-Ra'd",
+    "meaning": "বজ্রপাত"
+   },
+   "es": {
+    "name": "Ar-Ra'd",
+    "meaning": "El Trueno"
+   },
+   "fr": {
+    "name": "Ar-Ra'd",
+    "meaning": "Le tonnerre"
+   },
+   "id": {
+    "name": "Ar-Ra'd",
+    "meaning": "Guruh (Petir)"
+   },
+   "ru": {
+    "name": "Ar-Ra'd",
+    "meaning": "Гром"
+   },
+   "sv": {
+    "name": "Ar-Ra'd",
+    "meaning": "Åskan"
+   },
+   "tr": {
+    "name": "Ar-Ra'd",
+    "meaning": "Ra'd"
+   },
+   "ur": {
+    "name": "Ar-Ra'd",
+    "meaning": "گرج"
+   },
+   "zh": {
+    "name": "Ar-Ra'd",
+    "meaning": "雷霆"
+   }
+  }
+ },
+ {
+  "id": 14,
+  "name_ar": "ابراهيم",
+  "translit": "Ibrahim",
+  "type": "meccan",
+  "ayah_count": 52,
+  "names": {
+   "en": {
+    "name": "Ibrahim",
+    "meaning": "Abraham"
+   },
+   "bn": {
+    "name": "Ibrahim",
+    "meaning": "নবী ইবরাহীম"
+   },
+   "es": {
+    "name": "Ibrahim",
+    "meaning": "Abraham"
+   },
+   "fr": {
+    "name": "Ibrahim",
+    "meaning": "Abraham"
+   },
+   "id": {
+    "name": "Ibrahim",
+    "meaning": "Ibrahim"
+   },
+   "ru": {
+    "name": "Ibrahim",
+    "meaning": "Ибрахим"
+   },
+   "sv": {
+    "name": "Ibrahim",
+    "meaning": "Abraham"
+   },
+   "tr": {
+    "name": "Ibrahim",
+    "meaning": "İbrâhîm"
+   },
+   "ur": {
+    "name": "Ibrahim",
+    "meaning": "ابراہیم"
+   },
+   "zh": {
+    "name": "Ibrahim",
+    "meaning": "易卜拉欣"
+   }
+  }
+ },
+ {
+  "id": 15,
+  "name_ar": "الحجر",
+  "translit": "Al-Hijr",
+  "type": "meccan",
+  "ayah_count": 99,
+  "names": {
+   "en": {
+    "name": "Al-Hijr",
+    "meaning": "The Rocky Tract"
+   },
+   "bn": {
+    "name": "Al-Hijr",
+    "meaning": "পাথুরে পাহাড়"
+   },
+   "es": {
+    "name": "Al-Hijr",
+    "meaning": "Al-Hiyr"
+   },
+   "fr": {
+    "name": "Al-Hijr",
+    "meaning": "Al-Hijr"
+   },
+   "id": {
+    "name": "Al-Hijr",
+    "meaning": "Bukit"
+   },
+   "ru": {
+    "name": "Al-Hijr",
+    "meaning": "Хиджр "
+   },
+   "sv": {
+    "name": "Al-Hijr",
+    "meaning": "Al-Hijr"
+   },
+   "tr": {
+    "name": "Al-Hijr",
+    "meaning": "Hicr"
+   },
+   "ur": {
+    "name": "Al-Hijr",
+    "meaning": "پتھر"
+   },
+   "zh": {
+    "name": "Al-Hijr",
+    "meaning": "石谷"
+   }
+  }
+ },
+ {
+  "id": 16,
+  "name_ar": "النحل",
+  "translit": "An-Nahl",
+  "type": "meccan",
+  "ayah_count": 128,
+  "names": {
+   "en": {
+    "name": "An-Nahl",
+    "meaning": "The Bee"
+   },
+   "bn": {
+    "name": "An-Nahl",
+    "meaning": "মৌমাছি"
+   },
+   "es": {
+    "name": "An-Nahl",
+    "meaning": "Las Abejas"
+   },
+   "fr": {
+    "name": "An-Nahl",
+    "meaning": "Les abeilles"
+   },
+   "id": {
+    "name": "An-Nahl",
+    "meaning": "Lebah Madu"
+   },
+   "ru": {
+    "name": "An-Nahl",
+    "meaning": "Пчелы"
+   },
+   "sv": {
+    "name": "An-Nahl",
+    "meaning": "Biet"
+   },
+   "tr": {
+    "name": "An-Nahl",
+    "meaning": "Nahl"
+   },
+   "ur": {
+    "name": "An-Nahl",
+    "meaning": "شہد کی مکھی"
+   },
+   "zh": {
+    "name": "An-Nahl",
+    "meaning": "蜜蜂"
+   }
+  }
+ },
+ {
+  "id": 17,
+  "name_ar": "الإسراء",
+  "translit": "Al-Isra",
+  "type": "meccan",
+  "ayah_count": 111,
+  "names": {
+   "en": {
+    "name": "Al-Isra",
+    "meaning": "The Night Journey"
+   },
+   "bn": {
+    "name": "Al-Isra",
+    "meaning": "ইহুদি জাতি"
+   },
+   "es": {
+    "name": "Al-Isra",
+    "meaning": "El Viaje Nocturno"
+   },
+   "fr": {
+    "name": "Al-Isra",
+    "meaning": "Le voyage nocturne"
+   },
+   "id": {
+    "name": "Al-Isra",
+    "meaning": "Perjalanan Malam"
+   },
+   "ru": {
+    "name": "Al-Isra",
+    "meaning": "Ночной перенос"
+   },
+   "sv": {
+    "name": "Al-Isra",
+    "meaning": "Den Nattliga Resan"
+   },
+   "tr": {
+    "name": "Al-Isra",
+    "meaning": "İsrâ"
+   },
+   "ur": {
+    "name": "Al-Isra",
+    "meaning": "رات کا صفر"
+   },
+   "zh": {
+    "name": "Al-Isra",
+    "meaning": "夜行"
+   }
+  }
+ },
+ {
+  "id": 18,
+  "name_ar": "الكهف",
+  "translit": "Al-Kahf",
+  "type": "meccan",
+  "ayah_count": 110,
+  "names": {
+   "en": {
+    "name": "Al-Kahf",
+    "meaning": "The Cave"
+   },
+   "bn": {
+    "name": "Al-Kahf",
+    "meaning": "গুহা"
+   },
+   "es": {
+    "name": "Al-Kahf",
+    "meaning": "La Caverna"
+   },
+   "fr": {
+    "name": "Al-Kahf",
+    "meaning": "La caverne"
+   },
+   "id": {
+    "name": "Al-Kahf",
+    "meaning": "Para Penghuni Gua"
+   },
+   "ru": {
+    "name": "Al-Kahf",
+    "meaning": "Пещера"
+   },
+   "sv": {
+    "name": "Al-Kahf",
+    "meaning": "Grottan"
+   },
+   "tr": {
+    "name": "Al-Kahf",
+    "meaning": "Kehf"
+   },
+   "ur": {
+    "name": "Al-Kahf",
+    "meaning": "غار"
+   },
+   "zh": {
+    "name": "Al-Kahf",
+    "meaning": "山洞"
+   }
+  }
+ },
+ {
+  "id": 19,
+  "name_ar": "مريم",
+  "translit": "Maryam",
+  "type": "meccan",
+  "ayah_count": 98,
+  "names": {
+   "en": {
+    "name": "Maryam",
+    "meaning": "Mary"
+   },
+   "bn": {
+    "name": "Maryam",
+    "meaning": "মারইয়াম (ঈসা নবীর মা)"
+   },
+   "es": {
+    "name": "Maryam",
+    "meaning": "María"
+   },
+   "fr": {
+    "name": "Maryam",
+    "meaning": "Marie"
+   },
+   "id": {
+    "name": "Maryam",
+    "meaning": "Maryam"
+   },
+   "ru": {
+    "name": "Maryam",
+    "meaning": "Марьям"
+   },
+   "sv": {
+    "name": "Maryam",
+    "meaning": "Maria"
+   },
+   "tr": {
+    "name": "Maryam",
+    "meaning": "Meryem"
+   },
+   "ur": {
+    "name": "Maryam",
+    "meaning": "مریم"
+   },
+   "zh": {
+    "name": "Maryam",
+    "meaning": "麦尔彦"
+   }
+  }
+ },
+ {
+  "id": 20,
+  "name_ar": "طه",
+  "translit": "Taha",
+  "type": "meccan",
+  "ayah_count": 135,
+  "names": {
+   "en": {
+    "name": "Taha",
+    "meaning": "Ta-Ha"
+   },
+   "bn": {
+    "name": "Taha",
+    "meaning": "ত়া হা"
+   },
+   "es": {
+    "name": "Taha",
+    "meaning": "Ta-Ha"
+   },
+   "fr": {
+    "name": "Taha",
+    "meaning": "Ta-Ha"
+   },
+   "id": {
+    "name": "Taha",
+    "meaning": "Tha-Ha"
+   },
+   "ru": {
+    "name": "Taha",
+    "meaning": "Та Ха "
+   },
+   "sv": {
+    "name": "Taha",
+    "meaning": "Ta-Ha"
+   },
+   "tr": {
+    "name": "Taha",
+    "meaning": "Tâhâ"
+   },
+   "ur": {
+    "name": "Taha",
+    "meaning": "طٰہٰ"
+   },
+   "zh": {
+    "name": "Taha",
+    "meaning": "塔哈"
+   }
+  }
+ },
+ {
+  "id": 21,
+  "name_ar": "الأنبياء",
+  "translit": "Al-Anbya",
+  "type": "meccan",
+  "ayah_count": 112,
+  "names": {
+   "en": {
+    "name": "Al-Anbya",
+    "meaning": "The Prophets"
+   },
+   "bn": {
+    "name": "Al-Anbya",
+    "meaning": "নবীগণ"
+   },
+   "es": {
+    "name": "Al-Anbya",
+    "meaning": "Los Profetas"
+   },
+   "fr": {
+    "name": "Al-Anbya",
+    "meaning": "Les prophètes"
+   },
+   "id": {
+    "name": "Al-Anbya",
+    "meaning": "Para Nabi"
+   },
+   "ru": {
+    "name": "Al-Anbya",
+    "meaning": "Пророки"
+   },
+   "sv": {
+    "name": "Al-Anbya",
+    "meaning": "Profeterna"
+   },
+   "tr": {
+    "name": "Al-Anbya",
+    "meaning": "Enbiyâ"
+   },
+   "ur": {
+    "name": "Al-Anbya",
+    "meaning": "پیغمبر"
+   },
+   "zh": {
+    "name": "Al-Anbya",
+    "meaning": "众先知"
+   }
+  }
+ },
+ {
+  "id": 22,
+  "name_ar": "الحج",
+  "translit": "Al-Hajj",
+  "type": "medinan",
+  "ayah_count": 78,
+  "names": {
+   "en": {
+    "name": "Al-Hajj",
+    "meaning": "The Pilgrimage"
+   },
+   "bn": {
+    "name": "Al-Hajj",
+    "meaning": "হ়াজ্জ"
+   },
+   "es": {
+    "name": "Al-Hajj",
+    "meaning": "La Peregrinación"
+   },
+   "fr": {
+    "name": "Al-Hajj",
+    "meaning": "Le pèlerinage"
+   },
+   "id": {
+    "name": "Al-Hajj",
+    "meaning": "Haji"
+   },
+   "ru": {
+    "name": "Al-Hajj",
+    "meaning": "Паломничество"
+   },
+   "sv": {
+    "name": "Al-Hajj",
+    "meaning": "Vallfärden"
+   },
+   "tr": {
+    "name": "Al-Hajj",
+    "meaning": "Hac"
+   },
+   "ur": {
+    "name": "Al-Hajj",
+    "meaning": "حج"
+   },
+   "zh": {
+    "name": "Al-Hajj",
+    "meaning": "朝觐"
+   }
+  }
+ },
+ {
+  "id": 23,
+  "name_ar": "المؤمنون",
+  "translit": "Al-Mu'minun",
+  "type": "meccan",
+  "ayah_count": 118,
+  "names": {
+   "en": {
+    "name": "Al-Mu'minun",
+    "meaning": "The Believers"
+   },
+   "bn": {
+    "name": "Al-Mu'minun",
+    "meaning": "বিশ্বাসী"
+   },
+   "es": {
+    "name": "Al-Mu'minun",
+    "meaning": "Los Creyentes"
+   },
+   "fr": {
+    "name": "Al-Mu'minun",
+    "meaning": "Les croyants"
+   },
+   "id": {
+    "name": "Al-Mu'minun",
+    "meaning": "Orang-orang Mukmin"
+   },
+   "ru": {
+    "name": "Al-Mu'minun",
+    "meaning": "Верующие"
+   },
+   "sv": {
+    "name": "Al-Mu'minun",
+    "meaning": "De Troende"
+   },
+   "tr": {
+    "name": "Al-Mu'minun",
+    "meaning": "Mü'minûn"
+   },
+   "ur": {
+    "name": "Al-Mu'minun",
+    "meaning": "مومنین"
+   },
+   "zh": {
+    "name": "Al-Mu'minun",
+    "meaning": "信士"
+   }
+  }
+ },
+ {
+  "id": 24,
+  "name_ar": "النور",
+  "translit": "An-Nur",
+  "type": "medinan",
+  "ayah_count": 64,
+  "names": {
+   "en": {
+    "name": "An-Nur",
+    "meaning": "The Light"
+   },
+   "bn": {
+    "name": "An-Nur",
+    "meaning": "আলো"
+   },
+   "es": {
+    "name": "An-Nur",
+    "meaning": "La Luz"
+   },
+   "fr": {
+    "name": "An-Nur",
+    "meaning": "La lumière"
+   },
+   "id": {
+    "name": "An-Nur",
+    "meaning": "Cahaya"
+   },
+   "ru": {
+    "name": "An-Nur",
+    "meaning": "Свет"
+   },
+   "sv": {
+    "name": "An-Nur",
+    "meaning": "Ljus"
+   },
+   "tr": {
+    "name": "An-Nur",
+    "meaning": "Nûr"
+   },
+   "ur": {
+    "name": "An-Nur",
+    "meaning": "نور"
+   },
+   "zh": {
+    "name": "An-Nur",
+    "meaning": "光明"
+   }
+  }
+ },
+ {
+  "id": 25,
+  "name_ar": "الفرقان",
+  "translit": "Al-Furqan",
+  "type": "meccan",
+  "ayah_count": 77,
+  "names": {
+   "en": {
+    "name": "Al-Furqan",
+    "meaning": "The Criterion"
+   },
+   "bn": {
+    "name": "Al-Furqan",
+    "meaning": "মানদণ্ড"
+   },
+   "es": {
+    "name": "Al-Furqan",
+    "meaning": "El Discernimiento"
+   },
+   "fr": {
+    "name": "Al-Furqan",
+    "meaning": "Le discernement"
+   },
+   "id": {
+    "name": "Al-Furqan",
+    "meaning": "Pembeda"
+   },
+   "ru": {
+    "name": "Al-Furqan",
+    "meaning": "аль-Фуркан"
+   },
+   "sv": {
+    "name": "Al-Furqan",
+    "meaning": "Måttstocken"
+   },
+   "tr": {
+    "name": "Al-Furqan",
+    "meaning": "Furkân"
+   },
+   "ur": {
+    "name": "Al-Furqan",
+    "meaning": "صحیح اور غلط میں فرق کرنے والی کتاب"
+   },
+   "zh": {
+    "name": "Al-Furqan",
+    "meaning": "准则"
+   }
+  }
+ },
+ {
+  "id": 26,
+  "name_ar": "الشعراء",
+  "translit": "Ash-Shu'ara",
+  "type": "meccan",
+  "ayah_count": 227,
+  "names": {
+   "en": {
+    "name": "Ash-Shu'ara",
+    "meaning": "The Poets"
+   },
+   "bn": {
+    "name": "Ash-Shu'ara",
+    "meaning": "কবি"
+   },
+   "es": {
+    "name": "Ash-Shu'ara",
+    "meaning": "Los Poetas"
+   },
+   "fr": {
+    "name": "Ash-Shu'ara",
+    "meaning": "Les poètes"
+   },
+   "id": {
+    "name": "Ash-Shu'ara",
+    "meaning": "Penyair"
+   },
+   "ru": {
+    "name": "Ash-Shu'ara",
+    "meaning": "Поэты"
+   },
+   "sv": {
+    "name": "Ash-Shu'ara",
+    "meaning": "Poeterna"
+   },
+   "tr": {
+    "name": "Ash-Shu'ara",
+    "meaning": "Şuarâ"
+   },
+   "ur": {
+    "name": "Ash-Shu'ara",
+    "meaning": "شعراٗ"
+   },
+   "zh": {
+    "name": "Ash-Shu'ara",
+    "meaning": "众诗人"
+   }
+  }
+ },
+ {
+  "id": 27,
+  "name_ar": "النمل",
+  "translit": "An-Naml",
+  "type": "meccan",
+  "ayah_count": 93,
+  "names": {
+   "en": {
+    "name": "An-Naml",
+    "meaning": "The Ant"
+   },
+   "bn": {
+    "name": "An-Naml",
+    "meaning": "পিঁপড়া"
+   },
+   "es": {
+    "name": "An-Naml",
+    "meaning": "Las Hormigas"
+   },
+   "fr": {
+    "name": "An-Naml",
+    "meaning": "Les fourmis"
+   },
+   "id": {
+    "name": "An-Naml",
+    "meaning": "Semut"
+   },
+   "ru": {
+    "name": "An-Naml",
+    "meaning": "Муравьи"
+   },
+   "sv": {
+    "name": "An-Naml",
+    "meaning": "Myrorna"
+   },
+   "tr": {
+    "name": "An-Naml",
+    "meaning": "Neml"
+   },
+   "ur": {
+    "name": "An-Naml",
+    "meaning": "چیونٹی"
+   },
+   "zh": {
+    "name": "An-Naml",
+    "meaning": "蚂蚁"
+   }
+  }
+ },
+ {
+  "id": 28,
+  "name_ar": "القصص",
+  "translit": "Al-Qasas",
+  "type": "meccan",
+  "ayah_count": 88,
+  "names": {
+   "en": {
+    "name": "Al-Qasas",
+    "meaning": "The Stories"
+   },
+   "bn": {
+    "name": "Al-Qasas",
+    "meaning": "কাহিনি"
+   },
+   "es": {
+    "name": "Al-Qasas",
+    "meaning": "Los Relatos"
+   },
+   "fr": {
+    "name": "Al-Qasas",
+    "meaning": "Le récit"
+   },
+   "id": {
+    "name": "Al-Qasas",
+    "meaning": "Kisah-kisah"
+   },
+   "ru": {
+    "name": "Al-Qasas",
+    "meaning": "Рассказ"
+   },
+   "sv": {
+    "name": "Al-Qasas",
+    "meaning": "Berättelsen"
+   },
+   "tr": {
+    "name": "Al-Qasas",
+    "meaning": "Kasas"
+   },
+   "ur": {
+    "name": "Al-Qasas",
+    "meaning": "قصے"
+   },
+   "zh": {
+    "name": "Al-Qasas",
+    "meaning": "故事"
+   }
+  }
+ },
+ {
+  "id": 29,
+  "name_ar": "العنكبوت",
+  "translit": "Al-'Ankabut",
+  "type": "meccan",
+  "ayah_count": 69,
+  "names": {
+   "en": {
+    "name": "Al-'Ankabut",
+    "meaning": "The Spider"
+   },
+   "bn": {
+    "name": "Al-'Ankabut",
+    "meaning": "মাকড়শা"
+   },
+   "es": {
+    "name": "Al-'Ankabut",
+    "meaning": "La Araña"
+   },
+   "fr": {
+    "name": "Al-'Ankabut",
+    "meaning": "L'araignée"
+   },
+   "id": {
+    "name": "Al-'Ankabut",
+    "meaning": "Laba-laba"
+   },
+   "ru": {
+    "name": "Al-'Ankabut",
+    "meaning": "Паук"
+   },
+   "sv": {
+    "name": "Al-'Ankabut",
+    "meaning": "Spindeln"
+   },
+   "tr": {
+    "name": "Al-'Ankabut",
+    "meaning": "Ankebût"
+   },
+   "ur": {
+    "name": "Al-'Ankabut",
+    "meaning": "مکڑی"
+   },
+   "zh": {
+    "name": "Al-'Ankabut",
+    "meaning": "蜘蛛"
+   }
+  }
+ },
+ {
+  "id": 30,
+  "name_ar": "الروم",
+  "translit": "Ar-Rum",
+  "type": "meccan",
+  "ayah_count": 60,
+  "names": {
+   "en": {
+    "name": "Ar-Rum",
+    "meaning": "The Romans"
+   },
+   "bn": {
+    "name": "Ar-Rum",
+    "meaning": "রোমান জাতি"
+   },
+   "es": {
+    "name": "Ar-Rum",
+    "meaning": "Los Romanos"
+   },
+   "fr": {
+    "name": "Ar-Rum",
+    "meaning": "Les romains"
+   },
+   "id": {
+    "name": "Ar-Rum",
+    "meaning": "Bangsa Romawi"
+   },
+   "ru": {
+    "name": "Ar-Rum",
+    "meaning": "Римляне"
+   },
+   "sv": {
+    "name": "Ar-Rum",
+    "meaning": "Bysantinerna"
+   },
+   "tr": {
+    "name": "Ar-Rum",
+    "meaning": "Rûm"
+   },
+   "ur": {
+    "name": "Ar-Rum",
+    "meaning": "روم"
+   },
+   "zh": {
+    "name": "Ar-Rum",
+    "meaning": "罗马人"
+   }
+  }
+ },
+ {
+  "id": 31,
+  "name_ar": "لقمان",
+  "translit": "Luqman",
+  "type": "meccan",
+  "ayah_count": 34,
+  "names": {
+   "en": {
+    "name": "Luqman",
+    "meaning": "Luqman"
+   },
+   "bn": {
+    "name": "Luqman",
+    "meaning": "এক জ্ঞানী ব্যাক্তি"
+   },
+   "es": {
+    "name": "Luqman",
+    "meaning": "Luqmán"
+   },
+   "fr": {
+    "name": "Luqman",
+    "meaning": "Louqman"
+   },
+   "id": {
+    "name": "Luqman",
+    "meaning": "Luqman"
+   },
+   "ru": {
+    "name": "Luqman",
+    "meaning": "Лукман"
+   },
+   "sv": {
+    "name": "Luqman",
+    "meaning": "Luqman"
+   },
+   "tr": {
+    "name": "Luqman",
+    "meaning": "Lokmân"
+   },
+   "ur": {
+    "name": "Luqman",
+    "meaning": "لقمان"
+   },
+   "zh": {
+    "name": "Luqman",
+    "meaning": "鲁格曼"
+   }
+  }
+ },
+ {
+  "id": 32,
+  "name_ar": "السجدة",
+  "translit": "As-Sajdah",
+  "type": "meccan",
+  "ayah_count": 30,
+  "names": {
+   "en": {
+    "name": "As-Sajdah",
+    "meaning": "The Prostration"
+   },
+   "bn": {
+    "name": "As-Sajdah",
+    "meaning": "সিজদা"
+   },
+   "es": {
+    "name": "As-Sajdah",
+    "meaning": "La Postración"
+   },
+   "fr": {
+    "name": "As-Sajdah",
+    "meaning": "La prosternation"
+   },
+   "id": {
+    "name": "As-Sajdah",
+    "meaning": "Sujud"
+   },
+   "ru": {
+    "name": "As-Sajdah",
+    "meaning": "Земной поклон"
+   },
+   "sv": {
+    "name": "As-Sajdah",
+    "meaning": "De Faller Ned I Tillbedjan"
+   },
+   "tr": {
+    "name": "As-Sajdah",
+    "meaning": "Secde"
+   },
+   "ur": {
+    "name": "As-Sajdah",
+    "meaning": "سجدہ"
+   },
+   "zh": {
+    "name": "As-Sajdah",
+    "meaning": "叩头"
+   }
+  }
+ },
+ {
+  "id": 33,
+  "name_ar": "الأحزاب",
+  "translit": "Al-Ahzab",
+  "type": "medinan",
+  "ayah_count": 73,
+  "names": {
+   "en": {
+    "name": "Al-Ahzab",
+    "meaning": "The Combined Forces"
+   },
+   "bn": {
+    "name": "Al-Ahzab",
+    "meaning": "জোট"
+   },
+   "es": {
+    "name": "Al-Ahzab",
+    "meaning": "Los Coligados"
+   },
+   "fr": {
+    "name": "Al-Ahzab",
+    "meaning": "Les coalisés"
+   },
+   "id": {
+    "name": "Al-Ahzab",
+    "meaning": "Golongan yang Bersekutu"
+   },
+   "ru": {
+    "name": "Al-Ahzab",
+    "meaning": "Союзники"
+   },
+   "sv": {
+    "name": "Al-Ahzab",
+    "meaning": "De Sammansvurna"
+   },
+   "tr": {
+    "name": "Al-Ahzab",
+    "meaning": "Ahzâb"
+   },
+   "ur": {
+    "name": "Al-Ahzab",
+    "meaning": "متحد گروہ"
+   },
+   "zh": {
+    "name": "Al-Ahzab",
+    "meaning": "同盟军"
+   }
+  }
+ },
+ {
+  "id": 34,
+  "name_ar": "سبإ",
+  "translit": "Saba",
+  "type": "meccan",
+  "ayah_count": 54,
+  "names": {
+   "en": {
+    "name": "Saba",
+    "meaning": "Sheba"
+   },
+   "bn": {
+    "name": "Saba",
+    "meaning": "রানী সাবা/শেবা"
+   },
+   "es": {
+    "name": "Saba",
+    "meaning": "Saba"
+   },
+   "fr": {
+    "name": "Saba",
+    "meaning": "Saba'"
+   },
+   "id": {
+    "name": "Saba",
+    "meaning": "Saba\\'"
+   },
+   "ru": {
+    "name": "Saba",
+    "meaning": "Сава"
+   },
+   "sv": {
+    "name": "Saba",
+    "meaning": "Saba"
+   },
+   "tr": {
+    "name": "Saba",
+    "meaning": "Sebe'"
+   },
+   "ur": {
+    "name": "Saba",
+    "meaning": "سبا"
+   },
+   "zh": {
+    "name": "Saba",
+    "meaning": "赛伯邑"
+   }
+  }
+ },
+ {
+  "id": 35,
+  "name_ar": "فاطر",
+  "translit": "Fatir",
+  "type": "meccan",
+  "ayah_count": 45,
+  "names": {
+   "en": {
+    "name": "Fatir",
+    "meaning": "Originator"
+   },
+   "bn": {
+    "name": "Fatir",
+    "meaning": "আদি স্রষ্টা"
+   },
+   "es": {
+    "name": "Fatir",
+    "meaning": "El Originador"
+   },
+   "fr": {
+    "name": "Fatir",
+    "meaning": "Le Créateur"
+   },
+   "id": {
+    "name": "Fatir",
+    "meaning": "Pencipta"
+   },
+   "ru": {
+    "name": "Fatir",
+    "meaning": "Творец"
+   },
+   "sv": {
+    "name": "Fatir",
+    "meaning": "Himlarnas Och Jordens Skapare"
+   },
+   "tr": {
+    "name": "Fatir",
+    "meaning": "Fâtır"
+   },
+   "ur": {
+    "name": "Fatir",
+    "meaning": "پیدا کرنے والا"
+   },
+   "zh": {
+    "name": "Fatir",
+    "meaning": "创造者"
+   }
+  }
+ },
+ {
+  "id": 36,
+  "name_ar": "يس",
+  "translit": "Ya-Sin",
+  "type": "meccan",
+  "ayah_count": 83,
+  "names": {
+   "en": {
+    "name": "Ya-Sin",
+    "meaning": "Ya Sin"
+   },
+   "bn": {
+    "name": "Ya-Sin",
+    "meaning": "ইয়াসীন"
+   },
+   "es": {
+    "name": "Ya-Sin",
+    "meaning": "Ya Sin"
+   },
+   "fr": {
+    "name": "Ya-Sin",
+    "meaning": "Ya-Sin"
+   },
+   "id": {
+    "name": "Ya-Sin",
+    "meaning": "Yas Sin"
+   },
+   "ru": {
+    "name": "Ya-Sin",
+    "meaning": "Йа Син"
+   },
+   "sv": {
+    "name": "Ya-Sin",
+    "meaning": "Ya-Sin"
+   },
+   "tr": {
+    "name": "Ya-Sin",
+    "meaning": "Yâsîn"
+   },
+   "ur": {
+    "name": "Ya-Sin",
+    "meaning": "یٰسٓ"
+   },
+   "zh": {
+    "name": "Ya-Sin",
+    "meaning": "雅辛"
+   }
+  }
+ },
+ {
+  "id": 37,
+  "name_ar": "الصافات",
+  "translit": "As-Saffat",
+  "type": "meccan",
+  "ayah_count": 182,
+  "names": {
+   "en": {
+    "name": "As-Saffat",
+    "meaning": "Those who set the Ranks"
+   },
+   "bn": {
+    "name": "As-Saffat",
+    "meaning": "সারিবদ্ধভাবে দাঁড়ানো"
+   },
+   "es": {
+    "name": "As-Saffat",
+    "meaning": "Los Que se Ponen en Filas"
+   },
+   "fr": {
+    "name": "As-Saffat",
+    "meaning": "Les rangés"
+   },
+   "id": {
+    "name": "As-Saffat",
+    "meaning": "Barisan-barisan"
+   },
+   "ru": {
+    "name": "As-Saffat",
+    "meaning": "Выстроившиеся в ряды"
+   },
+   "sv": {
+    "name": "As-Saffat",
+    "meaning": "I Sluten Ordning"
+   },
+   "tr": {
+    "name": "As-Saffat",
+    "meaning": "Sâffât"
+   },
+   "ur": {
+    "name": "As-Saffat",
+    "meaning": "صف باندھنے والے"
+   },
+   "zh": {
+    "name": "As-Saffat",
+    "meaning": "列班者"
+   }
+  }
+ },
+ {
+  "id": 38,
+  "name_ar": "ص",
+  "translit": "Sad",
+  "type": "meccan",
+  "ayah_count": 88,
+  "names": {
+   "en": {
+    "name": "Sad",
+    "meaning": "The Letter \"Saad\""
+   },
+   "bn": {
+    "name": "Sad",
+    "meaning": "আরবি বর্ণ সাদ"
+   },
+   "es": {
+    "name": "Sad",
+    "meaning": "Sad"
+   },
+   "fr": {
+    "name": "Sad",
+    "meaning": "Sad"
+   },
+   "id": {
+    "name": "Sad",
+    "meaning": "Shad"
+   },
+   "ru": {
+    "name": "Sad",
+    "meaning": "Сод"
+   },
+   "sv": {
+    "name": "Sad",
+    "meaning": "Sad"
+   },
+   "tr": {
+    "name": "Sad",
+    "meaning": "Sâd"
+   },
+   "ur": {
+    "name": "Sad",
+    "meaning": "صٓ"
+   },
+   "zh": {
+    "name": "Sad",
+    "meaning": "萨德"
+   }
+  }
+ },
+ {
+  "id": 39,
+  "name_ar": "الزمر",
+  "translit": "Az-Zumar",
+  "type": "meccan",
+  "ayah_count": 75,
+  "names": {
+   "en": {
+    "name": "Az-Zumar",
+    "meaning": "The Troops"
+   },
+   "bn": {
+    "name": "Az-Zumar",
+    "meaning": "দলবদ্ধ জনতা"
+   },
+   "es": {
+    "name": "Az-Zumar",
+    "meaning": "Los Grupos"
+   },
+   "fr": {
+    "name": "Az-Zumar",
+    "meaning": "Les groupes"
+   },
+   "id": {
+    "name": "Az-Zumar",
+    "meaning": "Para Rombongan"
+   },
+   "ru": {
+    "name": "Az-Zumar",
+    "meaning": "Толпы"
+   },
+   "sv": {
+    "name": "Az-Zumar",
+    "meaning": "Skarorna"
+   },
+   "tr": {
+    "name": "Az-Zumar",
+    "meaning": "Zümer"
+   },
+   "ur": {
+    "name": "Az-Zumar",
+    "meaning": "گروہ"
+   },
+   "zh": {
+    "name": "Az-Zumar",
+    "meaning": "队伍"
+   }
+  }
+ },
+ {
+  "id": 40,
+  "name_ar": "غافر",
+  "translit": "Ghafir",
+  "type": "meccan",
+  "ayah_count": 85,
+  "names": {
+   "en": {
+    "name": "Ghafir",
+    "meaning": "The Forgiver"
+   },
+   "bn": {
+    "name": "Ghafir",
+    "meaning": "ক্ষমাকারী"
+   },
+   "es": {
+    "name": "Ghafir",
+    "meaning": "El Perdonador"
+   },
+   "fr": {
+    "name": "Ghafir",
+    "meaning": "Le Pardonneur"
+   },
+   "id": {
+    "name": "Ghafir",
+    "meaning": "Sang Maha Pengampun"
+   },
+   "ru": {
+    "name": "Ghafir",
+    "meaning": "Прощающий"
+   },
+   "sv": {
+    "name": "Ghafir",
+    "meaning": "Han Som Förlåter"
+   },
+   "tr": {
+    "name": "Ghafir",
+    "meaning": "Mü'min"
+   },
+   "ur": {
+    "name": "Ghafir",
+    "meaning": "بخشنے والا"
+   },
+   "zh": {
+    "name": "Ghafir",
+    "meaning": "赦宥者"
+   }
+  }
+ },
+ {
+  "id": 41,
+  "name_ar": "فصلت",
+  "translit": "Fussilat",
+  "type": "meccan",
+  "ayah_count": 54,
+  "names": {
+   "en": {
+    "name": "Fussilat",
+    "meaning": "Explained in Detail"
+   },
+   "bn": {
+    "name": "Fussilat",
+    "meaning": "সুস্পষ্ট বিবরণ"
+   },
+   "es": {
+    "name": "Fussilat",
+    "meaning": "Se Han Expresado Con Claridad"
+   },
+   "fr": {
+    "name": "Fussilat",
+    "meaning": "Les versets explicites"
+   },
+   "id": {
+    "name": "Fussilat",
+    "meaning": "Yang Dijelaskan"
+   },
+   "ru": {
+    "name": "Fussilat",
+    "meaning": "Разъяснены"
+   },
+   "sv": {
+    "name": "Fussilat",
+    "meaning": "En Fast Och Klar Förkunnelse"
+   },
+   "tr": {
+    "name": "Fussilat",
+    "meaning": "Fussilet"
+   },
+   "ur": {
+    "name": "Fussilat",
+    "meaning": "مفصل"
+   },
+   "zh": {
+    "name": "Fussilat",
+    "meaning": "奉绥来特"
+   }
+  }
+ },
+ {
+  "id": 42,
+  "name_ar": "الشورى",
+  "translit": "Ash-Shuraa",
+  "type": "meccan",
+  "ayah_count": 53,
+  "names": {
+   "en": {
+    "name": "Ash-Shuraa",
+    "meaning": "The Consultation"
+   },
+   "bn": {
+    "name": "Ash-Shuraa",
+    "meaning": "পরামর্শ"
+   },
+   "es": {
+    "name": "Ash-Shuraa",
+    "meaning": "La Consulta"
+   },
+   "fr": {
+    "name": "Ash-Shuraa",
+    "meaning": "La concertation"
+   },
+   "id": {
+    "name": "Ash-Shuraa",
+    "meaning": "Musyawarah"
+   },
+   "ru": {
+    "name": "Ash-Shuraa",
+    "meaning": "Совет"
+   },
+   "sv": {
+    "name": "Ash-Shuraa",
+    "meaning": "Samråd"
+   },
+   "tr": {
+    "name": "Ash-Shuraa",
+    "meaning": "Şûrâ"
+   },
+   "ur": {
+    "name": "Ash-Shuraa",
+    "meaning": "شورٰی"
+   },
+   "zh": {
+    "name": "Ash-Shuraa",
+    "meaning": "协商"
+   }
+  }
+ },
+ {
+  "id": 43,
+  "name_ar": "الزخرف",
+  "translit": "Az-Zukhruf",
+  "type": "meccan",
+  "ayah_count": 89,
+  "names": {
+   "en": {
+    "name": "Az-Zukhruf",
+    "meaning": "The Ornaments of Gold"
+   },
+   "bn": {
+    "name": "Az-Zukhruf",
+    "meaning": "সোনাদানা"
+   },
+   "es": {
+    "name": "Az-Zukhruf",
+    "meaning": "Los Dorados"
+   },
+   "fr": {
+    "name": "Az-Zukhruf",
+    "meaning": "L'ornement"
+   },
+   "id": {
+    "name": "Az-Zukhruf",
+    "meaning": "Perhiasan"
+   },
+   "ru": {
+    "name": "Az-Zukhruf",
+    "meaning": "Украшения"
+   },
+   "sv": {
+    "name": "Az-Zukhruf",
+    "meaning": "Guld"
+   },
+   "tr": {
+    "name": "Az-Zukhruf",
+    "meaning": "Zuhruf"
+   },
+   "ur": {
+    "name": "Az-Zukhruf",
+    "meaning": "سونے کی چمک"
+   },
+   "zh": {
+    "name": "Az-Zukhruf",
+    "meaning": "金饰"
+   }
+  }
+ },
+ {
+  "id": 44,
+  "name_ar": "الدخان",
+  "translit": "Ad-Dukhan",
+  "type": "meccan",
+  "ayah_count": 59,
+  "names": {
+   "en": {
+    "name": "Ad-Dukhan",
+    "meaning": "The Smoke"
+   },
+   "bn": {
+    "name": "Ad-Dukhan",
+    "meaning": "ধোঁয়া"
+   },
+   "es": {
+    "name": "Ad-Dukhan",
+    "meaning": "El Humo"
+   },
+   "fr": {
+    "name": "Ad-Dukhan",
+    "meaning": "La fumée"
+   },
+   "id": {
+    "name": "Ad-Dukhan",
+    "meaning": "Kabut"
+   },
+   "ru": {
+    "name": "Ad-Dukhan",
+    "meaning": "Дым"
+   },
+   "sv": {
+    "name": "Ad-Dukhan",
+    "meaning": "Rök"
+   },
+   "tr": {
+    "name": "Ad-Dukhan",
+    "meaning": "Duhân"
+   },
+   "ur": {
+    "name": "Ad-Dukhan",
+    "meaning": "دھواں"
+   },
+   "zh": {
+    "name": "Ad-Dukhan",
+    "meaning": "烟雾"
+   }
+  }
+ },
+ {
+  "id": 45,
+  "name_ar": "الجاثية",
+  "translit": "Al-Jathiyah",
+  "type": "meccan",
+  "ayah_count": 37,
+  "names": {
+   "en": {
+    "name": "Al-Jathiyah",
+    "meaning": "The Crouching"
+   },
+   "bn": {
+    "name": "Al-Jathiyah",
+    "meaning": "নতজানু"
+   },
+   "es": {
+    "name": "Al-Jathiyah",
+    "meaning": "La Arrodillada"
+   },
+   "fr": {
+    "name": "Al-Jathiyah",
+    "meaning": "L'agenouillée"
+   },
+   "id": {
+    "name": "Al-Jathiyah",
+    "meaning": "Yang Bertekuk Lutut"
+   },
+   "ru": {
+    "name": "Al-Jathiyah",
+    "meaning": "Коленопреклоненные"
+   },
+   "sv": {
+    "name": "Al-Jathiyah",
+    "meaning": "På Knä"
+   },
+   "tr": {
+    "name": "Al-Jathiyah",
+    "meaning": "Câsiye"
+   },
+   "ur": {
+    "name": "Al-Jathiyah",
+    "meaning": "زانوٗوں کے بل گری ہوئی"
+   },
+   "zh": {
+    "name": "Al-Jathiyah",
+    "meaning": "屈膝"
+   }
+  }
+ },
+ {
+  "id": 46,
+  "name_ar": "الأحقاف",
+  "translit": "Al-Ahqaf",
+  "type": "meccan",
+  "ayah_count": 35,
+  "names": {
+   "en": {
+    "name": "Al-Ahqaf",
+    "meaning": "The Wind-Curved Sandhills"
+   },
+   "bn": {
+    "name": "Al-Ahqaf",
+    "meaning": "বালুর পাহাড়"
+   },
+   "es": {
+    "name": "Al-Ahqaf",
+    "meaning": "Las Dunas"
+   },
+   "fr": {
+    "name": "Al-Ahqaf",
+    "meaning": "Al-Ahqaf"
+   },
+   "id": {
+    "name": "Al-Ahqaf",
+    "meaning": "Bukit-bukir Pasir"
+   },
+   "ru": {
+    "name": "Al-Ahqaf",
+    "meaning": "Барханы"
+   },
+   "sv": {
+    "name": "Al-Ahqaf",
+    "meaning": "Sanddynorna"
+   },
+   "tr": {
+    "name": "Al-Ahqaf",
+    "meaning": "Ahkâf"
+   },
+   "ur": {
+    "name": "Al-Ahqaf",
+    "meaning": "ریگستان"
+   },
+   "zh": {
+    "name": "Al-Ahqaf",
+    "meaning": "沙丘"
+   }
+  }
+ },
+ {
+  "id": 47,
+  "name_ar": "محمد",
+  "translit": "Muhammad",
+  "type": "medinan",
+  "ayah_count": 38,
+  "names": {
+   "en": {
+    "name": "Muhammad",
+    "meaning": "Muhammad"
+   },
+   "bn": {
+    "name": "Muhammad",
+    "meaning": "নবী মুহাম্মদ"
+   },
+   "es": {
+    "name": "Muhammad",
+    "meaning": "Muhammad"
+   },
+   "fr": {
+    "name": "Muhammad",
+    "meaning": "Mouhammad"
+   },
+   "id": {
+    "name": "Muhammad",
+    "meaning": "Muhammad"
+   },
+   "ru": {
+    "name": "Muhammad",
+    "meaning": "Мухаммад"
+   },
+   "sv": {
+    "name": "Muhammad",
+    "meaning": "Muhammad"
+   },
+   "tr": {
+    "name": "Muhammad",
+    "meaning": "Muhammed"
+   },
+   "ur": {
+    "name": "Muhammad",
+    "meaning": "محمدﷺ"
+   },
+   "zh": {
+    "name": "Muhammad",
+    "meaning": "穆罕默德"
+   }
+  }
+ },
+ {
+  "id": 48,
+  "name_ar": "الفتح",
+  "translit": "Al-Fath",
+  "type": "medinan",
+  "ayah_count": 29,
+  "names": {
+   "en": {
+    "name": "Al-Fath",
+    "meaning": "The Victory"
+   },
+   "bn": {
+    "name": "Al-Fath",
+    "meaning": "বিজয়"
+   },
+   "es": {
+    "name": "Al-Fath",
+    "meaning": "La Victoria"
+   },
+   "fr": {
+    "name": "Al-Fath",
+    "meaning": "La victoire éclatante"
+   },
+   "id": {
+    "name": "Al-Fath",
+    "meaning": "Kemenangan"
+   },
+   "ru": {
+    "name": "Al-Fath",
+    "meaning": "Победа"
+   },
+   "sv": {
+    "name": "Al-Fath",
+    "meaning": "Segern"
+   },
+   "tr": {
+    "name": "Al-Fath",
+    "meaning": "Fetih"
+   },
+   "ur": {
+    "name": "Al-Fath",
+    "meaning": "فتح"
+   },
+   "zh": {
+    "name": "Al-Fath",
+    "meaning": "胜利"
+   }
+  }
+ },
+ {
+  "id": 49,
+  "name_ar": "الحجرات",
+  "translit": "Al-Hujurat",
+  "type": "medinan",
+  "ayah_count": 18,
+  "names": {
+   "en": {
+    "name": "Al-Hujurat",
+    "meaning": "The Rooms"
+   },
+   "bn": {
+    "name": "Al-Hujurat",
+    "meaning": "আবাস"
+   },
+   "es": {
+    "name": "Al-Hujurat",
+    "meaning": "Los Aposentos Privados"
+   },
+   "fr": {
+    "name": "Al-Hujurat",
+    "meaning": "Les appartements"
+   },
+   "id": {
+    "name": "Al-Hujurat",
+    "meaning": "Kamar-kamar"
+   },
+   "ru": {
+    "name": "Al-Hujurat",
+    "meaning": "Комнаты"
+   },
+   "sv": {
+    "name": "Al-Hujurat",
+    "meaning": "De Inre Rummen"
+   },
+   "tr": {
+    "name": "Al-Hujurat",
+    "meaning": "Hucurât"
+   },
+   "ur": {
+    "name": "Al-Hujurat",
+    "meaning": "حجرے"
+   },
+   "zh": {
+    "name": "Al-Hujurat",
+    "meaning": "寝室"
+   }
+  }
+ },
+ {
+  "id": 50,
+  "name_ar": "ق",
+  "translit": "Qaf",
+  "type": "meccan",
+  "ayah_count": 45,
+  "names": {
+   "en": {
+    "name": "Qaf",
+    "meaning": "The Letter \"Qaf\""
+   },
+   "bn": {
+    "name": "Qaf",
+    "meaning": "কাফ"
+   },
+   "es": {
+    "name": "Qaf",
+    "meaning": "Qaf"
+   },
+   "fr": {
+    "name": "Qaf",
+    "meaning": "Qaf"
+   },
+   "id": {
+    "name": "Qaf",
+    "meaning": "Qaf"
+   },
+   "ru": {
+    "name": "Qaf",
+    "meaning": "Каф"
+   },
+   "sv": {
+    "name": "Qaf",
+    "meaning": "Qaf"
+   },
+   "tr": {
+    "name": "Qaf",
+    "meaning": "Kâf"
+   },
+   "ur": {
+    "name": "Qaf",
+    "meaning": "قٓ"
+   },
+   "zh": {
+    "name": "Qaf",
+    "meaning": "戛弗"
+   }
+  }
+ },
+ {
+  "id": 51,
+  "name_ar": "الذاريات",
+  "translit": "Adh-Dhariyat",
+  "type": "meccan",
+  "ayah_count": 60,
+  "names": {
+   "en": {
+    "name": "Adh-Dhariyat",
+    "meaning": "The Winnowing Winds"
+   },
+   "bn": {
+    "name": "Adh-Dhariyat",
+    "meaning": "বিক্ষেপকারী বাতাস"
+   },
+   "es": {
+    "name": "Adh-Dhariyat",
+    "meaning": "Los Que Levantan un Torbellino"
+   },
+   "fr": {
+    "name": "Adh-Dhariyat",
+    "meaning": "Qui éparpillent"
+   },
+   "id": {
+    "name": "Adh-Dhariyat",
+    "meaning": "Angin yang Menerbangkan"
+   },
+   "ru": {
+    "name": "Adh-Dhariyat",
+    "meaning": "Рассеивающие прах"
+   },
+   "sv": {
+    "name": "Adh-Dhariyat",
+    "meaning": "De Som Virvlar Upp"
+   },
+   "tr": {
+    "name": "Adh-Dhariyat",
+    "meaning": "Zâriyât"
+   },
+   "ur": {
+    "name": "Adh-Dhariyat",
+    "meaning": "بکھیرنے والیاں"
+   },
+   "zh": {
+    "name": "Adh-Dhariyat",
+    "meaning": "播种者"
+   }
+  }
+ },
+ {
+  "id": 52,
+  "name_ar": "الطور",
+  "translit": "At-Tur",
+  "type": "meccan",
+  "ayah_count": 49,
+  "names": {
+   "en": {
+    "name": "At-Tur",
+    "meaning": "The Mount"
+   },
+   "bn": {
+    "name": "At-Tur",
+    "meaning": "পাহাড়"
+   },
+   "es": {
+    "name": "At-Tur",
+    "meaning": "El Monte"
+   },
+   "fr": {
+    "name": "At-Tur",
+    "meaning": "Le mont At-Tour"
+   },
+   "id": {
+    "name": "At-Tur",
+    "meaning": "Bukit"
+   },
+   "ru": {
+    "name": "At-Tur",
+    "meaning": "Гора"
+   },
+   "sv": {
+    "name": "At-Tur",
+    "meaning": "Sinai Berg"
+   },
+   "tr": {
+    "name": "At-Tur",
+    "meaning": "Tûr"
+   },
+   "ur": {
+    "name": "At-Tur",
+    "meaning": "طور پہاڑ"
+   },
+   "zh": {
+    "name": "At-Tur",
+    "meaning": "山岳"
+   }
+  }
+ },
+ {
+  "id": 53,
+  "name_ar": "النجم",
+  "translit": "An-Najm",
+  "type": "meccan",
+  "ayah_count": 62,
+  "names": {
+   "en": {
+    "name": "An-Najm",
+    "meaning": "The Star"
+   },
+   "bn": {
+    "name": "An-Najm",
+    "meaning": "তারা"
+   },
+   "es": {
+    "name": "An-Najm",
+    "meaning": "El Astro"
+   },
+   "fr": {
+    "name": "An-Najm",
+    "meaning": "L'étoile"
+   },
+   "id": {
+    "name": "An-Najm",
+    "meaning": "Bintang"
+   },
+   "ru": {
+    "name": "An-Najm",
+    "meaning": "Звезда"
+   },
+   "sv": {
+    "name": "An-Najm",
+    "meaning": "Stjärnan"
+   },
+   "tr": {
+    "name": "An-Najm",
+    "meaning": "Necm"
+   },
+   "ur": {
+    "name": "An-Najm",
+    "meaning": "ستارہ"
+   },
+   "zh": {
+    "name": "An-Najm",
+    "meaning": "星宿"
+   }
+  }
+ },
+ {
+  "id": 54,
+  "name_ar": "القمر",
+  "translit": "Al-Qamar",
+  "type": "meccan",
+  "ayah_count": 55,
+  "names": {
+   "en": {
+    "name": "Al-Qamar",
+    "meaning": "The Moon"
+   },
+   "bn": {
+    "name": "Al-Qamar",
+    "meaning": "চাঁদ"
+   },
+   "es": {
+    "name": "Al-Qamar",
+    "meaning": "La Luna"
+   },
+   "fr": {
+    "name": "Al-Qamar",
+    "meaning": "La lune"
+   },
+   "id": {
+    "name": "Al-Qamar",
+    "meaning": "Bulan"
+   },
+   "ru": {
+    "name": "Al-Qamar",
+    "meaning": "Месяц"
+   },
+   "sv": {
+    "name": "Al-Qamar",
+    "meaning": "Månen"
+   },
+   "tr": {
+    "name": "Al-Qamar",
+    "meaning": "Kamer"
+   },
+   "ur": {
+    "name": "Al-Qamar",
+    "meaning": "چاند"
+   },
+   "zh": {
+    "name": "Al-Qamar",
+    "meaning": "月亮"
+   }
+  }
+ },
+ {
+  "id": 55,
+  "name_ar": "الرحمن",
+  "translit": "Ar-Rahman",
+  "type": "medinan",
+  "ayah_count": 78,
+  "names": {
+   "en": {
+    "name": "Ar-Rahman",
+    "meaning": "The Beneficent"
+   },
+   "bn": {
+    "name": "Ar-Rahman",
+    "meaning": "পরম করুণাময়"
+   },
+   "es": {
+    "name": "Ar-Rahman",
+    "meaning": "El Misericordioso"
+   },
+   "fr": {
+    "name": "Ar-Rahman",
+    "meaning": "Le Tout Miséricordieux"
+   },
+   "id": {
+    "name": "Ar-Rahman",
+    "meaning": "Yang Maha Pemurah"
+   },
+   "ru": {
+    "name": "Ar-Rahman",
+    "meaning": "Милостивый"
+   },
+   "sv": {
+    "name": "Ar-Rahman",
+    "meaning": "Den Nåderike"
+   },
+   "tr": {
+    "name": "Ar-Rahman",
+    "meaning": "Rahmân"
+   },
+   "ur": {
+    "name": "Ar-Rahman",
+    "meaning": "مہربان"
+   },
+   "zh": {
+    "name": "Ar-Rahman",
+    "meaning": "至仁主"
+   }
+  }
+ },
+ {
+  "id": 56,
+  "name_ar": "الواقعة",
+  "translit": "Al-Waqi'ah",
+  "type": "meccan",
+  "ayah_count": 96,
+  "names": {
+   "en": {
+    "name": "Al-Waqi'ah",
+    "meaning": "The Inevitable"
+   },
+   "bn": {
+    "name": "Al-Waqi'ah",
+    "meaning": "নিশ্চিত ঘটনা"
+   },
+   "es": {
+    "name": "Al-Waqi'ah",
+    "meaning": "Lo Que ha de Ocurrir"
+   },
+   "fr": {
+    "name": "Al-Waqi'ah",
+    "meaning": "L'inévitable"
+   },
+   "id": {
+    "name": "Al-Waqi'ah",
+    "meaning": "Hari Kiamat"
+   },
+   "ru": {
+    "name": "Al-Waqi'ah",
+    "meaning": "Событие"
+   },
+   "sv": {
+    "name": "Al-Waqi'ah",
+    "meaning": "Det Som Måste Komma"
+   },
+   "tr": {
+    "name": "Al-Waqi'ah",
+    "meaning": "Vâkıa"
+   },
+   "ur": {
+    "name": "Al-Waqi'ah",
+    "meaning": "واقعہ ہونے والی قیامت"
+   },
+   "zh": {
+    "name": "Al-Waqi'ah",
+    "meaning": "大事"
+   }
+  }
+ },
+ {
+  "id": 57,
+  "name_ar": "الحديد",
+  "translit": "Al-Hadid",
+  "type": "medinan",
+  "ayah_count": 29,
+  "names": {
+   "en": {
+    "name": "Al-Hadid",
+    "meaning": "The Iron"
+   },
+   "bn": {
+    "name": "Al-Hadid",
+    "meaning": "লোহা"
+   },
+   "es": {
+    "name": "Al-Hadid",
+    "meaning": "El Hierro"
+   },
+   "fr": {
+    "name": "Al-Hadid",
+    "meaning": "Le fer"
+   },
+   "id": {
+    "name": "Al-Hadid",
+    "meaning": "Besi"
+   },
+   "ru": {
+    "name": "Al-Hadid",
+    "meaning": "Железо"
+   },
+   "sv": {
+    "name": "Al-Hadid",
+    "meaning": "Järnet"
+   },
+   "tr": {
+    "name": "Al-Hadid",
+    "meaning": "Hadîd"
+   },
+   "ur": {
+    "name": "Al-Hadid",
+    "meaning": "فولاد"
+   },
+   "zh": {
+    "name": "Al-Hadid",
+    "meaning": "铁"
+   }
+  }
+ },
+ {
+  "id": 58,
+  "name_ar": "المجادلة",
+  "translit": "Al-Mujadila",
+  "type": "medinan",
+  "ayah_count": 22,
+  "names": {
+   "en": {
+    "name": "Al-Mujadila",
+    "meaning": "The Pleading Woman"
+   },
+   "bn": {
+    "name": "Al-Mujadila",
+    "meaning": "অনুযোগকারিণী"
+   },
+   "es": {
+    "name": "Al-Mujadila",
+    "meaning": "La Discusión"
+   },
+   "fr": {
+    "name": "Al-Mujadila",
+    "meaning": "La discussion"
+   },
+   "id": {
+    "name": "Al-Mujadila",
+    "meaning": "Wanita yang Menggugat"
+   },
+   "ru": {
+    "name": "Al-Mujadila",
+    "meaning": "Препирающаяся"
+   },
+   "sv": {
+    "name": "Al-Mujadila",
+    "meaning": "Hon Som Vädjar"
+   },
+   "tr": {
+    "name": "Al-Mujadila",
+    "meaning": "Mücâdele"
+   },
+   "ur": {
+    "name": "Al-Mujadila",
+    "meaning": "جھگڑنے والی"
+   },
+   "zh": {
+    "name": "Al-Mujadila",
+    "meaning": "辩诉者"
+   }
+  }
+ },
+ {
+  "id": 59,
+  "name_ar": "الحشر",
+  "translit": "Al-Hashr",
+  "type": "medinan",
+  "ayah_count": 24,
+  "names": {
+   "en": {
+    "name": "Al-Hashr",
+    "meaning": "The Exile"
+   },
+   "bn": {
+    "name": "Al-Hashr",
+    "meaning": "সমাবেশ"
+   },
+   "es": {
+    "name": "Al-Hashr",
+    "meaning": "La Concentración"
+   },
+   "fr": {
+    "name": "Al-Hashr",
+    "meaning": "L'exode"
+   },
+   "id": {
+    "name": "Al-Hashr",
+    "meaning": "Pengusiran"
+   },
+   "ru": {
+    "name": "Al-Hashr",
+    "meaning": "Сбор"
+   },
+   "sv": {
+    "name": "Al-Hashr",
+    "meaning": "Mönstringen"
+   },
+   "tr": {
+    "name": "Al-Hashr",
+    "meaning": "Haşr"
+   },
+   "ur": {
+    "name": "Al-Hashr",
+    "meaning": "حشر"
+   },
+   "zh": {
+    "name": "Al-Hashr",
+    "meaning": "放逐"
+   }
+  }
+ },
+ {
+  "id": 60,
+  "name_ar": "الممتحنة",
+  "translit": "Al-Mumtahanah",
+  "type": "medinan",
+  "ayah_count": 13,
+  "names": {
+   "en": {
+    "name": "Al-Mumtahanah",
+    "meaning": "She that is to be examined"
+   },
+   "bn": {
+    "name": "Al-Mumtahanah",
+    "meaning": "নারী, যাকে পরীক্ষা করা হবে"
+   },
+   "es": {
+    "name": "Al-Mumtahanah",
+    "meaning": "La Examinada"
+   },
+   "fr": {
+    "name": "Al-Mumtahanah",
+    "meaning": "L'éprouvée"
+   },
+   "id": {
+    "name": "Al-Mumtahanah",
+    "meaning": "Wanita yang Diuji"
+   },
+   "ru": {
+    "name": "Al-Mumtahanah",
+    "meaning": "Испытуемая"
+   },
+   "sv": {
+    "name": "Al-Mumtahanah",
+    "meaning": "Den Som Skall Förhöras"
+   },
+   "tr": {
+    "name": "Al-Mumtahanah",
+    "meaning": "Mümtehine"
+   },
+   "ur": {
+    "name": "Al-Mumtahanah",
+    "meaning": "امتحان لی جانے والی"
+   },
+   "zh": {
+    "name": "Al-Mumtahanah",
+    "meaning": "受考验的妇人"
+   }
+  }
+ },
+ {
+  "id": 61,
+  "name_ar": "الصف",
+  "translit": "As-Saf",
+  "type": "medinan",
+  "ayah_count": 14,
+  "names": {
+   "en": {
+    "name": "As-Saf",
+    "meaning": "The Ranks"
+   },
+   "bn": {
+    "name": "As-Saf",
+    "meaning": "সারিবদ্ধ সৈন্যদল"
+   },
+   "es": {
+    "name": "As-Saf",
+    "meaning": "La Fila"
+   },
+   "fr": {
+    "name": "As-Saf",
+    "meaning": "Le rang"
+   },
+   "id": {
+    "name": "As-Saf",
+    "meaning": "Barisan"
+   },
+   "ru": {
+    "name": "As-Saf",
+    "meaning": "Ряды"
+   },
+   "sv": {
+    "name": "As-Saf",
+    "meaning": "I Slutna Led"
+   },
+   "tr": {
+    "name": "As-Saf",
+    "meaning": "Saf"
+   },
+   "ur": {
+    "name": "As-Saf",
+    "meaning": "صف"
+   },
+   "zh": {
+    "name": "As-Saf",
+    "meaning": "列阵"
+   }
+  }
+ },
+ {
+  "id": 62,
+  "name_ar": "الجمعة",
+  "translit": "Al-Jumu'ah",
+  "type": "medinan",
+  "ayah_count": 11,
+  "names": {
+   "en": {
+    "name": "Al-Jumu'ah",
+    "meaning": "The Congregation, Friday"
+   },
+   "bn": {
+    "name": "Al-Jumu'ah",
+    "meaning": "সম্মেলন/শুক্রবার"
+   },
+   "es": {
+    "name": "Al-Jumu'ah",
+    "meaning": "El Viernes"
+   },
+   "fr": {
+    "name": "Al-Jumu'ah",
+    "meaning": "Le vendredi"
+   },
+   "id": {
+    "name": "Al-Jumu'ah",
+    "meaning": "Hari Jum\\'at"
+   },
+   "ru": {
+    "name": "Al-Jumu'ah",
+    "meaning": "Собрание"
+   },
+   "sv": {
+    "name": "Al-Jumu'ah",
+    "meaning": "Fredagsbönen"
+   },
+   "tr": {
+    "name": "Al-Jumu'ah",
+    "meaning": "Cuma"
+   },
+   "ur": {
+    "name": "Al-Jumu'ah",
+    "meaning": "جمعہ"
+   },
+   "zh": {
+    "name": "Al-Jumu'ah",
+    "meaning": "聚礼"
+   }
+  }
+ },
+ {
+  "id": 63,
+  "name_ar": "المنافقون",
+  "translit": "Al-Munafiqun",
+  "type": "medinan",
+  "ayah_count": 11,
+  "names": {
+   "en": {
+    "name": "Al-Munafiqun",
+    "meaning": "The Hypocrites"
+   },
+   "bn": {
+    "name": "Al-Munafiqun",
+    "meaning": "ভণ্ড বিশ্বাসী"
+   },
+   "es": {
+    "name": "Al-Munafiqun",
+    "meaning": "Los Hipócritas"
+   },
+   "fr": {
+    "name": "Al-Munafiqun",
+    "meaning": "Les hypocrites"
+   },
+   "id": {
+    "name": "Al-Munafiqun",
+    "meaning": "Kaum Munafik"
+   },
+   "ru": {
+    "name": "Al-Munafiqun",
+    "meaning": "Лицемеры"
+   },
+   "sv": {
+    "name": "Al-Munafiqun",
+    "meaning": "Hycklarna"
+   },
+   "tr": {
+    "name": "Al-Munafiqun",
+    "meaning": "Münâfikûn"
+   },
+   "ur": {
+    "name": "Al-Munafiqun",
+    "meaning": "منافقین"
+   },
+   "zh": {
+    "name": "Al-Munafiqun",
+    "meaning": "伪信者"
+   }
+  }
+ },
+ {
+  "id": 64,
+  "name_ar": "التغابن",
+  "translit": "At-Taghabun",
+  "type": "medinan",
+  "ayah_count": 18,
+  "names": {
+   "en": {
+    "name": "At-Taghabun",
+    "meaning": "The Mutual Disillusion"
+   },
+   "bn": {
+    "name": "At-Taghabun",
+    "meaning": "মোহ অপসারণ"
+   },
+   "es": {
+    "name": "At-Taghabun",
+    "meaning": "El Desengaño"
+   },
+   "fr": {
+    "name": "At-Taghabun",
+    "meaning": "La grande perte"
+   },
+   "id": {
+    "name": "At-Taghabun",
+    "meaning": "Hari Dinampakkan Kesalahan"
+   },
+   "ru": {
+    "name": "At-Taghabun",
+    "meaning": "Взаимное обделение"
+   },
+   "sv": {
+    "name": "At-Taghabun",
+    "meaning": "Då Vinnarna Och Förlorarna Byter Plats"
+   },
+   "tr": {
+    "name": "At-Taghabun",
+    "meaning": "Tegâbün"
+   },
+   "ur": {
+    "name": "At-Taghabun",
+    "meaning": "ہار جیت"
+   },
+   "zh": {
+    "name": "At-Taghabun",
+    "meaning": "相欺"
+   }
+  }
+ },
+ {
+  "id": 65,
+  "name_ar": "الطلاق",
+  "translit": "At-Talaq",
+  "type": "medinan",
+  "ayah_count": 12,
+  "names": {
+   "en": {
+    "name": "At-Talaq",
+    "meaning": "The Divorce"
+   },
+   "bn": {
+    "name": "At-Talaq",
+    "meaning": "তালাক"
+   },
+   "es": {
+    "name": "At-Talaq",
+    "meaning": "El Divorcio"
+   },
+   "fr": {
+    "name": "At-Talaq",
+    "meaning": "Le divorce"
+   },
+   "id": {
+    "name": "At-Talaq",
+    "meaning": "Perceraian"
+   },
+   "ru": {
+    "name": "At-Talaq",
+    "meaning": "Развод"
+   },
+   "sv": {
+    "name": "At-Talaq",
+    "meaning": "Skilsmässa"
+   },
+   "tr": {
+    "name": "At-Talaq",
+    "meaning": "Talâk"
+   },
+   "ur": {
+    "name": "At-Talaq",
+    "meaning": "طلاق"
+   },
+   "zh": {
+    "name": "At-Talaq",
+    "meaning": "离婚"
+   }
+  }
+ },
+ {
+  "id": 66,
+  "name_ar": "التحريم",
+  "translit": "At-Tahrim",
+  "type": "medinan",
+  "ayah_count": 12,
+  "names": {
+   "en": {
+    "name": "At-Tahrim",
+    "meaning": "The Prohibition"
+   },
+   "bn": {
+    "name": "At-Tahrim",
+    "meaning": "নিষিদ্ধকরণ"
+   },
+   "es": {
+    "name": "At-Tahrim",
+    "meaning": "La Prohibición"
+   },
+   "fr": {
+    "name": "At-Tahrim",
+    "meaning": "L'interdiction"
+   },
+   "id": {
+    "name": "At-Tahrim",
+    "meaning": "Mengharamkan"
+   },
+   "ru": {
+    "name": "At-Tahrim",
+    "meaning": "Запрещение"
+   },
+   "sv": {
+    "name": "At-Tahrim",
+    "meaning": "Förbudet"
+   },
+   "tr": {
+    "name": "At-Tahrim",
+    "meaning": "Tahrîm"
+   },
+   "ur": {
+    "name": "At-Tahrim",
+    "meaning": "حرمت"
+   },
+   "zh": {
+    "name": "At-Tahrim",
+    "meaning": "禁戒"
+   }
+  }
+ },
+ {
+  "id": 67,
+  "name_ar": "الملك",
+  "translit": "Al-Mulk",
+  "type": "meccan",
+  "ayah_count": 30,
+  "names": {
+   "en": {
+    "name": "Al-Mulk",
+    "meaning": "The Sovereignty"
+   },
+   "bn": {
+    "name": "Al-Mulk",
+    "meaning": "সার্বভৌম কর্তৃত্ব"
+   },
+   "es": {
+    "name": "Al-Mulk",
+    "meaning": "La Soberanía"
+   },
+   "fr": {
+    "name": "Al-Mulk",
+    "meaning": "La royauté"
+   },
+   "id": {
+    "name": "Al-Mulk",
+    "meaning": "Kerajaan"
+   },
+   "ru": {
+    "name": "Al-Mulk",
+    "meaning": "Власть"
+   },
+   "sv": {
+    "name": "Al-Mulk",
+    "meaning": "Herravälde"
+   },
+   "tr": {
+    "name": "Al-Mulk",
+    "meaning": "Mülk"
+   },
+   "ur": {
+    "name": "Al-Mulk",
+    "meaning": "ملک"
+   },
+   "zh": {
+    "name": "Al-Mulk",
+    "meaning": "国权"
+   }
+  }
+ },
+ {
+  "id": 68,
+  "name_ar": "القلم",
+  "translit": "Al-Qalam",
+  "type": "meccan",
+  "ayah_count": 52,
+  "names": {
+   "en": {
+    "name": "Al-Qalam",
+    "meaning": "The Pen"
+   },
+   "bn": {
+    "name": "Al-Qalam",
+    "meaning": "কলম"
+   },
+   "es": {
+    "name": "Al-Qalam",
+    "meaning": "El Cálamo"
+   },
+   "fr": {
+    "name": "Al-Qalam",
+    "meaning": "La plume"
+   },
+   "id": {
+    "name": "Al-Qalam",
+    "meaning": "Pena"
+   },
+   "ru": {
+    "name": "Al-Qalam",
+    "meaning": "Письменная трость"
+   },
+   "sv": {
+    "name": "Al-Qalam",
+    "meaning": "Pennan"
+   },
+   "tr": {
+    "name": "Al-Qalam",
+    "meaning": "Kalem"
+   },
+   "ur": {
+    "name": "Al-Qalam",
+    "meaning": "قلم"
+   },
+   "zh": {
+    "name": "Al-Qalam",
+    "meaning": "笔"
+   }
+  }
+ },
+ {
+  "id": 69,
+  "name_ar": "الحاقة",
+  "translit": "Al-Haqqah",
+  "type": "meccan",
+  "ayah_count": 52,
+  "names": {
+   "en": {
+    "name": "Al-Haqqah",
+    "meaning": "The Reality"
+   },
+   "bn": {
+    "name": "Al-Haqqah",
+    "meaning": "নিশ্চিত সত্য"
+   },
+   "es": {
+    "name": "Al-Haqqah",
+    "meaning": "La Verdad Indefectible"
+   },
+   "fr": {
+    "name": "Al-Haqqah",
+    "meaning": "L'inéluctable"
+   },
+   "id": {
+    "name": "Al-Haqqah",
+    "meaning": "Kenyataan (Hari Kiamat)"
+   },
+   "ru": {
+    "name": "Al-Haqqah",
+    "meaning": "Неминуемое"
+   },
+   "sv": {
+    "name": "Al-Haqqah",
+    "meaning": "Sanningens Stund"
+   },
+   "tr": {
+    "name": "Al-Haqqah",
+    "meaning": "Hâkka"
+   },
+   "ur": {
+    "name": "Al-Haqqah",
+    "meaning": "حق ہونے والی"
+   },
+   "zh": {
+    "name": "Al-Haqqah",
+    "meaning": "真灾"
+   }
+  }
+ },
+ {
+  "id": 70,
+  "name_ar": "المعارج",
+  "translit": "Al-Ma'arij",
+  "type": "meccan",
+  "ayah_count": 44,
+  "names": {
+   "en": {
+    "name": "Al-Ma'arij",
+    "meaning": "The Ascending Stairways"
+   },
+   "bn": {
+    "name": "Al-Ma'arij",
+    "meaning": "উন্নয়নের সোপান"
+   },
+   "es": {
+    "name": "Al-Ma'arij",
+    "meaning": "Los Grados de Elevación"
+   },
+   "fr": {
+    "name": "Al-Ma'arij",
+    "meaning": "Les voies d'ascension"
+   },
+   "id": {
+    "name": "Al-Ma'arij",
+    "meaning": "Tempat yang Naik"
+   },
+   "ru": {
+    "name": "Al-Ma'arij",
+    "meaning": "Ступени"
+   },
+   "sv": {
+    "name": "Al-Ma'arij",
+    "meaning": "Vägarna Upp Till Gud"
+   },
+   "tr": {
+    "name": "Al-Ma'arij",
+    "meaning": "Meâric"
+   },
+   "ur": {
+    "name": "Al-Ma'arij",
+    "meaning": "عروج"
+   },
+   "zh": {
+    "name": "Al-Ma'arij",
+    "meaning": "天梯"
+   }
+  }
+ },
+ {
+  "id": 71,
+  "name_ar": "نوح",
+  "translit": "Nuh",
+  "type": "meccan",
+  "ayah_count": 28,
+  "names": {
+   "en": {
+    "name": "Nuh",
+    "meaning": "Noah"
+   },
+   "bn": {
+    "name": "Nuh",
+    "meaning": "নবী নূহ"
+   },
+   "es": {
+    "name": "Nuh",
+    "meaning": "Noé"
+   },
+   "fr": {
+    "name": "Nuh",
+    "meaning": "Noé"
+   },
+   "id": {
+    "name": "Nuh",
+    "meaning": "Nuh"
+   },
+   "ru": {
+    "name": "Nuh",
+    "meaning": "Нух"
+   },
+   "sv": {
+    "name": "Nuh",
+    "meaning": "Noa"
+   },
+   "tr": {
+    "name": "Nuh",
+    "meaning": "Nûh"
+   },
+   "ur": {
+    "name": "Nuh",
+    "meaning": "نوح"
+   },
+   "zh": {
+    "name": "Nuh",
+    "meaning": "努哈"
+   }
+  }
+ },
+ {
+  "id": 72,
+  "name_ar": "الجن",
+  "translit": "Al-Jinn",
+  "type": "meccan",
+  "ayah_count": 28,
+  "names": {
+   "en": {
+    "name": "Al-Jinn",
+    "meaning": "The Jinn"
+   },
+   "bn": {
+    "name": "Al-Jinn",
+    "meaning": "জিন সম্প্রদায়"
+   },
+   "es": {
+    "name": "Al-Jinn",
+    "meaning": "Los Genios"
+   },
+   "fr": {
+    "name": "Al-Jinn",
+    "meaning": "Les djinns"
+   },
+   "id": {
+    "name": "Al-Jinn",
+    "meaning": "Jin"
+   },
+   "ru": {
+    "name": "Al-Jinn",
+    "meaning": "Джинны"
+   },
+   "sv": {
+    "name": "Al-Jinn",
+    "meaning": "Osynliga Väsen"
+   },
+   "tr": {
+    "name": "Al-Jinn",
+    "meaning": "Cin"
+   },
+   "ur": {
+    "name": "Al-Jinn",
+    "meaning": "جن"
+   },
+   "zh": {
+    "name": "Al-Jinn",
+    "meaning": "精灵"
+   }
+  }
+ },
+ {
+  "id": 73,
+  "name_ar": "المزمل",
+  "translit": "Al-Muzzammil",
+  "type": "meccan",
+  "ayah_count": 20,
+  "names": {
+   "en": {
+    "name": "Al-Muzzammil",
+    "meaning": "The Enshrouded One"
+   },
+   "bn": {
+    "name": "Al-Muzzammil",
+    "meaning": "বস্ত্রাচ্ছাদনকারী"
+   },
+   "es": {
+    "name": "Al-Muzzammil",
+    "meaning": "El Envuelto en El Manto"
+   },
+   "fr": {
+    "name": "Al-Muzzammil",
+    "meaning": "L'enveloppé"
+   },
+   "id": {
+    "name": "Al-Muzzammil",
+    "meaning": "Orang yang Berselimut"
+   },
+   "ru": {
+    "name": "Al-Muzzammil",
+    "meaning": "Закутавшийся"
+   },
+   "sv": {
+    "name": "Al-Muzzammil",
+    "meaning": "Du Som Täcker Över Dig"
+   },
+   "tr": {
+    "name": "Al-Muzzammil",
+    "meaning": "Müzzemmil"
+   },
+   "ur": {
+    "name": "Al-Muzzammil",
+    "meaning": "کپڑا لپیٹنے والا"
+   },
+   "zh": {
+    "name": "Al-Muzzammil",
+    "meaning": "披衣的人"
+   }
+  }
+ },
+ {
+  "id": 74,
+  "name_ar": "المدثر",
+  "translit": "Al-Muddaththir",
+  "type": "meccan",
+  "ayah_count": 56,
+  "names": {
+   "en": {
+    "name": "Al-Muddaththir",
+    "meaning": "The Cloaked One"
+   },
+   "bn": {
+    "name": "Al-Muddaththir",
+    "meaning": "পোশাক পরিহিত"
+   },
+   "es": {
+    "name": "Al-Muddaththir",
+    "meaning": "El Arropado"
+   },
+   "fr": {
+    "name": "Al-Muddaththir",
+    "meaning": "Celui qui se couvre"
+   },
+   "id": {
+    "name": "Al-Muddaththir",
+    "meaning": "Orang yang Berkemul"
+   },
+   "ru": {
+    "name": "Al-Muddaththir",
+    "meaning": "Завернувшийся"
+   },
+   "sv": {
+    "name": "Al-Muddaththir",
+    "meaning": "Du Som Sveper In Dig"
+   },
+   "tr": {
+    "name": "Al-Muddaththir",
+    "meaning": "Müddessir"
+   },
+   "ur": {
+    "name": "Al-Muddaththir",
+    "meaning": "کپڑا اوڑھنے والا"
+   },
+   "zh": {
+    "name": "Al-Muddaththir",
+    "meaning": "盖被的人"
+   }
+  }
+ },
+ {
+  "id": 75,
+  "name_ar": "القيامة",
+  "translit": "Al-Qiyamah",
+  "type": "meccan",
+  "ayah_count": 40,
+  "names": {
+   "en": {
+    "name": "Al-Qiyamah",
+    "meaning": "The Resurrection"
+   },
+   "bn": {
+    "name": "Al-Qiyamah",
+    "meaning": "পুনরুত্থান"
+   },
+   "es": {
+    "name": "Al-Qiyamah",
+    "meaning": "El Levantamiento"
+   },
+   "fr": {
+    "name": "Al-Qiyamah",
+    "meaning": "La résurrection"
+   },
+   "id": {
+    "name": "Al-Qiyamah",
+    "meaning": "Hari Berbangkit"
+   },
+   "ru": {
+    "name": "Al-Qiyamah",
+    "meaning": "Воскресение"
+   },
+   "sv": {
+    "name": "Al-Qiyamah",
+    "meaning": "Uppståndelsen"
+   },
+   "tr": {
+    "name": "Al-Qiyamah",
+    "meaning": "Kıyâmet"
+   },
+   "ur": {
+    "name": "Al-Qiyamah",
+    "meaning": "قیامۃ"
+   },
+   "zh": {
+    "name": "Al-Qiyamah",
+    "meaning": "复活"
+   }
+  }
+ },
+ {
+  "id": 76,
+  "name_ar": "الانسان",
+  "translit": "Al-Insan",
+  "type": "medinan",
+  "ayah_count": 31,
+  "names": {
+   "en": {
+    "name": "Al-Insan",
+    "meaning": "The Man"
+   },
+   "bn": {
+    "name": "Al-Insan",
+    "meaning": "মানবজাতি"
+   },
+   "es": {
+    "name": "Al-Insan",
+    "meaning": "El Hombre"
+   },
+   "fr": {
+    "name": "Al-Insan",
+    "meaning": "L'homme"
+   },
+   "id": {
+    "name": "Al-Insan",
+    "meaning": "Manusia"
+   },
+   "ru": {
+    "name": "Al-Insan",
+    "meaning": "Человек"
+   },
+   "sv": {
+    "name": "Al-Insan",
+    "meaning": "Människan"
+   },
+   "tr": {
+    "name": "Al-Insan",
+    "meaning": "İnsân"
+   },
+   "ur": {
+    "name": "Al-Insan",
+    "meaning": "انسان"
+   },
+   "zh": {
+    "name": "Al-Insan",
+    "meaning": "人"
+   }
+  }
+ },
+ {
+  "id": 77,
+  "name_ar": "المرسلات",
+  "translit": "Al-Mursalat",
+  "type": "meccan",
+  "ayah_count": 50,
+  "names": {
+   "en": {
+    "name": "Al-Mursalat",
+    "meaning": "The Emissaries"
+   },
+   "bn": {
+    "name": "Al-Mursalat",
+    "meaning": "প্রেরিত পুরুষ"
+   },
+   "es": {
+    "name": "Al-Mursalat",
+    "meaning": "Los Que Son Enviados"
+   },
+   "fr": {
+    "name": "Al-Mursalat",
+    "meaning": "Les envoyés"
+   },
+   "id": {
+    "name": "Al-Mursalat",
+    "meaning": "Malaikat-malaikan yang Diutus"
+   },
+   "ru": {
+    "name": "Al-Mursalat",
+    "meaning": "Посылаемые"
+   },
+   "sv": {
+    "name": "Al-Mursalat",
+    "meaning": "De Som Sänds Ut"
+   },
+   "tr": {
+    "name": "Al-Mursalat",
+    "meaning": "Mürselât"
+   },
+   "ur": {
+    "name": "Al-Mursalat",
+    "meaning": "بھیجی جانے والی ہوائیں"
+   },
+   "zh": {
+    "name": "Al-Mursalat",
+    "meaning": "天使"
+   }
+  }
+ },
+ {
+  "id": 78,
+  "name_ar": "النبإ",
+  "translit": "An-Naba",
+  "type": "meccan",
+  "ayah_count": 40,
+  "names": {
+   "en": {
+    "name": "An-Naba",
+    "meaning": "The Tidings"
+   },
+   "bn": {
+    "name": "An-Naba",
+    "meaning": "মহাসংবাদ"
+   },
+   "es": {
+    "name": "An-Naba",
+    "meaning": "La Noticia"
+   },
+   "fr": {
+    "name": "An-Naba",
+    "meaning": "La nouvelle"
+   },
+   "id": {
+    "name": "An-Naba",
+    "meaning": "Berita Besar"
+   },
+   "ru": {
+    "name": "An-Naba",
+    "meaning": "Весть"
+   },
+   "sv": {
+    "name": "An-Naba",
+    "meaning": "Tillkännagivandet"
+   },
+   "tr": {
+    "name": "An-Naba",
+    "meaning": "Nebe"
+   },
+   "ur": {
+    "name": "An-Naba",
+    "meaning": "خبر"
+   },
+   "zh": {
+    "name": "An-Naba",
+    "meaning": "消息"
+   }
+  }
+ },
+ {
+  "id": 79,
+  "name_ar": "النازعات",
+  "translit": "An-Nazi'at",
+  "type": "meccan",
+  "ayah_count": 46,
+  "names": {
+   "en": {
+    "name": "An-Nazi'at",
+    "meaning": "Those who drag forth"
+   },
+   "bn": {
+    "name": "An-Nazi'at",
+    "meaning": "প্রচেষ্টাকারী"
+   },
+   "es": {
+    "name": "An-Nazi'at",
+    "meaning": "Los Que Arrancan"
+   },
+   "fr": {
+    "name": "An-Nazi'at",
+    "meaning": "Ceux qui arrachent"
+   },
+   "id": {
+    "name": "An-Nazi'at",
+    "meaning": "Malaikat yang Mencabut"
+   },
+   "ru": {
+    "name": "An-Nazi'at",
+    "meaning": "Исторгающие"
+   },
+   "sv": {
+    "name": "An-Nazi'at",
+    "meaning": "De Som Stiger Över Horisonten"
+   },
+   "tr": {
+    "name": "An-Nazi'at",
+    "meaning": "Naziât"
+   },
+   "ur": {
+    "name": "An-Nazi'at",
+    "meaning": "زور سے کھینچنے والے"
+   },
+   "zh": {
+    "name": "An-Nazi'at",
+    "meaning": "急掣的"
+   }
+  }
+ },
+ {
+  "id": 80,
+  "name_ar": "عبس",
+  "translit": "'Abasa",
+  "type": "meccan",
+  "ayah_count": 42,
+  "names": {
+   "en": {
+    "name": "'Abasa",
+    "meaning": "He Frowned"
+   },
+   "bn": {
+    "name": "'Abasa",
+    "meaning": "সে ভ্রু কুঁচকালো"
+   },
+   "es": {
+    "name": "'Abasa",
+    "meaning": "Frunció El Ceño"
+   },
+   "fr": {
+    "name": "'Abasa",
+    "meaning": "Il s'est renfrogné"
+   },
+   "id": {
+    "name": "'Abasa",
+    "meaning": "Ia Bermuka Masam"
+   },
+   "ru": {
+    "name": "'Abasa",
+    "meaning": "Нахмурился"
+   },
+   "sv": {
+    "name": "'Abasa",
+    "meaning": "Med Bister Min"
+   },
+   "tr": {
+    "name": "'Abasa",
+    "meaning": "Abese"
+   },
+   "ur": {
+    "name": "'Abasa",
+    "meaning": "تیوری چڑہائی"
+   },
+   "zh": {
+    "name": "'Abasa",
+    "meaning": "皱眉"
+   }
+  }
+ },
+ {
+  "id": 81,
+  "name_ar": "التكوير",
+  "translit": "At-Takwir",
+  "type": "meccan",
+  "ayah_count": 29,
+  "names": {
+   "en": {
+    "name": "At-Takwir",
+    "meaning": "The Overthrowing"
+   },
+   "bn": {
+    "name": "At-Takwir",
+    "meaning": "অন্ধকারাচ্ছন্ন"
+   },
+   "es": {
+    "name": "At-Takwir",
+    "meaning": "El Arrollamiento"
+   },
+   "fr": {
+    "name": "At-Takwir",
+    "meaning": "L'obscurcissement"
+   },
+   "id": {
+    "name": "At-Takwir",
+    "meaning": "Menggulung"
+   },
+   "ru": {
+    "name": "At-Takwir",
+    "meaning": "Скручивание"
+   },
+   "sv": {
+    "name": "At-Takwir",
+    "meaning": "När Solen Lindas In"
+   },
+   "tr": {
+    "name": "At-Takwir",
+    "meaning": "Tekvîr"
+   },
+   "ur": {
+    "name": "At-Takwir",
+    "meaning": "لپیٹنا"
+   },
+   "zh": {
+    "name": "At-Takwir",
+    "meaning": "黯黮"
+   }
+  }
+ },
+ {
+  "id": 82,
+  "name_ar": "الإنفطار",
+  "translit": "Al-Infitar",
+  "type": "meccan",
+  "ayah_count": 19,
+  "names": {
+   "en": {
+    "name": "Al-Infitar",
+    "meaning": "The Cleaving"
+   },
+   "bn": {
+    "name": "Al-Infitar",
+    "meaning": "বিদীর্ণ করা"
+   },
+   "es": {
+    "name": "Al-Infitar",
+    "meaning": "La Hendidura"
+   },
+   "fr": {
+    "name": "Al-Infitar",
+    "meaning": "La rupture"
+   },
+   "id": {
+    "name": "Al-Infitar",
+    "meaning": "Terbelah"
+   },
+   "ru": {
+    "name": "Al-Infitar",
+    "meaning": "Раскалывание"
+   },
+   "sv": {
+    "name": "Al-Infitar",
+    "meaning": "När Himlen Rämnar"
+   },
+   "tr": {
+    "name": "Al-Infitar",
+    "meaning": "İnfitâr"
+   },
+   "ur": {
+    "name": "Al-Infitar",
+    "meaning": "ٹکڑے ہونا"
+   },
+   "zh": {
+    "name": "Al-Infitar",
+    "meaning": "破裂"
+   }
+  }
+ },
+ {
+  "id": 83,
+  "name_ar": "المطففين",
+  "translit": "Al-Mutaffifin",
+  "type": "meccan",
+  "ayah_count": 36,
+  "names": {
+   "en": {
+    "name": "Al-Mutaffifin",
+    "meaning": "The Defrauding"
+   },
+   "bn": {
+    "name": "Al-Mutaffifin",
+    "meaning": "প্রতারণা করা"
+   },
+   "es": {
+    "name": "Al-Mutaffifin",
+    "meaning": "Los Defraudadores"
+   },
+   "fr": {
+    "name": "Al-Mutaffifin",
+    "meaning": "Les fraudeurs"
+   },
+   "id": {
+    "name": "Al-Mutaffifin",
+    "meaning": "Orang-orang Curang"
+   },
+   "ru": {
+    "name": "Al-Mutaffifin",
+    "meaning": "Обвешивающие"
+   },
+   "sv": {
+    "name": "Al-Mutaffifin",
+    "meaning": "De Som Snålar Med Mått Och Vikt"
+   },
+   "tr": {
+    "name": "Al-Mutaffifin",
+    "meaning": "Mutaffifîn"
+   },
+   "ur": {
+    "name": "Al-Mutaffifin",
+    "meaning": "ناپ تول میں کمی کرنے والے"
+   },
+   "zh": {
+    "name": "Al-Mutaffifin",
+    "meaning": "称量不公"
+   }
+  }
+ },
+ {
+  "id": 84,
+  "name_ar": "الإنشقاق",
+  "translit": "Al-Inshiqaq",
+  "type": "meccan",
+  "ayah_count": 25,
+  "names": {
+   "en": {
+    "name": "Al-Inshiqaq",
+    "meaning": "The Sundering"
+   },
+   "bn": {
+    "name": "Al-Inshiqaq",
+    "meaning": "খণ্ড-বিখণ্ডকরণ"
+   },
+   "es": {
+    "name": "Al-Inshiqaq",
+    "meaning": "El Resquebrajamiento"
+   },
+   "fr": {
+    "name": "Al-Inshiqaq",
+    "meaning": "La déchirure"
+   },
+   "id": {
+    "name": "Al-Inshiqaq",
+    "meaning": "Terbelah"
+   },
+   "ru": {
+    "name": "Al-Inshiqaq",
+    "meaning": "Разверзнется"
+   },
+   "sv": {
+    "name": "Al-Inshiqaq",
+    "meaning": "När Himlen Brister I Stycken"
+   },
+   "tr": {
+    "name": "Al-Inshiqaq",
+    "meaning": "İnşikâk"
+   },
+   "ur": {
+    "name": "Al-Inshiqaq",
+    "meaning": "پھٹنا"
+   },
+   "zh": {
+    "name": "Al-Inshiqaq",
+    "meaning": "绽裂"
+   }
+  }
+ },
+ {
+  "id": 85,
+  "name_ar": "البروج",
+  "translit": "Al-Buruj",
+  "type": "meccan",
+  "ayah_count": 22,
+  "names": {
+   "en": {
+    "name": "Al-Buruj",
+    "meaning": "The Mansions of the Stars"
+   },
+   "bn": {
+    "name": "Al-Buruj",
+    "meaning": "নক্ষত্রপুঞ্জ"
+   },
+   "es": {
+    "name": "Al-Buruj",
+    "meaning": "Las Constelaciones"
+   },
+   "fr": {
+    "name": "Al-Buruj",
+    "meaning": "Les constellations"
+   },
+   "id": {
+    "name": "Al-Buruj",
+    "meaning": "Gugusan Bintang"
+   },
+   "ru": {
+    "name": "Al-Buruj",
+    "meaning": "Созвездия Зодиака"
+   },
+   "sv": {
+    "name": "Al-Buruj",
+    "meaning": "Stjärnbilderna"
+   },
+   "tr": {
+    "name": "Al-Buruj",
+    "meaning": "Burûc"
+   },
+   "ur": {
+    "name": "Al-Buruj",
+    "meaning": "برج"
+   },
+   "zh": {
+    "name": "Al-Buruj",
+    "meaning": "十二宫"
+   }
+  }
+ },
+ {
+  "id": 86,
+  "name_ar": "الطارق",
+  "translit": "At-Tariq",
+  "type": "meccan",
+  "ayah_count": 17,
+  "names": {
+   "en": {
+    "name": "At-Tariq",
+    "meaning": "The Nightcommer"
+   },
+   "bn": {
+    "name": "At-Tariq",
+    "meaning": "রাতের আগন্তুক"
+   },
+   "es": {
+    "name": "At-Tariq",
+    "meaning": "El Que Viene de Noche"
+   },
+   "fr": {
+    "name": "At-Tariq",
+    "meaning": "L'astre nocturne"
+   },
+   "id": {
+    "name": "At-Tariq",
+    "meaning": "Yang Datang di Malam Hari"
+   },
+   "ru": {
+    "name": "At-Tariq",
+    "meaning": "Ночной путник"
+   },
+   "sv": {
+    "name": "At-Tariq",
+    "meaning": "Den Nattliga Besökaren"
+   },
+   "tr": {
+    "name": "At-Tariq",
+    "meaning": "Târık"
+   },
+   "ur": {
+    "name": "At-Tariq",
+    "meaning": "رات کو آنے والا"
+   },
+   "zh": {
+    "name": "At-Tariq",
+    "meaning": "启明星"
+   }
+  }
+ },
+ {
+  "id": 87,
+  "name_ar": "الأعلى",
+  "translit": "Al-A'la",
+  "type": "meccan",
+  "ayah_count": 19,
+  "names": {
+   "en": {
+    "name": "Al-A'la",
+    "meaning": "The Most High"
+   },
+   "bn": {
+    "name": "Al-A'la",
+    "meaning": "সর্বোন্নত"
+   },
+   "es": {
+    "name": "Al-A'la",
+    "meaning": "El Altísimo"
+   },
+   "fr": {
+    "name": "Al-A'la",
+    "meaning": "Le Très-Haut"
+   },
+   "id": {
+    "name": "Al-A'la",
+    "meaning": "Yang Paling Tinggi"
+   },
+   "ru": {
+    "name": "Al-A'la",
+    "meaning": "Всевышний"
+   },
+   "sv": {
+    "name": "Al-A'la",
+    "meaning": "Den Högste"
+   },
+   "tr": {
+    "name": "Al-A'la",
+    "meaning": "A'lâ"
+   },
+   "ur": {
+    "name": "Al-A'la",
+    "meaning": "اعلی"
+   },
+   "zh": {
+    "name": "Al-A'la",
+    "meaning": "至尊"
+   }
+  }
+ },
+ {
+  "id": 88,
+  "name_ar": "الغاشية",
+  "translit": "Al-Ghashiyah",
+  "type": "meccan",
+  "ayah_count": 26,
+  "names": {
+   "en": {
+    "name": "Al-Ghashiyah",
+    "meaning": "The Overwhelming"
+   },
+   "bn": {
+    "name": "Al-Ghashiyah",
+    "meaning": "বিহ্বলকর ঘটনা"
+   },
+   "es": {
+    "name": "Al-Ghashiyah",
+    "meaning": "El Envolvente"
+   },
+   "fr": {
+    "name": "Al-Ghashiyah",
+    "meaning": "L'enveloppante"
+   },
+   "id": {
+    "name": "Al-Ghashiyah",
+    "meaning": "Hari Pembalasan"
+   },
+   "ru": {
+    "name": "Al-Ghashiyah",
+    "meaning": "Покрывающее"
+   },
+   "sv": {
+    "name": "Al-Ghashiyah",
+    "meaning": "Det Som Skall Överskugga Allt"
+   },
+   "tr": {
+    "name": "Al-Ghashiyah",
+    "meaning": "Gâşiye"
+   },
+   "ur": {
+    "name": "Al-Ghashiyah",
+    "meaning": "چھا جانے والی"
+   },
+   "zh": {
+    "name": "Al-Ghashiyah",
+    "meaning": "大灾"
+   }
+  }
+ },
+ {
+  "id": 89,
+  "name_ar": "الفجر",
+  "translit": "Al-Fajr",
+  "type": "meccan",
+  "ayah_count": 30,
+  "names": {
+   "en": {
+    "name": "Al-Fajr",
+    "meaning": "The Dawn"
+   },
+   "bn": {
+    "name": "Al-Fajr",
+    "meaning": "ভোরবেলা"
+   },
+   "es": {
+    "name": "Al-Fajr",
+    "meaning": "La Aurora"
+   },
+   "fr": {
+    "name": "Al-Fajr",
+    "meaning": "L'aube"
+   },
+   "id": {
+    "name": "Al-Fajr",
+    "meaning": "Fajar"
+   },
+   "ru": {
+    "name": "Al-Fajr",
+    "meaning": "Заря"
+   },
+   "sv": {
+    "name": "Al-Fajr",
+    "meaning": "Gryningsljuset"
+   },
+   "tr": {
+    "name": "Al-Fajr",
+    "meaning": "Fecr"
+   },
+   "ur": {
+    "name": "Al-Fajr",
+    "meaning": "فجر"
+   },
+   "zh": {
+    "name": "Al-Fajr",
+    "meaning": "黎明"
+   }
+  }
+ },
+ {
+  "id": 90,
+  "name_ar": "البلد",
+  "translit": "Al-Balad",
+  "type": "meccan",
+  "ayah_count": 20,
+  "names": {
+   "en": {
+    "name": "Al-Balad",
+    "meaning": "The City"
+   },
+   "bn": {
+    "name": "Al-Balad",
+    "meaning": "নগর"
+   },
+   "es": {
+    "name": "Al-Balad",
+    "meaning": "El Territorio"
+   },
+   "fr": {
+    "name": "Al-Balad",
+    "meaning": "La cité"
+   },
+   "id": {
+    "name": "Al-Balad",
+    "meaning": "Negeri"
+   },
+   "ru": {
+    "name": "Al-Balad",
+    "meaning": "Город"
+   },
+   "sv": {
+    "name": "Al-Balad",
+    "meaning": "Landet"
+   },
+   "tr": {
+    "name": "Al-Balad",
+    "meaning": "Beled"
+   },
+   "ur": {
+    "name": "Al-Balad",
+    "meaning": "شہر"
+   },
+   "zh": {
+    "name": "Al-Balad",
+    "meaning": "地方"
+   }
+  }
+ },
+ {
+  "id": 91,
+  "name_ar": "الشمس",
+  "translit": "Ash-Shams",
+  "type": "meccan",
+  "ayah_count": 15,
+  "names": {
+   "en": {
+    "name": "Ash-Shams",
+    "meaning": "The Sun"
+   },
+   "bn": {
+    "name": "Ash-Shams",
+    "meaning": "সূর্য"
+   },
+   "es": {
+    "name": "Ash-Shams",
+    "meaning": "El Sol"
+   },
+   "fr": {
+    "name": "Ash-Shams",
+    "meaning": "Le soleil"
+   },
+   "id": {
+    "name": "Ash-Shams",
+    "meaning": "Matahari"
+   },
+   "ru": {
+    "name": "Ash-Shams",
+    "meaning": "Солнце"
+   },
+   "sv": {
+    "name": "Ash-Shams",
+    "meaning": "Solen"
+   },
+   "tr": {
+    "name": "Ash-Shams",
+    "meaning": "Şems"
+   },
+   "ur": {
+    "name": "Ash-Shams",
+    "meaning": "آفتاب"
+   },
+   "zh": {
+    "name": "Ash-Shams",
+    "meaning": "太阳"
+   }
+  }
+ },
+ {
+  "id": 92,
+  "name_ar": "الليل",
+  "translit": "Al-Layl",
+  "type": "meccan",
+  "ayah_count": 21,
+  "names": {
+   "en": {
+    "name": "Al-Layl",
+    "meaning": "The Night"
+   },
+   "bn": {
+    "name": "Al-Layl",
+    "meaning": "রাত"
+   },
+   "es": {
+    "name": "Al-Layl",
+    "meaning": "La Noche"
+   },
+   "fr": {
+    "name": "Al-Layl",
+    "meaning": "La nuit"
+   },
+   "id": {
+    "name": "Al-Layl",
+    "meaning": "Malam"
+   },
+   "ru": {
+    "name": "Al-Layl",
+    "meaning": "Ночь"
+   },
+   "sv": {
+    "name": "Al-Layl",
+    "meaning": "Natten"
+   },
+   "tr": {
+    "name": "Al-Layl",
+    "meaning": "Leyl"
+   },
+   "ur": {
+    "name": "Al-Layl",
+    "meaning": "رات"
+   },
+   "zh": {
+    "name": "Al-Layl",
+    "meaning": "黑夜"
+   }
+  }
+ },
+ {
+  "id": 93,
+  "name_ar": "الضحى",
+  "translit": "Ad-Duhaa",
+  "type": "meccan",
+  "ayah_count": 11,
+  "names": {
+   "en": {
+    "name": "Ad-Duhaa",
+    "meaning": "The Morning Hours"
+   },
+   "bn": {
+    "name": "Ad-Duhaa",
+    "meaning": "পূর্বাহ্নের সুর্যকিরণ"
+   },
+   "es": {
+    "name": "Ad-Duhaa",
+    "meaning": "La Claridad de La Mañana"
+   },
+   "fr": {
+    "name": "Ad-Duhaa",
+    "meaning": "Le jour montant"
+   },
+   "id": {
+    "name": "Ad-Duhaa",
+    "meaning": "Waktu Dhuha"
+   },
+   "ru": {
+    "name": "Ad-Duhaa",
+    "meaning": "Утро"
+   },
+   "sv": {
+    "name": "Ad-Duhaa",
+    "meaning": "Det Klara Morgonljuset"
+   },
+   "tr": {
+    "name": "Ad-Duhaa",
+    "meaning": "Duhâ"
+   },
+   "ur": {
+    "name": "Ad-Duhaa",
+    "meaning": "دن کا چڑھنا"
+   },
+   "zh": {
+    "name": "Ad-Duhaa",
+    "meaning": "上午"
+   }
+  }
+ },
+ {
+  "id": 94,
+  "name_ar": "الشرح",
+  "translit": "Ash-Sharh",
+  "type": "meccan",
+  "ayah_count": 8,
+  "names": {
+   "en": {
+    "name": "Ash-Sharh",
+    "meaning": "The Relief"
+   },
+   "bn": {
+    "name": "Ash-Sharh",
+    "meaning": "বক্ষ প্রশস্তকরণ"
+   },
+   "es": {
+    "name": "Ash-Sharh",
+    "meaning": "No Te Hemos Abierto"
+   },
+   "fr": {
+    "name": "Ash-Sharh",
+    "meaning": "L'ouverture"
+   },
+   "id": {
+    "name": "Ash-Sharh",
+    "meaning": "Melapangkan"
+   },
+   "ru": {
+    "name": "Ash-Sharh",
+    "meaning": "Раскрытие"
+   },
+   "sv": {
+    "name": "Ash-Sharh",
+    "meaning": "Har Vi Inte Öppnat Ditt Bröst"
+   },
+   "tr": {
+    "name": "Ash-Sharh",
+    "meaning": "İnşirâh"
+   },
+   "ur": {
+    "name": "Ash-Sharh",
+    "meaning": "تسکین"
+   },
+   "zh": {
+    "name": "Ash-Sharh",
+    "meaning": "开拓"
+   }
+  }
+ },
+ {
+  "id": 95,
+  "name_ar": "التين",
+  "translit": "At-Tin",
+  "type": "meccan",
+  "ayah_count": 8,
+  "names": {
+   "en": {
+    "name": "At-Tin",
+    "meaning": "The Fig"
+   },
+   "bn": {
+    "name": "At-Tin",
+    "meaning": "ডুমুর"
+   },
+   "es": {
+    "name": "At-Tin",
+    "meaning": "Los Higos"
+   },
+   "fr": {
+    "name": "At-Tin",
+    "meaning": "Les figues"
+   },
+   "id": {
+    "name": "At-Tin",
+    "meaning": "Buah Tin"
+   },
+   "ru": {
+    "name": "At-Tin",
+    "meaning": "Смоковница"
+   },
+   "sv": {
+    "name": "At-Tin",
+    "meaning": "Fikonträdet"
+   },
+   "tr": {
+    "name": "At-Tin",
+    "meaning": "Tîn"
+   },
+   "ur": {
+    "name": "At-Tin",
+    "meaning": "انجیر"
+   },
+   "zh": {
+    "name": "At-Tin",
+    "meaning": "无花果"
+   }
+  }
+ },
+ {
+  "id": 96,
+  "name_ar": "العلق",
+  "translit": "Al-'Alaq",
+  "type": "meccan",
+  "ayah_count": 19,
+  "names": {
+   "en": {
+    "name": "Al-'Alaq",
+    "meaning": "The Clot"
+   },
+   "bn": {
+    "name": "Al-'Alaq",
+    "meaning": "রক্তপিণ্ড"
+   },
+   "es": {
+    "name": "Al-'Alaq",
+    "meaning": "El Coágulo"
+   },
+   "fr": {
+    "name": "Al-'Alaq",
+    "meaning": "L'adhérence"
+   },
+   "id": {
+    "name": "Al-'Alaq",
+    "meaning": "Segumpal Darah"
+   },
+   "ru": {
+    "name": "Al-'Alaq",
+    "meaning": "Сгусток крови"
+   },
+   "sv": {
+    "name": "Al-'Alaq",
+    "meaning": "Grodden"
+   },
+   "tr": {
+    "name": "Al-'Alaq",
+    "meaning": "Alak"
+   },
+   "ur": {
+    "name": "Al-'Alaq",
+    "meaning": "جما ہوا خون"
+   },
+   "zh": {
+    "name": "Al-'Alaq",
+    "meaning": "血块"
+   }
+  }
+ },
+ {
+  "id": 97,
+  "name_ar": "القدر",
+  "translit": "Al-Qadr",
+  "type": "meccan",
+  "ayah_count": 5,
+  "names": {
+   "en": {
+    "name": "Al-Qadr",
+    "meaning": "The Power"
+   },
+   "bn": {
+    "name": "Al-Qadr",
+    "meaning": "মহিমান্বিত"
+   },
+   "es": {
+    "name": "Al-Qadr",
+    "meaning": "El Decreto"
+   },
+   "fr": {
+    "name": "Al-Qadr",
+    "meaning": "La destinée"
+   },
+   "id": {
+    "name": "Al-Qadr",
+    "meaning": "Kemuliaan"
+   },
+   "ru": {
+    "name": "Al-Qadr",
+    "meaning": "Предопределение"
+   },
+   "sv": {
+    "name": "Al-Qadr",
+    "meaning": "Allmaktens Natt"
+   },
+   "tr": {
+    "name": "Al-Qadr",
+    "meaning": "Kadir"
+   },
+   "ur": {
+    "name": "Al-Qadr",
+    "meaning": "شب قدر"
+   },
+   "zh": {
+    "name": "Al-Qadr",
+    "meaning": "高贵"
+   }
+  }
+ },
+ {
+  "id": 98,
+  "name_ar": "البينة",
+  "translit": "Al-Bayyinah",
+  "type": "medinan",
+  "ayah_count": 8,
+  "names": {
+   "en": {
+    "name": "Al-Bayyinah",
+    "meaning": "The Clear Proof"
+   },
+   "bn": {
+    "name": "Al-Bayyinah",
+    "meaning": "প্রমাণ"
+   },
+   "es": {
+    "name": "Al-Bayyinah",
+    "meaning": "La Evidencia"
+   },
+   "fr": {
+    "name": "Al-Bayyinah",
+    "meaning": "La preuve"
+   },
+   "id": {
+    "name": "Al-Bayyinah",
+    "meaning": "Pembuktian"
+   },
+   "ru": {
+    "name": "Al-Bayyinah",
+    "meaning": "Ясное знамение"
+   },
+   "sv": {
+    "name": "Al-Bayyinah",
+    "meaning": "Det Klara Vittnesbördet"
+   },
+   "tr": {
+    "name": "Al-Bayyinah",
+    "meaning": "Beyyine"
+   },
+   "ur": {
+    "name": "Al-Bayyinah",
+    "meaning": "ثبوت"
+   },
+   "zh": {
+    "name": "Al-Bayyinah",
+    "meaning": "明证"
+   }
+  }
+ },
+ {
+  "id": 99,
+  "name_ar": "الزلزلة",
+  "translit": "Az-Zalzalah",
+  "type": "medinan",
+  "ayah_count": 8,
+  "names": {
+   "en": {
+    "name": "Az-Zalzalah",
+    "meaning": "The Earthquake"
+   },
+   "bn": {
+    "name": "Az-Zalzalah",
+    "meaning": "ভূমিকম্প"
+   },
+   "es": {
+    "name": "Az-Zalzalah",
+    "meaning": "El Temblor"
+   },
+   "fr": {
+    "name": "Az-Zalzalah",
+    "meaning": "Le séisme"
+   },
+   "id": {
+    "name": "Az-Zalzalah",
+    "meaning": "Kegoncangan"
+   },
+   "ru": {
+    "name": "Az-Zalzalah",
+    "meaning": "Сотрясение"
+   },
+   "sv": {
+    "name": "Az-Zalzalah",
+    "meaning": "När Jorden Skälver"
+   },
+   "tr": {
+    "name": "Az-Zalzalah",
+    "meaning": "Zilzâl"
+   },
+   "ur": {
+    "name": "Az-Zalzalah",
+    "meaning": "زلزلہ"
+   },
+   "zh": {
+    "name": "Az-Zalzalah",
+    "meaning": "地震"
+   }
+  }
+ },
+ {
+  "id": 100,
+  "name_ar": "العاديات",
+  "translit": "Al-'Adiyat",
+  "type": "meccan",
+  "ayah_count": 11,
+  "names": {
+   "en": {
+    "name": "Al-'Adiyat",
+    "meaning": "The Courser"
+   },
+   "bn": {
+    "name": "Al-'Adiyat",
+    "meaning": "অভিযানকারী"
+   },
+   "es": {
+    "name": "Al-'Adiyat",
+    "meaning": "Los Que Galopan"
+   },
+   "fr": {
+    "name": "Al-'Adiyat",
+    "meaning": "Les coursiers"
+   },
+   "id": {
+    "name": "Al-'Adiyat",
+    "meaning": "Berlari Kencang"
+   },
+   "ru": {
+    "name": "Al-'Adiyat",
+    "meaning": "Скачущие"
+   },
+   "sv": {
+    "name": "Al-'Adiyat",
+    "meaning": "Stridshästarna"
+   },
+   "tr": {
+    "name": "Al-'Adiyat",
+    "meaning": "Âdiyât"
+   },
+   "ur": {
+    "name": "Al-'Adiyat",
+    "meaning": "دوڑنے والے گھوڑے"
+   },
+   "zh": {
+    "name": "Al-'Adiyat",
+    "meaning": "奔驰的马队"
+   }
+  }
+ },
+ {
+  "id": 101,
+  "name_ar": "القارعة",
+  "translit": "Al-Qari'ah",
+  "type": "meccan",
+  "ayah_count": 11,
+  "names": {
+   "en": {
+    "name": "Al-Qari'ah",
+    "meaning": "The Calamity"
+   },
+   "bn": {
+    "name": "Al-Qari'ah",
+    "meaning": "মহাসংকট"
+   },
+   "es": {
+    "name": "Al-Qari'ah",
+    "meaning": "La Conmoción"
+   },
+   "fr": {
+    "name": "Al-Qari'ah",
+    "meaning": "Le fracas"
+   },
+   "id": {
+    "name": "Al-Qari'ah",
+    "meaning": "Hari Kiamat"
+   },
+   "ru": {
+    "name": "Al-Qari'ah",
+    "meaning": "Великое бедствие"
+   },
+   "sv": {
+    "name": "Al-Qari'ah",
+    "meaning": "Det Dundrande Slaget"
+   },
+   "tr": {
+    "name": "Al-Qari'ah",
+    "meaning": "Kâria"
+   },
+   "ur": {
+    "name": "Al-Qari'ah",
+    "meaning": "کھڑکھڑاہٹ"
+   },
+   "zh": {
+    "name": "Al-Qari'ah",
+    "meaning": "大难"
+   }
+  }
+ },
+ {
+  "id": 102,
+  "name_ar": "التكاثر",
+  "translit": "At-Takathur",
+  "type": "meccan",
+  "ayah_count": 8,
+  "names": {
+   "en": {
+    "name": "At-Takathur",
+    "meaning": "The Rivalry in world increase"
+   },
+   "bn": {
+    "name": "At-Takathur",
+    "meaning": "প্রাচুর্যের প্রতিযোগিতা"
+   },
+   "es": {
+    "name": "At-Takathur",
+    "meaning": "La Rivalidad"
+   },
+   "fr": {
+    "name": "At-Takathur",
+    "meaning": "La course aux richesses"
+   },
+   "id": {
+    "name": "At-Takathur",
+    "meaning": "Bermegah-megahan"
+   },
+   "ru": {
+    "name": "At-Takathur",
+    "meaning": "Страсть к приумножению"
+   },
+   "sv": {
+    "name": "At-Takathur",
+    "meaning": "Tävlan I Rikedom"
+   },
+   "tr": {
+    "name": "At-Takathur",
+    "meaning": "Tekâsür"
+   },
+   "ur": {
+    "name": "At-Takathur",
+    "meaning": "کثرت"
+   },
+   "zh": {
+    "name": "At-Takathur",
+    "meaning": "竞赛富遮"
+   }
+  }
+ },
+ {
+  "id": 103,
+  "name_ar": "العصر",
+  "translit": "Al-'Asr",
+  "type": "meccan",
+  "ayah_count": 3,
+  "names": {
+   "en": {
+    "name": "Al-'Asr",
+    "meaning": "The Declining Day"
+   },
+   "bn": {
+    "name": "Al-'Asr",
+    "meaning": "সময়"
+   },
+   "es": {
+    "name": "Al-'Asr",
+    "meaning": "El Tiempo"
+   },
+   "fr": {
+    "name": "Al-'Asr",
+    "meaning": "Le temps"
+   },
+   "id": {
+    "name": "Al-'Asr",
+    "meaning": "Waktu Sore"
+   },
+   "ru": {
+    "name": "Al-'Asr",
+    "meaning": "Предвечернее время"
+   },
+   "sv": {
+    "name": "Al-'Asr",
+    "meaning": "Den Flyende Tiden"
+   },
+   "tr": {
+    "name": "Al-'Asr",
+    "meaning": "Asr"
+   },
+   "ur": {
+    "name": "Al-'Asr",
+    "meaning": "زمانہ"
+   },
+   "zh": {
+    "name": "Al-'Asr",
+    "meaning": "时光"
+   }
+  }
+ },
+ {
+  "id": 104,
+  "name_ar": "الهمزة",
+  "translit": "Al-Humazah",
+  "type": "meccan",
+  "ayah_count": 9,
+  "names": {
+   "en": {
+    "name": "Al-Humazah",
+    "meaning": "The Traducer"
+   },
+   "bn": {
+    "name": "Al-Humazah",
+    "meaning": "পরনিন্দাকারী"
+   },
+   "es": {
+    "name": "Al-Humazah",
+    "meaning": "El Murmurador"
+   },
+   "fr": {
+    "name": "Al-Humazah",
+    "meaning": "Les calomniateurs"
+   },
+   "id": {
+    "name": "Al-Humazah",
+    "meaning": "Pengumpat"
+   },
+   "ru": {
+    "name": "Al-Humazah",
+    "meaning": "Хулитель"
+   },
+   "sv": {
+    "name": "Al-Humazah",
+    "meaning": "Baktalaren"
+   },
+   "tr": {
+    "name": "Al-Humazah",
+    "meaning": "Hümeze"
+   },
+   "ur": {
+    "name": "Al-Humazah",
+    "meaning": "عیب لگانے والا"
+   },
+   "zh": {
+    "name": "Al-Humazah",
+    "meaning": "诽谤者"
+   }
+  }
+ },
+ {
+  "id": 105,
+  "name_ar": "الفيل",
+  "translit": "Al-Fil",
+  "type": "meccan",
+  "ayah_count": 5,
+  "names": {
+   "en": {
+    "name": "Al-Fil",
+    "meaning": "The Elephant"
+   },
+   "bn": {
+    "name": "Al-Fil",
+    "meaning": "হাতি"
+   },
+   "es": {
+    "name": "Al-Fil",
+    "meaning": "El Elefante"
+   },
+   "fr": {
+    "name": "Al-Fil",
+    "meaning": "L'éléphant"
+   },
+   "id": {
+    "name": "Al-Fil",
+    "meaning": "Gajah"
+   },
+   "ru": {
+    "name": "Al-Fil",
+    "meaning": "Слон"
+   },
+   "sv": {
+    "name": "Al-Fil",
+    "meaning": "Elefanten"
+   },
+   "tr": {
+    "name": "Al-Fil",
+    "meaning": "Fîl"
+   },
+   "ur": {
+    "name": "Al-Fil",
+    "meaning": "ہاتھی"
+   },
+   "zh": {
+    "name": "Al-Fil",
+    "meaning": "象"
+   }
+  }
+ },
+ {
+  "id": 106,
+  "name_ar": "قريش",
+  "translit": "Quraysh",
+  "type": "meccan",
+  "ayah_count": 4,
+  "names": {
+   "en": {
+    "name": "Quraysh",
+    "meaning": "Quraysh"
+   },
+   "bn": {
+    "name": "Quraysh",
+    "meaning": "কুরাইশ গোত্র"
+   },
+   "es": {
+    "name": "Quraysh",
+    "meaning": "Los Quraysh"
+   },
+   "fr": {
+    "name": "Quraysh",
+    "meaning": "Les Quraysh"
+   },
+   "id": {
+    "name": "Quraysh",
+    "meaning": "Suku Quraisy"
+   },
+   "ru": {
+    "name": "Quraysh",
+    "meaning": "Курейшиты"
+   },
+   "sv": {
+    "name": "Quraysh",
+    "meaning": "Quraysh"
+   },
+   "tr": {
+    "name": "Quraysh",
+    "meaning": "Kureyş"
+   },
+   "ur": {
+    "name": "Quraysh",
+    "meaning": "قریش"
+   },
+   "zh": {
+    "name": "Quraysh",
+    "meaning": "古来氏"
+   }
+  }
+ },
+ {
+  "id": 107,
+  "name_ar": "الماعون",
+  "translit": "Al-Ma'un",
+  "type": "meccan",
+  "ayah_count": 7,
+  "names": {
+   "en": {
+    "name": "Al-Ma'un",
+    "meaning": "The Small kindnesses"
+   },
+   "bn": {
+    "name": "Al-Ma'un",
+    "meaning": "সাহায্য সহায়তা"
+   },
+   "es": {
+    "name": "Al-Ma'un",
+    "meaning": "La Ayuda Imprescindible"
+   },
+   "fr": {
+    "name": "Al-Ma'un",
+    "meaning": "L'entraide"
+   },
+   "id": {
+    "name": "Al-Ma'un",
+    "meaning": "Barang yang Berguna"
+   },
+   "ru": {
+    "name": "Al-Ma'un",
+    "meaning": "Мелочь"
+   },
+   "sv": {
+    "name": "Al-Ma'un",
+    "meaning": "Den Minsta Hjälp"
+   },
+   "tr": {
+    "name": "Al-Ma'un",
+    "meaning": "Maûn"
+   },
+   "ur": {
+    "name": "Al-Ma'un",
+    "meaning": "تھوڑی سی چیز"
+   },
+   "zh": {
+    "name": "Al-Ma'un",
+    "meaning": "什物"
+   }
+  }
+ },
+ {
+  "id": 108,
+  "name_ar": "الكوثر",
+  "translit": "Al-Kawthar",
+  "type": "meccan",
+  "ayah_count": 3,
+  "names": {
+   "en": {
+    "name": "Al-Kawthar",
+    "meaning": "The Abundance"
+   },
+   "bn": {
+    "name": "Al-Kawthar",
+    "meaning": "কাউসার/প্রাচুর্য"
+   },
+   "es": {
+    "name": "Al-Kawthar",
+    "meaning": "La Abundancia"
+   },
+   "fr": {
+    "name": "Al-Kawthar",
+    "meaning": "L'abondance"
+   },
+   "id": {
+    "name": "Al-Kawthar",
+    "meaning": "Nikmat Berlimpah"
+   },
+   "ru": {
+    "name": "Al-Kawthar",
+    "meaning": "Изобилие"
+   },
+   "sv": {
+    "name": "Al-Kawthar",
+    "meaning": "Det Goda I Överflöd"
+   },
+   "tr": {
+    "name": "Al-Kawthar",
+    "meaning": "Kevser"
+   },
+   "ur": {
+    "name": "Al-Kawthar",
+    "meaning": "جنت کی نہر"
+   },
+   "zh": {
+    "name": "Al-Kawthar",
+    "meaning": "多福"
+   }
+  }
+ },
+ {
+  "id": 109,
+  "name_ar": "الكافرون",
+  "translit": "Al-Kafirun",
+  "type": "meccan",
+  "ayah_count": 6,
+  "names": {
+   "en": {
+    "name": "Al-Kafirun",
+    "meaning": "The Disbelievers"
+   },
+   "bn": {
+    "name": "Al-Kafirun",
+    "meaning": "অবিশ্বাসী"
+   },
+   "es": {
+    "name": "Al-Kafirun",
+    "meaning": "Los Incrédulos"
+   },
+   "fr": {
+    "name": "Al-Kafirun",
+    "meaning": "Les mécréants"
+   },
+   "id": {
+    "name": "Al-Kafirun",
+    "meaning": "Orang-orang Kafir"
+   },
+   "ru": {
+    "name": "Al-Kafirun",
+    "meaning": "Неверующие"
+   },
+   "sv": {
+    "name": "Al-Kafirun",
+    "meaning": "Sanningens Förnekare"
+   },
+   "tr": {
+    "name": "Al-Kafirun",
+    "meaning": "Kâfirûn"
+   },
+   "ur": {
+    "name": "Al-Kafirun",
+    "meaning": "کافرین"
+   },
+   "zh": {
+    "name": "Al-Kafirun",
+    "meaning": "不信道的人们"
+   }
+  }
+ },
+ {
+  "id": 110,
+  "name_ar": "النصر",
+  "translit": "An-Nasr",
+  "type": "medinan",
+  "ayah_count": 3,
+  "names": {
+   "en": {
+    "name": "An-Nasr",
+    "meaning": "The Divine Support"
+   },
+   "bn": {
+    "name": "An-Nasr",
+    "meaning": "সাহায্য"
+   },
+   "es": {
+    "name": "An-Nasr",
+    "meaning": "La Victoria"
+   },
+   "fr": {
+    "name": "An-Nasr",
+    "meaning": "Le secours"
+   },
+   "id": {
+    "name": "An-Nasr",
+    "meaning": "Pertolongan"
+   },
+   "ru": {
+    "name": "An-Nasr",
+    "meaning": "Помощь"
+   },
+   "sv": {
+    "name": "An-Nasr",
+    "meaning": "Guds Hjälp"
+   },
+   "tr": {
+    "name": "An-Nasr",
+    "meaning": "Nasr"
+   },
+   "ur": {
+    "name": "An-Nasr",
+    "meaning": "نصرت"
+   },
+   "zh": {
+    "name": "An-Nasr",
+    "meaning": "援助"
+   }
+  }
+ },
+ {
+  "id": 111,
+  "name_ar": "المسد",
+  "translit": "Al-Masad",
+  "type": "meccan",
+  "ayah_count": 5,
+  "names": {
+   "en": {
+    "name": "Al-Masad",
+    "meaning": "The Palm Fiber"
+   },
+   "bn": {
+    "name": "Al-Masad",
+    "meaning": "খেজুরের পাকানো (রশি)"
+   },
+   "es": {
+    "name": "Al-Masad",
+    "meaning": "La Fibra"
+   },
+   "fr": {
+    "name": "Al-Masad",
+    "meaning": "Les fibres"
+   },
+   "id": {
+    "name": "Al-Masad",
+    "meaning": "Gejolak Api (Sabut)"
+   },
+   "ru": {
+    "name": "Al-Masad",
+    "meaning": "Пальмовые волокна"
+   },
+   "sv": {
+    "name": "Al-Masad",
+    "meaning": "Ett Tvinnat Rep"
+   },
+   "tr": {
+    "name": "Al-Masad",
+    "meaning": "Tebbet"
+   },
+   "ur": {
+    "name": "Al-Masad",
+    "meaning": "خوب بٹی ہوئی"
+   },
+   "zh": {
+    "name": "Al-Masad",
+    "meaning": "火焰"
+   }
+  }
+ },
+ {
+  "id": 112,
+  "name_ar": "الإخلاص",
+  "translit": "Al-Ikhlas",
+  "type": "meccan",
+  "ayah_count": 4,
+  "names": {
+   "en": {
+    "name": "Al-Ikhlas",
+    "meaning": "The Sincerity"
+   },
+   "bn": {
+    "name": "Al-Ikhlas",
+    "meaning": "আন্তরিকতা"
+   },
+   "es": {
+    "name": "Al-Ikhlas",
+    "meaning": "La Adoración Pura"
+   },
+   "fr": {
+    "name": "Al-Ikhlas",
+    "meaning": "La sincérité"
+   },
+   "id": {
+    "name": "Al-Ikhlas",
+    "meaning": "Ikhlash"
+   },
+   "ru": {
+    "name": "Al-Ikhlas",
+    "meaning": "Очищение веры"
+   },
+   "sv": {
+    "name": "Al-Ikhlas",
+    "meaning": "Den Rena Tron"
+   },
+   "tr": {
+    "name": "Al-Ikhlas",
+    "meaning": "İhlâs"
+   },
+   "ur": {
+    "name": "Al-Ikhlas",
+    "meaning": "اخلاص"
+   },
+   "zh": {
+    "name": "Al-Ikhlas",
+    "meaning": "忠诚"
+   }
+  }
+ },
+ {
+  "id": 113,
+  "name_ar": "الفلق",
+  "translit": "Al-Falaq",
+  "type": "meccan",
+  "ayah_count": 5,
+  "names": {
+   "en": {
+    "name": "Al-Falaq",
+    "meaning": "The Daybreak"
+   },
+   "bn": {
+    "name": "Al-Falaq",
+    "meaning": "নিশিভোর"
+   },
+   "es": {
+    "name": "Al-Falaq",
+    "meaning": "El Rayar del Alba"
+   },
+   "fr": {
+    "name": "Al-Falaq",
+    "meaning": "L'aube naissante"
+   },
+   "id": {
+    "name": "Al-Falaq",
+    "meaning": "Waktu Shubuh"
+   },
+   "ru": {
+    "name": "Al-Falaq",
+    "meaning": "Рассвет"
+   },
+   "sv": {
+    "name": "Al-Falaq",
+    "meaning": "Gryningens Herre"
+   },
+   "tr": {
+    "name": "Al-Falaq",
+    "meaning": "Felak"
+   },
+   "ur": {
+    "name": "Al-Falaq",
+    "meaning": "صبح"
+   },
+   "zh": {
+    "name": "Al-Falaq",
+    "meaning": "曙光"
+   }
+  }
+ },
+ {
+  "id": 114,
+  "name_ar": "الناس",
+  "translit": "An-Nas",
+  "type": "meccan",
+  "ayah_count": 6,
+  "names": {
+   "en": {
+    "name": "An-Nas",
+    "meaning": "Mankind"
+   },
+   "bn": {
+    "name": "An-Nas",
+    "meaning": "মানুষ জাতি"
+   },
+   "es": {
+    "name": "An-Nas",
+    "meaning": "Los Hombres"
+   },
+   "fr": {
+    "name": "An-Nas",
+    "meaning": "Les humains"
+   },
+   "id": {
+    "name": "An-Nas",
+    "meaning": "Umat Manusia"
+   },
+   "ru": {
+    "name": "An-Nas",
+    "meaning": "Люди"
+   },
+   "sv": {
+    "name": "An-Nas",
+    "meaning": "Människornas Herre"
+   },
+   "tr": {
+    "name": "An-Nas",
+    "meaning": "Nâs"
+   },
+   "ur": {
+    "name": "An-Nas",
+    "meaning": "انسان"
+   },
+   "zh": {
+    "name": "An-Nas",
+    "meaning": "世人"
+   }
+  }
+ }
+]

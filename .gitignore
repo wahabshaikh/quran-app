@@ -1,0 +1,19 @@
+node_modules/
+.expo/
+dist/
+web-build/
+*.log
+.DS_Store
+
+# Build pipeline cache — large, re-downloadable
+packages/quran-data/.cache/
+
+# Studio render output
+apps/studio/out/
+
+# Generated data. Rebuild with:
+#   node packages/quran-data/scripts/build-db.mjs
+#   node packages/quran-data/scripts/export-studio-data.mjs
+apps/mobile/assets/db/*.db
+apps/studio/src/data/ayat.json
+*.tsbuildinfo
