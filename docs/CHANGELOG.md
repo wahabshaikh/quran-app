@@ -7,6 +7,45 @@ Format: `## [version] — YYYY-MM-DD`, then Added / Changed / Fixed / Known issu
 
 ---
 
+## [0.1.2] — 2026-07-27 — first visual pass
+
+Rendered the app for the first time (web target + Playwright) rather than only checking
+that it bundles. Two real bugs surfaced immediately that no typecheck or bundle check
+could have caught.
+
+### Fixed
+
+- **Ayah markers rendered as tofu boxes.** U+06DD (۝ ARABIC END OF AYAH) exists only in
+  mushaf faces; system Arabic fonts have no glyph for it. Now gated on the licensed font
+  being present, falling back to ornate parentheses ﴿١﴾ which have far wider coverage and
+  still read as Qur'anic.
+- **Quiz highlight was invisible.** The lesson asks "which rule applies to the highlighted
+  letters?" while marking them with `textDecorationLine: 'underline'` — which disappears
+  under Arabic descenders and tashkeel, making the question literally unanswerable.
+  Replaced with a tinted background band.
+
+### Added
+
+- Web target (`react-dom`, `react-native-web`, `@expo/metro-runtime`) and `wasm` in
+  Metro's `assetExts`, so `expo-sqlite` runs on wa-sqlite in a browser. **Not a release
+  target** — it exists so agents can render and screenshot the real app instead of
+  inferring from a green bundle. Worth keeping for exactly that reason.
+
+### Verified visually
+
+Onboarding, Today, Read, reader (light + dark), Learn, lesson teach + quiz, Review, You.
+SQLite reads, tajweed colouring, RTL, localised surah names, the tab bar, and read-tracking
+feeding the chain all confirmed working on screen — not just compiling.
+
+### Note for whoever screenshots next
+
+This container has no Arabic font (DejaVu only, no Arabic Extended-A), so headless
+Chromium tofus the Uthmani open-tanwīn codepoints (U+08F0–08F2). That is an environment
+artefact, not an app bug — inject Noto Naskh Arabic (`@fontsource/noto-naskh-arabic` on
+npm, OFL) via `addStyleTag` before capturing, or the screenshots will libel the app.
+
+---
+
 ## [0.1.1] — 2026-07-27 — recitation scaffolding
 
 ### Added
