@@ -38,11 +38,6 @@ export async function listInstalledTranslations(): Promise<string[]> {
   return rows.map((r) => r.edition);
 }
 
-export function isTranslationInstalled(edition: string): boolean {
-  // Sync-friendly check used by list UIs; falls back to false until async refresh.
-  return false;
-}
-
 export async function hasTranslation(edition: string): Promise<boolean> {
   await ensureSchema();
   const db = await getUserDb();
