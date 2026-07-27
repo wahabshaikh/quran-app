@@ -59,7 +59,8 @@ still stands between this and the App Store is tracked as v1 P0 in `docs/ROADMAP
 most importantly the licensed mushaf font, recitation audio, and scholarly review of all
 tajweed content.
 
-Read `docs/CHANGELOG.md` for what was built and what was learned building it.
+Read `docs/TODO.md` for every open issue and how to fix it, and `docs/CHANGELOG.md`
+for what was built and what was learned building it.
 
 ## Support
 

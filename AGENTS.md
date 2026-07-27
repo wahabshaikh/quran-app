@@ -18,6 +18,7 @@ Duolingo's *clarity*, explicitly not its *psychology*. See `docs/BRAND.md`.
 | `docs/DATA.md` | The two databases, the sources, and why tajweed is computed |
 | `docs/RESEARCH.md` | Market, data sources, ASR, and constraints already investigated |
 | `docs/BRAND.md` | Name, voice, palette, what we never do |
+| `docs/TODO.md` | **Every open issue, with how to fix it.** Start here if you are picking up work. |
 | `docs/CHANGELOG.md` | Append to this every time you ship something |
 
 ## Layout
