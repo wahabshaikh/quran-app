@@ -22,12 +22,19 @@ import {
   type TajweedRule,
 } from '../theme/tokens';
 import type { TajweedSpan } from '../db/types';
-import { arabicFontStyle } from '../theme/fonts';
+import { ARABIC_FONT, arabicFontStyle } from '../theme/fonts';
 
-/** Traditional end-of-ayah marker with the number inside. */
+/**
+ * Traditional end-of-ayah marker with the number inside.
+ *
+ * U+06DD (۝ ARABIC END OF AYAH) is the correct character, but it only exists in
+ * mushaf faces — system Arabic fonts render it as a tofu box. So it is used only
+ * once the licensed font is present, and we fall back to ornate parentheses,
+ * which have far wider coverage and still read as Qur'anic.
+ */
 export function ayahMarker(n: number): string {
   const arabicIndic = String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
-  return `۝${arabicIndic}`;
+  return ARABIC_FONT ? `۝${arabicIndic}` : `﴿${arabicIndic}﴾`;
 }
 
 type Segment = {
@@ -142,7 +149,9 @@ export function AyahText({
               onPress={onRulePress ? () => onRulePress(seg.rule!) : undefined}
               style={
                 highlightMode === 'neutral'
-                  ? { color: dimmed ? c.inkFaint : c.ink, textDecorationLine: 'underline' }
+                  ? // A tinted band, not an underline: underlines collide with
+                    // Arabic descenders and vanish under the tashkeel.
+                    { color: dimmed ? c.inkFaint : c.ink, backgroundColor: c.goldSoft }
                   : { color: dimmed ? c.inkFaint : TAJWEED_COLORS[seg.rule][scheme] }
               }
             >
