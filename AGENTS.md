@@ -31,6 +31,7 @@ apps/mobile/          Expo app (SDK 57, expo-router, TypeScript)
     i18n/             catalogues + translate()
     db/               queries (content) + userDb (progress)
     features/         wird, srs, curriculum, lessonEngine, lessonProgress
+                      recitation/ (v2 scaffolding — see docs/RECITATION.md)
     components/       AyahText, sheets, ui primitives
   assets/db/quran.db  bundled content database (built, not committed by hand)
 
@@ -98,5 +99,7 @@ Then append to `docs/CHANGELOG.md`.
   app, which is better for sharing anyway. `docs/RESEARCH.md` §4.
 - **`cpfair/quran-tajweed` offsets don't align** with any Uthmani edition we can get.
   Measured: best of nine editions was 40.55%. We compute tajweed instead. `docs/DATA.md`.
-- **The "yazins" ASR model could not be found.** Verified alternatives are the
-  `tarteel-ai/whisper-*-ar-quran` family. `docs/RESEARCH.md` §3.
+- **On-device recitation ASR is solved by `yazinsai/tilawa`** — MIT SDK, 88 MB ONNX
+  model, native RN support, word-level streaming alignment. Scaffolding is committed at
+  `src/features/recitation/`. It identifies *which* verse is recited, NOT how well —
+  never present it as tajweed feedback. `docs/RECITATION.md`.

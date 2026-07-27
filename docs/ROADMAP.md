@@ -85,18 +85,36 @@ friction is a better growth surface than an in-app exporter.
 
 ## v2.0 — "Recite" · the big one
 
-The feature that makes the app irreplaceable, and the one most likely to be done badly.
+The feature that makes the app irreplaceable. **Substantially de-risked** by
+[`yazinsai/tilawa`](https://github.com/yazinsai/tilawa) — an MIT-licensed, pure-TypeScript
+SDK doing on-device Qur'an verse recognition with an 88 MB ONNX model, explicit React
+Native support, and a streaming API that already emits word-level alignment. See
+`docs/RECITATION.md` and `docs/RESEARCH.md` §3.
 
-- ⬜ On-device ASR via `whisper-tiny/base-ar-quran` (ONNX/GGML → `whisper.rn`),
-  shipped as an optional ~40–75 MB download
-- ⬜ **Memorisation check**: recite from memory, app verifies words and order, and
-  prompts you at the exact word you stumbled on. High confidence, high value.
-- ⬜ Follow-along reading: highlight follows your voice
-- ⬜ **Tajweed feedback — carefully.** Only rules we can detect with high confidence
-  (madd length, ghunnah presence, obvious qalqalah). Everything shown as *"check this
-  with your teacher"*, never as a verdict. Getting this wrong on scripture is worse
-  than not shipping it.
-- ⬜ All audio processed on-device. Nothing uploaded, ever. Stated prominently.
+Integration scaffolding is committed at `apps/mobile/src/features/recitation/` — typed
+against the real SDK and bundling under Metro, but inference has never run.
+
+- 🟡 `@tilawa/core` integration: injected ONNX seam, optional 88 MB download with
+  resumable/atomic writes, verse records sourced from our own `quran.db`
+- ⬜ Add `onnxruntime-react-native` and move to a dev build (native module, no Expo Go)
+- ⬜ Microphone capture at 16 kHz mono Float32 in ~300 ms chunks — **the riskiest
+  unknown**; unclear whether `expo-audio` can deliver raw PCM at that rate
+- ⬜ **Memorisation check**: recite from memory, app confirms the verse and order and
+  shows the exact word you stumbled on. Reports where you paused, never a score.
+- ⬜ **Follow-along reading**: the highlight tracks your voice
+- ⬜ Our own accuracy benchmark before any public claim — the upstream 100% figure is on
+  53 samples, and says nothing about background noise, children's voices, non-Arab
+  accents, or varied qirā'āt
+- ⬜ CC-BY-4.0 attribution for the NVIDIA base model in Sources & Licences
+- ⬜ All audio processed on-device. Nothing uploaded, ever. Stated on the mic-permission
+  screen, because that is exactly what users are right to be suspicious of.
+
+### Still NOT in v2 — tajweed grading
+
+Tilawa identifies *which* verse you recited, not *how well*. Letter-level tajweed
+grading remains an unsolved research problem, and a wrong "your qalqalah is incorrect"
+verdict on scripture is worse than shipping nothing. Revisit only with a qualified
+reviewer and a real benchmark behind it.
 
 ---
 

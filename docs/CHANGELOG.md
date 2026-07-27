@@ -7,6 +7,53 @@ Format: `## [version] — YYYY-MM-DD`, then Added / Changed / Fixed / Known issu
 
 ---
 
+## [0.1.1] — 2026-07-27 — recitation scaffolding
+
+### Added
+
+- **On-device recitation recognition** via [`yazinsai/tilawa`](https://github.com/yazinsai/tilawa)
+  — `src/features/recitation/`. MIT SDK over an 88 MB ONNX FastConformer CTC model
+  (Cyberistic `c2c-direct-mixed-tta`, NVIDIA base, CC-BY-4.0) that decodes then re-ranks
+  against actual Qur'anic text.
+- `runner.ts` — ONNX seam. The runtime is *injected*, never imported, because Metro
+  resolves statically and recitation is an optional download; importing it would force a
+  native module into every build and rule out Expo Go.
+- `assets.ts` — optional 88 MB download with `.part` staging so a killed download can
+  never look "ready" on next launch. Verse records are built from our own `quran.db`
+  rather than downloading a second copy of the Qur'an.
+- `index.ts` — session lifecycle, per-mode streaming presets (conservative for graded
+  memorisation, aggressive-advance for follow-along), and `summarise()` which reports the
+  first unmatched word rather than a score.
+- `docs/RECITATION.md` — what it can and cannot do, architecture, licensing, and an
+  explicit list of what is unverified.
+
+### Changed
+
+- `docs/RESEARCH.md` §3 rewritten. **Correcting my earlier note**: I had recorded that
+  the "yazins" model could not be found and recommended `tarteel-ai/whisper-*-ar-quran`.
+  Tilawa supersedes that — it targets verse *identification* rather than open-vocabulary
+  transcription, which is the right problem, and it won a 20-approach bake-off that
+  included Whisper variants.
+- `docs/ROADMAP.md` v2.0 substantially de-risked and made concrete. Tajweed grading stays
+  explicitly out of scope.
+
+### Verified
+
+- `@tilawa/core` installed from npm (0.1.0) and our integration typechecked against the
+  real `.d.ts`, not the README.
+- Confirmed it resolves and bundles under Metro — it is ESM-only with no CJS fallback,
+  a genuine RN resolution risk that turned out fine.
+
+### Not verified — needs hardware
+
+Inference has never run. The model is on GitHub Releases (unreachable from this sandbox)
+and `onnxruntime-react-native` needs a dev build. The riskiest remaining unknown is
+whether `expo-audio` can deliver 16 kHz mono Float32 PCM chunks. Treat this as reviewed
+scaffolding, not working code. Upstream's 100% accuracy figure is on 53 samples; build
+our own benchmark before any public claim.
+
+---
+
 ## [0.1.0] — 2026-07-27 — foundation
 
 First build. Establishes the product, the data pipeline, the app skeleton with several

@@ -91,30 +91,81 @@ colour the mushaf *and* generate tajweed drills from real ayat**, without hand-a
 
 ---
 
-## 3. On-device recitation ASR
+## 3. On-device recitation ASR — **Tilawa**
 
-The brief mentioned "a local model by yazins … really good for transcribing."
+The brief mentioned "a local model by yazins". It is
+[**`yazinsai/tilawa`**](https://github.com/yazinsai/tilawa) (formerly `offline-tarteel`),
+and it is better than what I had assumed we'd have to build. My earlier note in this
+section said the project could not be found; that was wrong, and the correction changes
+the roadmap.
 
-**I could not verify a model or project by that name.** Searches for
-`yazin` / `yazeed` + Quran ASR returned nothing matching. Flagging this rather than
-guessing — @wahabshaikh, if you have a link, drop it in this file and we'll evaluate it.
+### What it is
 
-What I *did* verify exists and is usable:
+Offline Qur'an **verse recognition**: feed it 16 kHz mono audio, get back `surah:ayah`.
+Fully on-device, no network at inference.
 
-- **`tarteel-ai/whisper-base-ar-quran`** and **`whisper-tiny-ar-quran`** on Hugging Face —
-  Whisper fine-tuned on the Tarteel EveryAyah dataset, Quranic Arabic specifically.
-  Tiny/base are the realistic on-device sizes.
-- **`OdyAsh/faster-whisper-base-ar-quran`** — CTranslate2 conversion, notably faster.
-- `IJyad/whisper-large-v3-Tarteel` — far too large for a phone; useful only server-side.
+| | |
+|---|---|
+| Model | Cyberistic `c2c-direct-mixed-tta`, base `nvidia/stt_ar_fastconformer_hybrid_large_pcd_v1.0` |
+| Size | **88 MB** ONNX (int4 MatMul + int8 Conv/LayerNorm) |
+| Output | CTC logprobs over a 1,025-token Arabic BPE vocab, **then re-ranked against actual Qur'anic text** |
+| Latency | ~0.84 s average, Apple Silicon CPU |
+| Benchmark | 100% / 100% / 100% recall / precision / seq-accuracy — on a **53-sample v1 benchmark** |
+| Licence | SDK **MIT**; model **CC-BY-4.0** (NVIDIA base) |
 
-Practical read for us: transcription ≠ tajweed grading. Whisper gives you *which words*
-were said, which is enough for **memorisation checking** (did you recite the ayah
-correctly, in order, without skipping) — and that is the high-value, low-risk feature.
-Letter-level tajweed *grading* is a research problem; shipping a wrong "your qalqalah is
-incorrect" verdict on scripture is worse than shipping nothing. See `ROADMAP.md` v2.
+The re-ranking against the mushaf is the key idea, and it is why this beats a generic
+Whisper fine-tune at this task: the search space is 6,236 known strings, not open
+vocabulary. The repo notes the model won a 20-approach bake-off that included Whisper
+variants, pruned CTC and FastConformer sweeps (`lab/EXPERIMENTS.md`).
 
-Deployment path when we get there: `whisper-tiny/base-ar-quran` → ONNX or GGML →
-`whisper.rn` / ExecuTorch, as a **downloadable pack** (~40–75 MB), never in the base app.
+This supersedes the Whisper options I had listed
+(`tarteel-ai/whisper-{tiny,base}-ar-quran`). Those remain the fallback if we ever need
+open-vocabulary transcription rather than verse identification.
+
+### Why it fits us specifically
+
+- `@tilawa/core` is **pure TypeScript with zero native dependencies**. You inject an ONNX
+  session behind a small `SessionRunner` interface, so the same package works in web,
+  Node and React Native by swapping the runtime.
+- It **explicitly supports React Native** via `onnxruntime-react-native`.
+- The streaming API emits **`word_progress`** with `matched_indices` — word-level
+  alignment inside a verse. That is exactly what memorisation checking and
+  follow-along highlighting need, and I had assumed we'd have to build it ourselves.
+- 88 MB is a clean fit for the "light by default, download later" requirement.
+
+### Verified here
+
+- `@tilawa/core` is on npm at **0.1.0** (the README documents v0.2.0 release assets, so
+  npm trails the repo — pin carefully).
+- Installed it and typechecked our integration against the real `.d.ts`, not the README.
+- Confirmed it **resolves and bundles under Metro** — it is ESM-only (`exports.import`
+  with no CJS fallback), which is a genuine RN resolution risk; it turned out fine.
+- Integration lives at `apps/mobile/src/features/recitation/`. See `docs/RECITATION.md`.
+
+### Not verified — needs a device
+
+The 88 MB model is served from GitHub Releases, which this sandbox cannot reach, and
+`onnxruntime-react-native` is a native module requiring a dev build (not Expo Go). So
+inference is **type-verified but not runtime-verified**. Treat the integration as
+reviewed scaffolding, not as working code, until someone runs it on hardware.
+
+### Boundaries — important
+
+Tilawa tells you **which verse** was recited and **how far through it** you are. It does
+**not** grade pronunciation. It cannot tell you a madd ran four counts instead of two, or
+that a qalqalah was too heavy.
+
+So:
+
+- **Memorisation checking** — high value, low risk. Ship it (v2.0).
+- **Follow-along highlighting** — high value, low risk. Ship it (v2.0).
+- **Tajweed grading** — still a research problem, and still out of scope. Shipping a
+  wrong "your qalqalah is incorrect" verdict on scripture is worse than shipping nothing.
+
+Also worth holding lightly: 100% on a 53-sample benchmark is a promising signal, not a
+guarantee. Real use brings background noise, children's voices, non-Arab accents, varied
+recitation speeds and different qirā'āt. We should build our own benchmark before making
+any accuracy claim in the App Store listing.
 
 ---
 
