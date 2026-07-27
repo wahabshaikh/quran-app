@@ -47,6 +47,7 @@ via `SQLiteProvider assetSource={{ assetId: require('../assets/db/quran.db') }}`
 | Translations | same, 492 editions across 98 languages | per-edition |
 | Transliteration | same, `ara-quran-la1` | Tanzil |
 | Morphology | [`mustafa0x/quran-morphology`](https://github.com/mustafa0x/quran-morphology) | derived from the Quranic Arabic Corpus — **licence audit outstanding** |
+| Word-by-word gloss | [`NoorBayan/Quranic`](https://github.com/NoorBayan/Quranic) | **MIT** |
 | Surah metadata | [`quran-json`](https://www.npmjs.com/package/quran-json), vendored to `packages/quran-data/vendor/surahs.json` | MIT |
 
 The build **cross-checks** the two independent sources: if the ayah count derived from
@@ -118,14 +119,15 @@ it drifts, diacritic handling has regressed. Cheap check, very high signal.
 
 ## Fonts
 
-The mushaf face (KFGQPC Uthmanic Script HAFS) is **licensed and not in this repo**.
+Preferred face: **KFGQPC Uthmanic Script HAFS**. King Fahd Complex licences it for
+free commercial redistribution with attribution (do not modify or resell the font;
+do not attribute it to anyone else). Official zip was unreachable from the build
+sandbox.
 
-`src/theme/fonts.ts` gates it: `ARABIC_FONT` is `undefined`, `FONT_MAP` is empty, and all
-Qur'anic text spreads `arabicFontStyle`. The app runs today using the platform Arabic
-face — correct, but not the mushaf shape people know.
-
-To enable: drop `UthmanicHafs.ttf` into `apps/mobile/assets/fonts/`, uncomment the two
-lines in `fonts.ts`, done. No other file changes.
+**Interim:** Amiri Quran (OFL) ships in `apps/mobile/assets/fonts/AmiriQuran.ttf`
+and is enabled in `src/theme/fonts.ts`. It includes U+06DD so ayah markers render.
+Swap to KFGQPC when the official file is obtained: drop `UthmanicHafs.ttf` in,
+point `FONT_MAP` / `ARABIC_FONT` at it, attribute the Complex on the Sources screen.
 
 ---
 
@@ -160,29 +162,27 @@ host and 286 parallel requests for Al-Baqarah would be both rude and rate-limite
 
 ## Not yet sourced
 
-- **Word-by-word English gloss** — the one genuine gap. What we have per word is root,
-  lemma, part of speech and full grammatical features (77,429 words); what is missing is
-  the short English gloss under each Arabic word.
-
-  Searched hard for a redistributable source and came up empty *in this environment*:
-
-  | Source | Outcome |
-  |---|---|
-  | [QUL](https://qul.tarteel.ai/) | Has it. Host blocked by the sandbox network policy. |
-  | `corpus.quran.com` v0.4 | Has it. **GPL** — contaminates the app. Needs a licence decision. |
-  | [`NoorBayan/Quranic`](https://github.com/NoorBayan/Quranic) | **MIT**, has a `trans` column per token — but the token-level file is a `.rar` and no extractor is available here. The `.csv` alongside it is verse-level only. |
-  | `fawazahmed0/quran-api` | 492 editions, none word-by-word. |
-
-  **Best path when someone has normal network access:** pull the WBW gloss from QUL, or
-  extract `corpus/Quranic.rar` from NoorBayan (MIT, so no GPL problem) and add a `gloss`
-  column to the `words` table. The pipeline and the UI are already shaped for it — the
-  word-by-word grid renders gloss under each word the moment the column is populated.
-- **Audio + timestamps** — [EveryAyah](https://www.everyayah.com/) for recitation, QUL
+- **Audio timestamps** — [EveryAyah](https://www.everyayah.com/) for recitation, QUL
   for per-word timings. Streamed and downloaded at runtime, never bundled.
+- **KFGQPC Uthmanic HAFS font file** — licence confirmed free for commercial use with
+  attribution; official download blocked from this environment. Amiri Quran (OFL) is
+  the interim face.
+
+### Word-by-word English gloss — done
+
+Source: [`NoorBayan/Quranic`](https://github.com/NoorBayan/Quranic) `corpus/Quranic.rar`
+(MIT). 77,429 word-level English glosses joined by `surah:ayah:word` into `words.gloss`.
+Build asserts ≥70,000 glosses. Cached as `packages/quran-data/.cache/wbw-en-gloss.tsv`.
 
 ## Outstanding licensing work — blocks public release
 
-- [ ] Audit the morphology corpus licence (GPL contamination risk).
-- [ ] Replace the placeholder default translation. Yusuf Ali (1934) is bundled as a
+- [x] **Mushaf font redistribution** — confirmed free for personal/commercial use with
+      attribution to King Fahd Complex; do not modify or resell. File still outstanding
+      (Amiri Quran interim).
+- [x] **Word-by-word gloss** — MIT via NoorBayan/Quranic.
+- [ ] **Morphology corpus licence (GPL risk).** `mustafa0x/quran-morphology` derives
+      from the Quranic Arabic Corpus. Options: confirm the specific licence, replace
+      with NoorBayan morphology (MIT, already fetched for gloss), or open-source the app.
+      **Human decision required before App Store binary ships.**
+- [ ] **Replace the placeholder default translation.** Yusuf Ali (1934) is bundled as a
       public-domain stand-in; we want Khattab or Abdel Haleem, with written permission.
-- [ ] Confirm redistribution terms for the mushaf font.

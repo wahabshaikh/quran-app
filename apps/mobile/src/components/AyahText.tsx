@@ -10,7 +10,8 @@
  *  - Tajweed spans are character ranges into `text`; they are computed against
  *    this exact string at build time, so they cannot drift (see docs/DATA.md).
  *  - Colour is never the only signal — every span is tappable and reveals the
- *    rule's name and explanation.
+ *    rule's name and explanation. When `showLabels` is on, a short abbreviation
+ *    also sits above each coloured span (colourblind / learning aid).
  */
 import React, { useMemo } from 'react';
 import { Text as RNText, View } from 'react-native';
@@ -36,6 +37,24 @@ export function ayahMarker(n: number): string {
   const arabicIndic = String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
   return ARABIC_FONT ? `۝${arabicIndic}` : `﴿${arabicIndic}﴾`;
 }
+
+/** Short abbreviations shown above coloured spans when tajweedLabels is on. */
+export const TAJWEED_ABBREV: Partial<Record<TajweedRule, string>> = {
+  ghunnah: 'gh',
+  idghaam_ghunnah: 'idg+',
+  idghaam_no_ghunnah: 'idg',
+  idghaam_shafawi: 'idgᵐ',
+  ikhfa: 'ikh',
+  ikhfa_shafawi: 'ikhᵐ',
+  iqlab: 'iql',
+  qalqalah: 'qlq',
+  madd_2: 'md2',
+  madd_6: 'md6',
+  madd_muttasil: 'mdᵐ',
+  madd_munfasil: 'mdⁿ',
+  hamzat_wasl: 'hw',
+  lam_shamsiyyah: 'lš',
+};
 
 type Segment = {
   text: string;
@@ -95,6 +114,8 @@ export type AyahTextProps = {
    *             point at letters without giving the answer away.
    */
   highlightMode?: 'rule' | 'neutral';
+  /** Colourblind / learning aid: show a rule abbreviation above each span. */
+  showLabels?: boolean;
 };
 
 export function AyahText({
@@ -107,6 +128,7 @@ export function AyahText({
   dimmed = false,
   selectable = true,
   highlightMode = 'rule',
+  showLabels = false,
 }: AyahTextProps) {
   const { c, scheme } = useTheme();
   const fontSize = ARABIC_SIZES[Math.min(sizeIndex, ARABIC_SIZES.length - 1)];
@@ -118,6 +140,8 @@ export function AyahText({
     [text, spans, visible]
   );
 
+  const labelled = showLabels && highlightMode === 'rule';
+
   return (
     <View
       accessible
@@ -127,44 +151,112 @@ export function AyahText({
       accessibilityLanguage="ar"
       accessibilityLabel={text}
     >
-      <RNText
-        selectable={selectable}
-        // Arabic size is a user setting of its own, so it must not also be
-        // scaled by system Dynamic Type — that would double-apply.
-        allowFontScaling={false}
-        style={{
-          ...arabicFontStyle,
-          fontSize,
-          lineHeight,
-          color: dimmed ? c.inkFaint : c.ink,
-          textAlign: 'right',
-          writingDirection: 'rtl',
-        }}
-      >
-        {segments.map((seg, idx) =>
-          seg.rule ? (
+      {labelled ? (
+        <View
+          style={{
+            flexDirection: 'row-reverse',
+            flexWrap: 'wrap',
+            alignItems: 'flex-end',
+            justifyContent: 'flex-start',
+          }}
+        >
+          {segments.map((seg, idx) => {
+            const abbr = seg.rule ? TAJWEED_ABBREV[seg.rule] : null;
+            const color = seg.rule
+              ? dimmed
+                ? c.inkFaint
+                : TAJWEED_COLORS[seg.rule][scheme]
+              : dimmed
+                ? c.inkFaint
+                : c.ink;
+            return (
+              <View key={idx} style={{ alignItems: 'center', maxWidth: '100%' }}>
+                {abbr ? (
+                  <RNText
+                    allowFontScaling={false}
+                    style={{ fontSize: 9, lineHeight: 11, color: c.inkMuted, letterSpacing: 0.2 }}
+                  >
+                    {abbr}
+                  </RNText>
+                ) : (
+                  <View style={{ height: 11 }} />
+                )}
+                <RNText
+                  selectable={selectable}
+                  allowFontScaling={false}
+                  suppressHighlighting
+                  onPress={
+                    seg.rule && onRulePress ? () => onRulePress(seg.rule!) : undefined
+                  }
+                  style={{
+                    ...arabicFontStyle,
+                    fontSize,
+                    lineHeight,
+                    color,
+                    textAlign: 'right',
+                    writingDirection: 'rtl',
+                  }}
+                >
+                  {seg.text}
+                </RNText>
+              </View>
+            );
+          })}
+          {ayahNumber !== undefined && (
             <RNText
-              key={idx}
-              suppressHighlighting
-              onPress={onRulePress ? () => onRulePress(seg.rule!) : undefined}
-              style={
-                highlightMode === 'neutral'
-                  ? // A tinted band, not an underline: underlines collide with
-                    // Arabic descenders and vanish under the tashkeel.
-                    { color: dimmed ? c.inkFaint : c.ink, backgroundColor: c.goldSoft }
-                  : { color: dimmed ? c.inkFaint : TAJWEED_COLORS[seg.rule][scheme] }
-              }
+              allowFontScaling={false}
+              style={{
+                ...arabicFontStyle,
+                fontSize,
+                lineHeight,
+                color: c.gold,
+                writingDirection: 'rtl',
+              }}
             >
-              {seg.text}
+              {` ${ayahMarker(ayahNumber)} `}
             </RNText>
-          ) : (
-            <RNText key={idx}>{seg.text}</RNText>
-          )
-        )}
-        {ayahNumber !== undefined && (
-          <RNText style={{ color: c.gold }}>{` ${ayahMarker(ayahNumber)} `}</RNText>
-        )}
-      </RNText>
+          )}
+        </View>
+      ) : (
+        <RNText
+          selectable={selectable}
+          // Arabic size is a user setting of its own, so it must not also be
+          // scaled by system Dynamic Type — that would double-apply.
+          allowFontScaling={false}
+          style={{
+            ...arabicFontStyle,
+            fontSize,
+            lineHeight,
+            color: dimmed ? c.inkFaint : c.ink,
+            textAlign: 'right',
+            writingDirection: 'rtl',
+          }}
+        >
+          {segments.map((seg, idx) =>
+            seg.rule ? (
+              <RNText
+                key={idx}
+                suppressHighlighting
+                onPress={onRulePress ? () => onRulePress(seg.rule!) : undefined}
+                style={
+                  highlightMode === 'neutral'
+                    ? // A tinted band, not an underline: underlines collide with
+                      // Arabic descenders and vanish under the tashkeel.
+                      { color: dimmed ? c.inkFaint : c.ink, backgroundColor: c.goldSoft }
+                    : { color: dimmed ? c.inkFaint : TAJWEED_COLORS[seg.rule][scheme] }
+                }
+              >
+                {seg.text}
+              </RNText>
+            ) : (
+              <RNText key={idx}>{seg.text}</RNText>
+            )
+          )}
+          {ayahNumber !== undefined && (
+            <RNText style={{ color: c.gold }}>{` ${ayahMarker(ayahNumber)} `}</RNText>
+          )}
+        </RNText>
+      )}
     </View>
   );
 }

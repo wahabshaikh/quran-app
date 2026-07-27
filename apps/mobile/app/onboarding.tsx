@@ -11,17 +11,19 @@ import { useSettings, type WirdSize } from '../src/store/settings';
 import { LOCALES, type LocaleCode } from '../src/i18n';
 import { BRAND } from '../src/brand/brand';
 import { arabicFontStyle } from '../src/theme/fonts';
+import { setDailyReminder } from '../src/features/reminders';
 
 /**
  * Onboarding: under 45 seconds, skippable, no account.
  *
- * Three questions only — language, daily portion, reminder. Everything else has
+ * Four questions only — language, daily portion, reminder. Everything else has
  * a sensible default the user can change later. See docs/DESIGN.md §2.
  */
-const STEPS = ['welcome', 'language', 'goal', 'ready'] as const;
+const STEPS = ['welcome', 'language', 'goal', 'reminder', 'ready'] as const;
 type Step = (typeof STEPS)[number];
 
 const WIRD_OPTIONS: WirdSize[] = [1, 3, 5, 10, 20];
+const REMINDER_HOURS = [7, 8, 9, 18, 20, 21];
 
 export default function Onboarding() {
   const { c } = useTheme();
@@ -137,6 +139,60 @@ export default function Onboarding() {
                         {hint}
                       </Text>
                     )}
+                  </Pressable>
+                );
+              })}
+            </View>
+          </>
+        )}
+
+        {step === 'reminder' && (
+          <>
+            <Text variant="title">{t('onboarding.reminder.title')}</Text>
+            <Text variant="body" color="inkMuted">
+              {t('onboarding.reminder.body')}
+            </Text>
+            <View style={{ gap: space.sm, marginTop: space.md }}>
+              <Pressable
+                accessibilityLabel={t('onboarding.reminder.none')}
+                accessibilityState={{ selected: s.reminderHour === null }}
+                onPress={async () => {
+                  s.set('reminderHour', null);
+                  await setDailyReminder(null);
+                }}
+                style={{
+                  paddingHorizontal: space.lg,
+                  paddingVertical: space.md,
+                  borderRadius: radius.md,
+                  borderWidth: 2,
+                  borderColor: s.reminderHour === null ? c.accent : c.rule,
+                  backgroundColor: s.reminderHour === null ? c.accentSoft : c.surface,
+                }}
+              >
+                <Text variant="body">{t('onboarding.reminder.none')}</Text>
+              </Pressable>
+              {REMINDER_HOURS.map((h) => {
+                const on = s.reminderHour === h;
+                const label = `${String(h).padStart(2, '0')}:00`;
+                return (
+                  <Pressable
+                    key={h}
+                    accessibilityLabel={label}
+                    accessibilityState={{ selected: on }}
+                    onPress={async () => {
+                      s.set('reminderHour', h);
+                      await setDailyReminder(h);
+                    }}
+                    style={{
+                      paddingHorizontal: space.lg,
+                      paddingVertical: space.md,
+                      borderRadius: radius.md,
+                      borderWidth: 2,
+                      borderColor: on ? c.accent : c.rule,
+                      backgroundColor: on ? c.accentSoft : c.surface,
+                    }}
+                  >
+                    <Text variant="body">{label}</Text>
                   </Pressable>
                 );
               })}

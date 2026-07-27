@@ -117,6 +117,87 @@ async function fetchJson(url, name) {
   return JSON.parse(await fetchCached(url, name));
 }
 
+async function fetchBinary(url, name) {
+  fs.mkdirSync(CACHE, { recursive: true });
+  const file = path.join(CACHE, name);
+  if (fs.existsSync(file) && fs.statSync(file).size > 0) return file;
+  process.stdout.write(`   ↓ ${name} … `);
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`${url} → HTTP ${res.status}`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  fs.writeFileSync(file, buf);
+  console.log(`${(buf.length / 1e6).toFixed(1)} MB`);
+  return file;
+}
+
+/**
+ * Word-by-word English gloss from NoorBayan/Quranic (MIT).
+ *
+ * The upstream token file is a RAR; we cache a compact TSV keyed by
+ * surah:ayah:word so rebuilds stay fast and do not need `unrar` once seeded.
+ * If the TSV is missing, try to extract the RAR (requires `unrar` on PATH).
+ */
+async function ensureWbwGlossCache() {
+  const vendorPath = path.join(__dirname, '../vendor/wbw-en-gloss.tsv');
+  if (fs.existsSync(vendorPath) && fs.statSync(vendorPath).size > 100_000) {
+    return fs.readFileSync(vendorPath, 'utf8');
+  }
+
+  const tsvPath = path.join(CACHE, 'wbw-en-gloss.tsv');
+  if (fs.existsSync(tsvPath) && fs.statSync(tsvPath).size > 100_000) {
+    return fs.readFileSync(tsvPath, 'utf8');
+  }
+
+  const rarUrl =
+    'https://raw.githubusercontent.com/NoorBayan/Quranic/main/corpus/Quranic.rar';
+  const rarPath = await fetchBinary(rarUrl, 'Quranic.rar');
+
+  const { execFileSync } = await import('node:child_process');
+  const tmpDir = path.join(CACHE, 'noorbayan-extract');
+  fs.mkdirSync(tmpDir, { recursive: true });
+  try {
+    execFileSync('unrar', ['e', '-o+', rarPath, tmpDir], { stdio: 'pipe' });
+  } catch {
+    throw new Error(
+      'wbw gloss: need packages/quran-data/.cache/wbw-en-gloss.tsv or `unrar` to extract Quranic.rar'
+    );
+  }
+  const csvPath = path.join(tmpDir, 'Quranic.csv');
+  if (!fs.existsSync(csvPath)) throw new Error('Quranic.csv missing after unrar');
+
+  // UTF-16 TSV. Aggregate token-level `trans` into word-level glosses.
+  const text = fs.readFileSync(csvPath, 'utf16le');
+  const lines = text.split(/\r?\n/);
+  const header = lines[0].replace(/^\uFEFF/, '').split('\t');
+  const idx = Object.fromEntries(header.map((h, i) => [h.trim(), i]));
+  const need = ['chapter_id', 'verse_id', 'word_id', 'trans'];
+  for (const k of need) {
+    if (idx[k] === undefined) throw new Error(`Quranic.csv missing column ${k}`);
+  }
+
+  const byWord = new Map();
+  for (let i = 1; i < lines.length; i++) {
+    const cols = lines[i].split('\t');
+    if (cols.length < header.length) continue;
+    const s = Number(cols[idx.chapter_id]);
+    const a = Number(cols[idx.verse_id]);
+    const w = Number(cols[idx.word_id]);
+    if (!s || !a || !w) continue;
+    const tr = (cols[idx.trans] || '').trim();
+    if (!tr || tr === '_') continue;
+    const key = `${s}:${a}:${w}`;
+    if (!byWord.has(key)) byWord.set(key, []);
+    byWord.get(key).push(tr);
+  }
+
+  const out = ['# source: NoorBayan/Quranic (MIT) corpus/Quranic.csv trans column'];
+  for (const [key, parts] of [...byWord.entries()].sort()) {
+    out.push(`${key}\t${parts.join(' ')}`);
+  }
+  fs.writeFileSync(tsvPath, out.join('\n') + '\n');
+  return fs.readFileSync(tsvPath, 'utf8');
+}
+
 // ---------------------------------------------------------------------------
 // schema
 // ---------------------------------------------------------------------------
@@ -181,6 +262,7 @@ CREATE TABLE transliterations (
 );
 
 -- One row per Qur'anic word, with its morphology. Powers the word inspector.
+-- gloss: short English meaning under each word (NoorBayan/Quranic, MIT).
 CREATE TABLE words (
   id       INTEGER PRIMARY KEY,
   ayah_id  INTEGER NOT NULL REFERENCES ayahs(id),
@@ -189,7 +271,8 @@ CREATE TABLE words (
   root     TEXT,
   lemma    TEXT,
   pos      TEXT,
-  features TEXT
+  features TEXT,
+  gloss    TEXT
 );
 CREATE INDEX idx_words_ayah ON words(ayah_id);
 CREATE INDEX idx_words_root ON words(root);
@@ -351,6 +434,22 @@ async function main() {
       ayahIdByRef.set(`${r.surah}:${r.ayah}`, r.id);
     }
 
+    // Word-by-word English gloss from NoorBayan/Quranic (MIT).
+    // Cached as a compact TSV produced from corpus/Quranic.rar; rebuildable.
+    const glossByKey = new Map();
+    try {
+      const glossTsv = await ensureWbwGlossCache();
+      for (const line of glossTsv.split('\n')) {
+        if (!line.trim() || line.startsWith('#')) continue;
+        const tab = line.indexOf('\t');
+        if (tab < 0) continue;
+        glossByKey.set(line.slice(0, tab), line.slice(tab + 1));
+      }
+      log(`gloss cache: ${glossByKey.size} entries`);
+    } catch (e) {
+      log(`gloss SKIPPED (${e.message})`);
+    }
+
     /** Group segment rows into whole words. */
     const words = new Map(); // "s:a:w" -> {text, root, lemma, pos, feats}
     for (const line of raw.split('\n')) {
@@ -373,21 +472,29 @@ async function main() {
     }
 
     const insWord = db.prepare(
-      'INSERT INTO words (ayah_id, position, text, root, lemma, pos, features) VALUES (?,?,?,?,?,?,?)'
+      'INSERT INTO words (ayah_id, position, text, root, lemma, pos, features, gloss) VALUES (?,?,?,?,?,?,?,?)'
     );
     db.exec('BEGIN');
     let n = 0;
+    let withGloss = 0;
     for (const [key, rec] of words) {
       const [s, a, w] = key.split(':');
       const ayahId = ayahIdByRef.get(`${s}:${a}`);
       if (!ayahId) continue;
-      insWord.run(ayahId, Number(w), rec.text, rec.root, rec.lemma, rec.pos, rec.feats.join(' '));
+      const gloss = glossByKey.get(key) ?? null;
+      if (gloss) withGloss++;
+      insWord.run(ayahId, Number(w), rec.text, rec.root, rec.lemma, rec.pos, rec.feats.join(' '), gloss);
       n++;
     }
     db.exec('COMMIT');
-    log(`${n} words`);
+    log(`${n} words (${withGloss} with gloss)`);
+    // Fail rather than ship a half-populated gloss column.
+    if (withGloss < 70_000) {
+      throw new Error(`gloss coverage ${withGloss}/77429 below 70k floor — check NoorBayan cache`);
+    }
   } catch (e) {
-    log(`SKIPPED (${e.message}) — word inspector will show tajweed only`);
+    console.error(`   morphology/gloss failed: ${e.message}`);
+    throw e;
   }
 
   // -- 5b. Tafsir catalogue ------------------------------------------------

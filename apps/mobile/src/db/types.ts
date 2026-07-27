@@ -43,6 +43,8 @@ export type Word = {
   lemma: string | null;
   pos: string | null;
   features: string | null;
+  /** Short English gloss under the Arabic word. */
+  gloss: string | null;
 };
 
 export type Edition = {

@@ -50,7 +50,7 @@ export async function getSurahAyat(
   surah: number,
   edition: string
 ): Promise<AyahFull[]> {
-  return db.getAllAsync<AyahFull>(
+  const rows = await db.getAllAsync<AyahFull>(
     `SELECT a.*, t.text AS translation, tl.text AS transliteration
        FROM ayahs a
        LEFT JOIN translations t ON t.ayah_id = a.id AND t.edition = ?
@@ -60,6 +60,7 @@ export async function getSurahAyat(
     edition,
     surah
   );
+  return fillDownloadedTranslations(rows, edition);
 }
 
 export async function getAyatByIds(
@@ -69,7 +70,7 @@ export async function getAyatByIds(
 ): Promise<AyahFull[]> {
   if (!ids.length) return [];
   const placeholders = ids.map(() => '?').join(',');
-  return db.getAllAsync<AyahFull>(
+  const rows = await db.getAllAsync<AyahFull>(
     `SELECT a.*, t.text AS translation, tl.text AS transliteration
        FROM ayahs a
        LEFT JOIN translations t ON t.ayah_id = a.id AND t.edition = ?
@@ -79,6 +80,43 @@ export async function getAyatByIds(
     edition,
     ...ids
   );
+  return fillDownloadedTranslations(rows, edition);
+}
+
+/** Overlay user-DB downloads when the bundled edition has no text. */
+async function fillDownloadedTranslations(
+  rows: AyahFull[],
+  edition: string
+): Promise<AyahFull[]> {
+  if (!rows.length || rows.every((r) => r.translation)) return rows;
+  try {
+    const { getUserDb } = await import('./userDb');
+    const user = await getUserDb();
+    // Ensure the downloads table exists (no-op if already created).
+    await user.execAsync(`
+      CREATE TABLE IF NOT EXISTS translations (
+        edition TEXT NOT NULL,
+        ayah_id INTEGER NOT NULL,
+        text    TEXT NOT NULL,
+        PRIMARY KEY (edition, ayah_id)
+      );
+    `);
+    const ids = rows.map((r) => r.id);
+    const placeholders = ids.map(() => '?').join(',');
+    const extras = await user.getAllAsync<{ ayah_id: number; text: string }>(
+      `SELECT ayah_id, text FROM translations
+        WHERE edition = ? AND ayah_id IN (${placeholders})`,
+      edition,
+      ...ids
+    );
+    if (!extras.length) return rows;
+    const map = new Map(extras.map((e) => [e.ayah_id, e.text]));
+    return rows.map((r) =>
+      r.translation ? r : { ...r, translation: map.get(r.id) ?? null }
+    );
+  } catch {
+    return rows;
+  }
 }
 
 /** Tajweed spans for a set of ayat, grouped by ayah id. */
@@ -148,6 +186,24 @@ export async function listEditions(
   }
   return db.getAllAsync<Edition>(
     'SELECT * FROM editions WHERE bundled = 1 ORDER BY name'
+  );
+}
+
+/** Full offline catalogue for the Downloads screen. */
+export async function listAllEditions(
+  db: SQLiteDatabase,
+  lang?: string
+): Promise<Edition[]> {
+  if (lang) {
+    return db.getAllAsync<Edition>(
+      `SELECT * FROM editions
+        WHERE kind = 'translation' AND lang = ?
+        ORDER BY bundled DESC, name`,
+      lang
+    );
+  }
+  return db.getAllAsync<Edition>(
+    `SELECT * FROM editions WHERE kind = 'translation' ORDER BY bundled DESC, name`
   );
 }
 

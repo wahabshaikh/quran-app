@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ScrollView, Share, View } from 'react-native';
+import { ScrollView, View } from 'react-native';
 import { useSQLiteContext } from 'expo-sqlite';
 import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
@@ -14,10 +14,11 @@ import { getWords, countRoot } from '../db/queries';
 import type { AyahFull, Word } from '../db/types';
 import { addToMemorisation } from '../features/srs';
 import { arabicFontStyle } from '../theme/fonts';
+import { useAyahImageShare } from '../features/shareAyah';
 
 /**
  * Long-press an ayah to get at everything you can do with it: inspect each
- * word's grammar, memorise it, share it, or open it in the Studio.
+ * word's grammar, memorise it, share it as an image, or open it in the Studio.
  */
 export function AyahActionsSheet({
   ayah,
@@ -36,6 +37,7 @@ export function AyahActionsSheet({
   const [selected, setSelected] = useState<Word | null>(null);
   const [rootCount, setRootCount] = useState<number | null>(null);
   const [added, setAdded] = useState(false);
+  const { ShareHost, shareImage } = useAyahImageShare();
 
   useEffect(() => {
     getWords(db, ayah.id).then(setWords);
@@ -49,16 +51,11 @@ export function AyahActionsSheet({
   const reference = `${surahName} ${ayah.surah}:${ayah.ayah}`;
 
   const share = () => {
-    const body = [
-      ayah.text,
-      ayah.translation ?? '',
-      '',
-      `— ${reference}`,
-      BRAND.siteUrl,
-    ]
-      .filter(Boolean)
-      .join('\n');
-    Share.share({ message: body }).catch(() => {});
+    shareImage({
+      arabic: ayah.text,
+      translation: ayah.translation,
+      reference,
+    }).catch(() => {});
   };
 
   const openStudio = () => {
@@ -72,19 +69,27 @@ export function AyahActionsSheet({
 
   return (
     <Sheet title={reference} onClose={onClose}>
+      <ShareHost
+        arabic={ayah.text}
+        translation={ayah.translation}
+        reference={reference}
+      />
       <ScrollView contentContainerStyle={{ paddingBottom: space.lg }}>
-        {/* Word-by-word strip. Tapping a word opens its grammar below. */}
         <ScrollView
           horizontal
           showsHorizontalScrollIndicator={false}
-          contentContainerStyle={{ paddingHorizontal: space.lg, gap: space.sm, flexDirection: 'row-reverse' }}
+          contentContainerStyle={{
+            paddingHorizontal: space.lg,
+            gap: space.sm,
+            flexDirection: 'row-reverse',
+          }}
         >
           {words.map((w) => {
             const on = selected?.id === w.id;
             return (
               <Pressable
                 key={w.id}
-                accessibilityLabel={w.text}
+                accessibilityLabel={w.gloss ? `${w.text}, ${w.gloss}` : w.text}
                 accessibilityState={{ selected: on }}
                 onPress={() => setSelected(on ? null : w)}
                 style={{
@@ -93,6 +98,7 @@ export function AyahActionsSheet({
                   borderRadius: radius.sm,
                   backgroundColor: on ? c.accentSoft : c.surfaceAlt,
                   minHeight: 0,
+                  alignItems: 'center',
                 }}
               >
                 <Text
@@ -107,6 +113,11 @@ export function AyahActionsSheet({
                 >
                   {w.text}
                 </Text>
+                {w.gloss ? (
+                  <Text variant="caption" color="inkMuted">
+                    {w.gloss}
+                  </Text>
+                ) : null}
               </Pressable>
             );
           })}
@@ -122,12 +133,16 @@ export function AyahActionsSheet({
               gap: space.sm,
             }}
           >
+            {selected.gloss ? <Text variant="body">{selected.gloss}</Text> : null}
             {selected.root ? (
               <Row style={{ justifyContent: 'space-between' }}>
                 <Text variant="caption" color="inkMuted">
                   {t('word.root')}
                 </Text>
-                <Text allowFontScaling={false} style={{ ...arabicFontStyle, fontSize: 20, color: c.ink }}>
+                <Text
+                  allowFontScaling={false}
+                  style={{ ...arabicFontStyle, fontSize: 20, color: c.ink }}
+                >
                   {selected.root}
                   {rootCount !== null ? ` · ${rootCount}×` : ''}
                 </Text>
@@ -138,7 +153,10 @@ export function AyahActionsSheet({
                 <Text variant="caption" color="inkMuted">
                   {t('word.lemma')}
                 </Text>
-                <Text allowFontScaling={false} style={{ ...arabicFontStyle, fontSize: 20, color: c.ink }}>
+                <Text
+                  allowFontScaling={false}
+                  style={{ ...arabicFontStyle, fontSize: 20, color: c.ink }}
+                >
                   {selected.lemma}
                 </Text>
               </Row>
@@ -151,7 +169,7 @@ export function AyahActionsSheet({
                 <Text variant="body">{selected.pos}</Text>
               </Row>
             ) : null}
-            {!selected.root && !selected.lemma && !selected.pos ? (
+            {!selected.root && !selected.lemma && !selected.pos && !selected.gloss ? (
               <Text variant="footnote" color="inkMuted">
                 {t('word.noMorphology')}
               </Text>
@@ -168,7 +186,11 @@ export function AyahActionsSheet({
             router.push(`/ayah/${ayah.id}`);
           }}
         />
-        <Action label={added ? t('review.mastery.memorised') : t('review.addToMemorise')} onPress={memorise} disabled={added} />
+        <Action
+          label={added ? t('review.mastery.memorised') : t('review.addToMemorise')}
+          onPress={memorise}
+          disabled={added}
+        />
         <Action label={t('reader.share')} onPress={share} />
         <Action label={t('reader.makeVideo')} onPress={openStudio} />
       </ScrollView>
@@ -191,7 +213,11 @@ function Action({
         accessibilityLabel={label}
         onPress={onPress}
         disabled={disabled}
-        style={{ paddingHorizontal: space.lg, paddingVertical: space.lg, opacity: disabled ? 0.5 : 1 }}
+        style={{
+          paddingHorizontal: space.lg,
+          paddingVertical: space.lg,
+          opacity: disabled ? 0.5 : 1,
+        }}
       >
         <Text variant="body" color={disabled ? 'inkMuted' : 'accent'}>
           {label}

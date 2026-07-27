@@ -37,6 +37,7 @@ export default function ReaderScreen() {
     showTranslation,
     showTransliteration,
     showTajweed,
+    tajweedLabels,
     visibleTajweedRules,
     translationEdition,
     reciterId,
@@ -209,6 +210,7 @@ export default function ReaderScreen() {
               visibleRules={rules}
               sizeIndex={arabicSizeIndex}
               onRulePress={setActiveRule}
+              showLabels={tajweedLabels}
             />
 
             {showTransliteration && item.transliteration ? (

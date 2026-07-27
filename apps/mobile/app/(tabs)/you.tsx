@@ -1,7 +1,7 @@
 import React, { useCallback, useState } from 'react';
 import { Linking, ScrollView, Switch, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useFocusEffect } from 'expo-router';
+import { useFocusEffect, useRouter } from 'expo-router';
 
 import { Card, Divider, Pressable, Row, Text } from '../../src/components/ui';
 import { useTheme } from '../../src/theme/ThemeProvider';
@@ -12,12 +12,25 @@ import { LOCALES, type LocaleCode } from '../../src/i18n';
 import { BRAND } from '../../src/brand/brand';
 import { getChain, getTotalAyatRead } from '../../src/db/userDb';
 import { countMemorising } from '../../src/features/srs';
+import { setDailyReminder } from '../../src/features/reminders';
+import {
+  applyRukhsahIfNeeded,
+  clearChainPause,
+  isChainPaused,
+  pauseChain,
+  rukhsahRemaining,
+} from '../../src/features/rukhsah';
 
-const THEMES: { value: ThemePreference; key: 'you.theme.system' | 'you.theme.light' | 'you.theme.dark' }[] = [
+const THEMES: {
+  value: ThemePreference;
+  key: 'you.theme.system' | 'you.theme.light' | 'you.theme.dark';
+}[] = [
   { value: 'system', key: 'you.theme.system' },
   { value: 'light', key: 'you.theme.light' },
   { value: 'dark', key: 'you.theme.dark' },
 ];
+
+const REMINDER_HOURS = [6, 7, 8, 9, 12, 17, 18, 19, 20, 21];
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -34,22 +47,39 @@ export default function YouScreen() {
   const { c } = useTheme();
   const { t, locale } = useT();
   const insets = useSafeAreaInsets();
+  const router = useRouter();
   const s = useSettings();
 
   const [stats, setStats] = useState({ read: 0, chain: 0, longest: 0, memorising: 0 });
+  const [rukhsahLeft, setRukhsahLeft] = useState(2);
+  const [paused, setPaused] = useState(false);
+  const [rukhsahNote, setRukhsahNote] = useState<string | null>(null);
 
   useFocusEffect(
     useCallback(() => {
       (async () => {
-        const [read, chain, memorising] = await Promise.all([
+        const applied = await applyRukhsahIfNeeded();
+        const [read, chain, memorising, left, isPaused] = await Promise.all([
           getTotalAyatRead(),
           getChain(),
           countMemorising(),
+          rukhsahRemaining(),
+          isChainPaused(),
         ]);
         setStats({ read, chain: chain.length, longest: chain.longest, memorising });
+        setRukhsahLeft(left);
+        setPaused(isPaused);
+        if (applied?.applied) {
+          setRukhsahNote(t('today.rukhsah.applied', { count: applied.remaining }));
+        }
       })();
-    }, [])
+    }, [t])
   );
+
+  const setReminder = async (hour: number | null) => {
+    s.set('reminderHour', hour);
+    await setDailyReminder(hour);
+  };
 
   return (
     <ScrollView
@@ -63,13 +93,20 @@ export default function YouScreen() {
     >
       <Text variant="display">{t('you.title')}</Text>
 
-      {/* Progress — personal only. No comparison to anyone else, ever. */}
       <Card>
         <Row style={{ justifyContent: 'space-around' }}>
           <Stat value={stats.read} label={t('you.progress')} />
           <Stat value={stats.longest} label={t('you.longestChain')} />
           <Stat value={stats.memorising} label={t('review.mastery.memorised')} />
         </Row>
+        {rukhsahNote ? (
+          <>
+            <View style={{ height: space.md }} />
+            <Text variant="footnote" color="inkMuted" center>
+              {rukhsahNote}
+            </Text>
+          </>
+        ) : null}
       </Card>
 
       <Section title={t('you.appearance')}>
@@ -156,12 +193,94 @@ export default function YouScreen() {
         </View>
       </Section>
 
-      <Section title={t('you.privacy')}>
-        <View style={{ padding: space.lg }}>
+      <Section title={t('you.reminders')}>
+        <View style={{ padding: space.lg, gap: space.md }}>
           <Text variant="footnote" color="inkMuted">
-            {t('you.privacy.body')}
+            {t('you.reminders.body')}
           </Text>
+          <Row style={{ flexWrap: 'wrap', gap: space.sm }}>
+            <Pressable
+              accessibilityLabel={t('onboarding.reminder.none')}
+              accessibilityState={{ selected: s.reminderHour === null }}
+              onPress={() => setReminder(null)}
+              style={{
+                paddingHorizontal: space.md,
+                paddingVertical: space.sm,
+                borderRadius: radius.md,
+                backgroundColor: s.reminderHour === null ? c.accentSoft : c.surfaceAlt,
+                minHeight: 0,
+              }}
+            >
+              <Text
+                variant="footnote"
+                color={s.reminderHour === null ? 'accent' : 'inkMuted'}
+              >
+                {t('onboarding.reminder.none')}
+              </Text>
+            </Pressable>
+            {REMINDER_HOURS.map((h) => {
+              const on = s.reminderHour === h;
+              const label = `${String(h).padStart(2, '0')}:00`;
+              return (
+                <Pressable
+                  key={h}
+                  accessibilityLabel={label}
+                  accessibilityState={{ selected: on }}
+                  onPress={() => setReminder(h)}
+                  style={{
+                    paddingHorizontal: space.md,
+                    paddingVertical: space.sm,
+                    borderRadius: radius.md,
+                    backgroundColor: on ? c.accentSoft : c.surfaceAlt,
+                    minHeight: 0,
+                  }}
+                >
+                  <Text variant="footnote" color={on ? 'accent' : 'inkMuted'}>
+                    {label}
+                  </Text>
+                </Pressable>
+              );
+            })}
+          </Row>
         </View>
+      </Section>
+
+      <Section title={t('you.chain')}>
+        <View style={{ padding: space.lg, gap: space.md }}>
+          <Text variant="footnote" color="inkMuted">
+            {t('you.rukhsah.body', { count: rukhsahLeft })}
+          </Text>
+          <Pressable
+            accessibilityLabel={paused ? t('you.rukhsah.resume') : t('you.rukhsah.pause')}
+            onPress={async () => {
+              if (paused) {
+                await clearChainPause();
+                setPaused(false);
+              } else {
+                // Pause through the end of next week — never asks why.
+                const d = new Date();
+                d.setDate(d.getDate() + 7);
+                const pad = (n: number) => String(n).padStart(2, '0');
+                const until = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+                await pauseChain(until);
+                setPaused(true);
+              }
+            }}
+            style={{ minHeight: 0 }}
+          >
+            <Text variant="body" color="accent">
+              {paused ? t('you.rukhsah.resume') : t('you.rukhsah.pause')}
+            </Text>
+          </Pressable>
+        </View>
+      </Section>
+
+      <Section title={t('you.library')}>
+        <LinkRow label={t('you.downloads')} onPress={() => router.push('/downloads')} />
+        <Divider />
+        <LinkRow label={t('you.sources')} onPress={() => router.push('/sources')} />
+        <Divider />
+        <LinkRow label={t('you.privacy')} onPress={() => router.push('/privacy')} />
       </Section>
 
       <Section title={t('you.about')}>
@@ -228,5 +347,19 @@ function ToggleRow({
         trackColor={{ true: c.accent, false: c.rule }}
       />
     </Row>
+  );
+}
+
+function LinkRow({ label, onPress }: { label: string; onPress: () => void }) {
+  return (
+    <Pressable
+      accessibilityLabel={label}
+      onPress={onPress}
+      style={{ paddingHorizontal: space.lg, paddingVertical: space.lg }}
+    >
+      <Text variant="body" color="accent">
+        {label}
+      </Text>
+    </Pressable>
   );
 }
