@@ -6,10 +6,11 @@
  * has no penalty. It exists to make "what do I do now?" have one obvious answer.
  */
 import type { SQLiteDatabase } from 'expo-sqlite';
-import { getKV, setKV, getTodayActivity } from '../db/userDb';
+import { getKV, setKV, today } from '../db/userDb';
 import type { WirdSize } from '../store/settings';
 
 const CURSOR_KEY = 'wird.cursor'; // canonical ayah id the user is up to
+const doneKey = () => `wird.done.${today()}`;
 
 export type Wird = {
   /** Ayah ids in today's portion. */
@@ -18,8 +19,11 @@ export type Wird = {
   done: number;
   total: number;
   startAyahId: number;
+  /** Surah of the first ayah in the portion. */
   surah: number;
   fromAyah: number;
+  /** Surah of the last ayah (may differ when the portion crosses a boundary). */
+  endSurah: number;
   toAyah: number;
   complete: boolean;
 };
@@ -32,6 +36,22 @@ export async function getWirdCursor(): Promise<number> {
 
 export async function setWirdCursor(ayahId: number): Promise<void> {
   await setKV(CURSOR_KEY, String(Math.max(1, Math.min(6236, ayahId))));
+}
+
+async function getDoneIds(): Promise<Set<number>> {
+  const raw = await getKV(doneKey());
+  if (!raw) return new Set();
+  try {
+    const arr = JSON.parse(raw) as unknown;
+    if (!Array.isArray(arr)) return new Set();
+    return new Set(arr.filter((n): n is number => typeof n === 'number'));
+  } catch {
+    return new Set();
+  }
+}
+
+async function setDoneIds(ids: Set<number>): Promise<void> {
+  await setKV(doneKey(), JSON.stringify([...ids]));
 }
 
 /**
@@ -48,8 +68,9 @@ export async function getTodayWird(db: SQLiteDatabase, size: WirdSize): Promise<
     ...ids
   );
 
-  const activity = await getTodayActivity();
-  const done = Math.min(activity.ayat_read, ids.length);
+  const doneIds = await getDoneIds();
+  const done = ids.filter((id) => doneIds.has(id)).length;
+  const last = rows[rows.length - 1];
 
   return {
     ayahIds: ids,
@@ -58,9 +79,35 @@ export async function getTodayWird(db: SQLiteDatabase, size: WirdSize): Promise<
     startAyahId: start,
     surah: rows[0]?.surah ?? 1,
     fromAyah: rows[0]?.ayah ?? 1,
-    toAyah: rows[rows.length - 1]?.ayah ?? 1,
-    complete: done >= ids.length,
+    endSurah: last?.surah ?? rows[0]?.surah ?? 1,
+    toAyah: last?.ayah ?? 1,
+    complete: ids.length > 0 && done >= ids.length,
   };
+}
+
+/**
+ * Count an ayah toward today's wird if it belongs to the portion.
+ * The global cursor advances only when the whole portion is done — never from
+ * skimming outside it.
+ */
+export async function markWirdAyahRead(
+  db: SQLiteDatabase,
+  ayahId: number,
+  size: WirdSize
+): Promise<void> {
+  const w = await getTodayWird(db, size);
+  if (!w.ayahIds.includes(ayahId)) return;
+
+  const doneIds = await getDoneIds();
+  if (doneIds.has(ayahId)) return;
+  doneIds.add(ayahId);
+  await setDoneIds(doneIds);
+
+  // Must check membership of *this* portion — doneIds accumulates across
+  // portions completed earlier the same day.
+  if (w.ayahIds.every((id) => doneIds.has(id))) {
+    await completeWird(w);
+  }
 }
 
 /** Advance the cursor past the portion just completed. */

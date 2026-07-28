@@ -28,12 +28,23 @@ export type Unit = {
   title: string;
   subtitle: string;
   lessons: Lesson[];
+  /**
+   * Units beyond the first teach rules that stay hidden in the default reader
+   * until scholarly sign-off (DEFAULT_VISIBLE_RULES). Ship only unit 1 in v1.
+   */
+  shipInV1?: boolean;
 };
+
+/** Units exposed in the Learn tab for the App Store launch. */
+export function launchCurriculum(): Unit[] {
+  return CURRICULUM.filter((u) => u.shipInV1);
+}
 
 export const CURRICULUM: Unit[] = [
   {
     id: 'u1',
     number: 1,
+    shipInV1: true,
     title: 'The sounds you already make',
     subtitle: 'Start with the rules your mouth follows without being told.',
     lessons: [

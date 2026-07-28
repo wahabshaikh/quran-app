@@ -32,7 +32,7 @@ export async function ensureReminderPermission(): Promise<boolean> {
  * Schedule (or replace) a single daily local notification at `hour` local time.
  * Pass `null` to cancel.
  */
-export async function setDailyReminder(hour: number | null): Promise<void> {
+export async function setDailyReminder(hour: number | null, body?: string): Promise<void> {
   await Notifications.cancelScheduledNotificationAsync(REMINDER_ID).catch(() => {});
   const all = await Notifications.getAllScheduledNotificationsAsync();
   await Promise.all(
@@ -59,7 +59,7 @@ export async function setDailyReminder(hour: number | null): Promise<void> {
     content: {
       title: BRAND.name,
       // Neutral. Never "your streak is about to die".
-      body: 'A few quiet minutes with the Qur’an, when you are ready.',
+      body: body ?? 'A few quiet minutes with the Qur’an, when you are ready.',
       data: { kind: 'daily-reminder' },
       sound: false,
       ...(Platform.OS === 'android' ? { channelId: 'reminders' } : {}),

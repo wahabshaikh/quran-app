@@ -1,11 +1,10 @@
 /**
  * Ayah study — the "meaning" surface.
  *
- * One ayah, taken apart four ways: word by word, its grammar, its commentary,
- * and how its roots reach across the rest of the Qur'an. This is where the app
- * stops being a reader and starts being a teacher.
+ * Word by word and grammar for one ayah. Tafsir is deliberately not in v1
+ * (docs/ROADMAP.md — Explicitly NOT in v1).
  */
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -28,9 +27,8 @@ import {
 } from '../../src/db/queries';
 import type { AyahFull, TajweedSpan, Word } from '../../src/db/types';
 import { describePos, describeFeatures } from '../../src/features/grammar';
-import { getTafsirForSurah, isSurahCached } from '../../src/features/tafsir';
 
-type Tab = 'words' | 'grammar' | 'tafsir';
+type Tab = 'words' | 'grammar';
 
 export default function AyahStudyScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
@@ -40,8 +38,7 @@ export default function AyahStudyScreen() {
   const { t, locale } = useT();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { arabicSizeIndex, translationEdition, tafsirEdition, visibleTajweedRules } =
-    useSettings();
+  const { arabicSizeIndex, translationEdition, visibleTajweedRules } = useSettings();
 
   const [ayah, setAyah] = useState<AyahFull | null>(null);
   const [surahName, setSurahName] = useState('');
@@ -87,7 +84,6 @@ export default function AyahStudyScreen() {
   const TABS: { key: Tab; label: string }[] = [
     { key: 'words', label: t('study.words') },
     { key: 'grammar', label: t('study.grammar') },
-    { key: 'tafsir', label: t('study.tafsir') },
   ];
 
   return (
@@ -166,9 +162,6 @@ export default function AyahStudyScreen() {
           />
         )}
         {tab === 'grammar' && <GrammarTab words={words} />}
-        {tab === 'tafsir' && (
-          <TafsirTab slug={tafsirEdition} surah={ayah.surah} ayah={ayah.ayah} />
-        )}
       </ScrollView>
     </View>
   );
@@ -314,7 +307,7 @@ function WordDetail({ word }: { word: Word }) {
             }}
           >
             <Text variant="caption" color="inkMuted">
-              {describePos(word.pos)}
+              {describePos(word.pos, word.features ?? '')}
             </Text>
           </View>
         ) : null}
@@ -434,75 +427,6 @@ function GrammarTab({ words }: { words: Word[] }) {
           </View>
         </View>
       ))}
-    </Card>
-  );
-}
-
-// ---------------------------------------------------------------------------
-
-function TafsirTab({ slug, surah, ayah }: { slug: string; surah: number; ayah: number }) {
-  const { c } = useTheme();
-  const { t } = useT();
-  const [state, setState] = useState<
-    { status: 'loading' } | { status: 'ready'; text: string } | { status: 'error'; message: string }
-  >({ status: 'loading' });
-
-  const load = useCallback(async () => {
-    setState({ status: 'loading' });
-    try {
-      const map = await getTafsirForSurah(slug, surah);
-      const text = map.get(ayah);
-      setState(
-        text
-          ? { status: 'ready', text }
-          : { status: 'error', message: t('study.tafsir.missing') }
-      );
-    } catch (e) {
-      setState({ status: 'error', message: (e as Error).message });
-    }
-  }, [slug, surah, ayah, t]);
-
-  useEffect(() => {
-    load();
-  }, [load]);
-
-  if (state.status === 'loading') {
-    return (
-      <Card>
-        <Row style={{ gap: space.md }}>
-          <ActivityIndicator color={c.accent} />
-          <Text variant="footnote" color="inkMuted">
-            {isSurahCached(slug, surah) ? t('common.loading') : t('study.tafsir.fetching')}
-          </Text>
-        </Row>
-      </Card>
-    );
-  }
-
-  if (state.status === 'error') {
-    return (
-      <Card style={{ gap: space.md }}>
-        <Text variant="body">{state.message}</Text>
-        <Text variant="footnote" color="inkMuted">
-          {t('study.tafsir.offlineNote')}
-        </Text>
-        <Pressable accessibilityLabel={t('common.retry')} onPress={load}>
-          <Text variant="body" color="accent">
-            {t('common.retry')}
-          </Text>
-        </Pressable>
-      </Card>
-    );
-  }
-
-  return (
-    <Card style={{ gap: space.sm }}>
-      <Text variant="caption" color="gold">
-        {slug}
-      </Text>
-      <Text variant="body" style={{ lineHeight: 26 }}>
-        {state.text}
-      </Text>
     </Card>
   );
 }

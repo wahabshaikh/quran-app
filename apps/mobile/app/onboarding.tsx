@@ -181,7 +181,7 @@ export default function Onboarding() {
                     accessibilityState={{ selected: on }}
                     onPress={async () => {
                       s.set('reminderHour', h);
-                      await setDailyReminder(h);
+                      await setDailyReminder(h, t('reminders.body'));
                     }}
                     style={{
                       paddingHorizontal: space.lg,

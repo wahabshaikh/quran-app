@@ -1,7 +1,6 @@
 /**
  * Sources & licences — required attribution for every bundled and optional
- * data source. The NVIDIA tilawa base model is CC-BY-4.0; attribution is
- * mandatory once recitation ships.
+ * data source shipping in v1.
  */
 import React from 'react';
 import { Linking, ScrollView, View } from 'react-native';
@@ -52,12 +51,6 @@ const SOURCES: Source[] = [
     licence: 'Original computation',
   },
   {
-    title: 'Tafsir catalogue',
-    body: '122 tafsirs across 34 languages from spa5k/tafsir_api. Texts download on demand and cache on device.',
-    url: 'https://github.com/spa5k/tafsir_api',
-    licence: 'Per-edition upstream',
-  },
-  {
     title: 'Recitation audio',
     body: 'EveryAyah.com — streamed and optionally downloaded per surah. Nothing is bundled.',
     url: 'https://everyayah.com',
@@ -68,12 +61,6 @@ const SOURCES: Source[] = [
     body: 'Amiri Quran by Khaled Hosny / The Amiri Project (interim). Preferred face is KFGQPC Uthmanic Script HAFS from King Fahd Complex (free for commercial use with attribution) once the official file is obtained.',
     url: 'https://github.com/aliftype/amiri',
     licence: 'OFL (Amiri) · KFGQPC free redistribution with attribution',
-  },
-  {
-    title: 'On-device recitation model (v2)',
-    body: 'tilawa / yazinsai — identifies which verse was recited. The NVIDIA NeMo base model is CC-BY-4.0; attribution is required when this feature ships. It does not grade tajweed.',
-    url: 'https://github.com/yazinsai/tilawa',
-    licence: 'MIT SDK · CC-BY-4.0 model weights',
   },
 ];
 

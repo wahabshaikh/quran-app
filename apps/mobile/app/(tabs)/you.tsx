@@ -78,7 +78,7 @@ export default function YouScreen() {
 
   const setReminder = async (hour: number | null) => {
     s.set('reminderHour', hour);
-    await setDailyReminder(hour);
+    await setDailyReminder(hour, t('reminders.body'));
   };
 
   return (

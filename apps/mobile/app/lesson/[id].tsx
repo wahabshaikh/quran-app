@@ -22,7 +22,7 @@ export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const db = useSQLiteContext();
   const { c, scheme } = useTheme();
-  const { t } = useT();
+  const { t, locale } = useT();
   const router = useRouter();
   const insets = useSafeAreaInsets();
   const arabicSizeIndex = useSettings((s) => s.arabicSizeIndex);
@@ -35,11 +35,11 @@ export default function LessonScreen() {
   const [correctCount, setCorrectCount] = useState(0);
 
   useEffect(() => {
-    if (!found?.lesson.rule) return;
-    buildQuestions(db, found.lesson.rule).then(setQuestions);
-  }, [db, found]);
+    if (!found?.lesson.rule || !found.unit.shipInV1) return;
+    buildQuestions(db, found.lesson.rule, locale).then(setQuestions);
+  }, [db, found, locale]);
 
-  if (!found) {
+  if (!found || !found.unit.shipInV1) {
     return (
       <View style={{ flex: 1, backgroundColor: c.bg, paddingTop: insets.top + space.xl, padding: space.lg }}>
         <Text variant="headline">{t('error.generic.title')}</Text>

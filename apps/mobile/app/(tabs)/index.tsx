@@ -27,6 +27,7 @@ export default function TodayScreen() {
   const [chain, setChain] = useState<ChainState | null>(null);
   const [due, setDue] = useState(0);
   const [surahName, setSurahName] = useState('');
+  const [endSurahName, setEndSurahName] = useState('');
 
   // Refresh on focus rather than mount: the user comes back here after reading,
   // and stale progress on the home screen is the fastest way to feel broken.
@@ -43,8 +44,13 @@ export default function TodayScreen() {
         setWird(w);
         setChain(ch);
         setDue(d);
-        const s = await getSurah(db, w.surah, locale);
-        if (alive) setSurahName(s?.name ?? '');
+        const names = await Promise.all([
+          getSurah(db, w.surah, locale),
+          w.endSurah !== w.surah ? getSurah(db, w.endSurah, locale) : Promise.resolve(null),
+        ]);
+        if (!alive) return;
+        setSurahName(names[0]?.name ?? '');
+        setEndSurahName(names[1]?.name ?? names[0]?.name ?? '');
       })();
       return () => {
         alive = false;
@@ -81,8 +87,14 @@ export default function TodayScreen() {
         </Text>
         <View style={{ height: space.sm }} />
         <Text variant="headline">
-          {surahName}
-          {wird ? ` ${wird.fromAyah}–${wird.toAyah}` : ''}
+          {wird && wird.endSurah !== wird.surah
+            ? t('today.wird.rangeCross', {
+                fromSurah: surahName,
+                fromAyah: wird.fromAyah,
+                toSurah: endSurahName,
+                toAyah: wird.toAyah,
+              })
+            : `${surahName}${wird ? ` ${wird.fromAyah}–${wird.toAyah}` : ''}`}
         </Text>
         <View style={{ height: space.md }} />
         <ProgressBar
@@ -97,7 +109,10 @@ export default function TodayScreen() {
             : t('today.wird.progress', { done: wird?.done ?? 0, total: wird?.total ?? 0 })}
         </Text>
         <View style={{ height: space.lg }} />
-        <Button label={t('common.continue')} onPress={openWird} />
+        <Button
+          label={wird?.complete ? t('today.wird.open') : t('common.continue')}
+          onPress={openWird}
+        />
       </Card>
 
       <Card onPress={() => router.push('/review')} accessibilityLabel={t('today.review.label')}>

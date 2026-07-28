@@ -7,7 +7,7 @@ import { Card, Divider, Pressable, Row, Text } from '../../src/components/ui';
 import { useTheme } from '../../src/theme/ThemeProvider';
 import { TAJWEED_COLORS, radius, space } from '../../src/theme/tokens';
 import { useT } from '../../src/hooks/useT';
-import { CURRICULUM } from '../../src/features/curriculum';
+import { launchCurriculum } from '../../src/features/curriculum';
 import { getCompletedLessons } from '../../src/features/lessonProgress';
 
 export default function LearnScreen() {
@@ -41,7 +41,7 @@ export default function LearnScreen() {
         </Text>
       </View>
 
-      {CURRICULUM.map((unit) => {
+      {launchCurriculum().map((unit) => {
         const completed = unit.lessons.filter((l) => done.has(l.id)).length;
         return (
           <View key={unit.id} style={{ gap: space.md }}>

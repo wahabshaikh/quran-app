@@ -1,6 +1,6 @@
 /**
  * Privacy policy — honest and short: no account, no analytics, no telemetry.
- * Audio and tafsir downloads are the only network calls, and they are optional.
+ * Audio and translation downloads are the only network calls, and they are optional.
  */
 import React from 'react';
 import { ScrollView, View } from 'react-native';

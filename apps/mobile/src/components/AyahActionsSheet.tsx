@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ScrollView, View } from 'react-native';
 import { useSQLiteContext } from 'expo-sqlite';
-import * as Linking from 'expo-linking';
 import { useRouter } from 'expo-router';
 
 import { Sheet } from './Sheet';
@@ -9,16 +8,16 @@ import { Divider, Pressable, Row, Text } from './ui';
 import { useTheme } from '../theme/ThemeProvider';
 import { radius, space } from '../theme/tokens';
 import { useT } from '../hooks/useT';
-import { BRAND } from '../brand/brand';
 import { getWords, countRoot } from '../db/queries';
 import type { AyahFull, Word } from '../db/types';
 import { addToMemorisation } from '../features/srs';
 import { arabicFontStyle } from '../theme/fonts';
 import { useAyahImageShare } from '../features/shareAyah';
+import { describePos } from '../features/grammar';
 
 /**
- * Long-press an ayah to get at everything you can do with it: inspect each
- * word's grammar, memorise it, share it as an image, or open it in the Studio.
+ * Long-press an ayah: inspect words, memorise, share as an image, or open
+ * the study screen. Studio video export is a separate web app (v1.2) — not linked here.
  */
 export function AyahActionsSheet({
   ayah,
@@ -58,10 +57,6 @@ export function AyahActionsSheet({
     }).catch(() => {});
   };
 
-  const openStudio = () => {
-    Linking.openURL(`${BRAND.studioUrl}?s=${ayah.surah}&a=${ayah.ayah}`).catch(() => {});
-  };
-
   const memorise = async () => {
     await addToMemorisation(ayah.id);
     setAdded(true);
@@ -97,7 +92,7 @@ export function AyahActionsSheet({
                   paddingVertical: space.sm,
                   borderRadius: radius.sm,
                   backgroundColor: on ? c.accentSoft : c.surfaceAlt,
-                  minHeight: 0,
+                  minHeight: 44,
                   alignItems: 'center',
                 }}
               >
@@ -166,7 +161,9 @@ export function AyahActionsSheet({
                 <Text variant="caption" color="inkMuted">
                   {t('word.pos')}
                 </Text>
-                <Text variant="body">{selected.pos}</Text>
+                <Text variant="body">
+                  {describePos(selected.pos, selected.features ?? '')}
+                </Text>
               </Row>
             ) : null}
             {!selected.root && !selected.lemma && !selected.pos && !selected.gloss ? (
@@ -192,7 +189,6 @@ export function AyahActionsSheet({
           disabled={added}
         />
         <Action label={t('reader.share')} onPress={share} />
-        <Action label={t('reader.makeVideo')} onPress={openStudio} />
       </ScrollView>
     </Sheet>
   );

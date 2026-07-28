@@ -7,6 +7,42 @@ Format: `## [version] — YYYY-MM-DD`, then Added / Changed / Fixed / Known issu
 
 ---
 
+## [0.3.1] — 2026-07-28 — MVP scope cut + habit/download fixes
+
+Trimmed half-baked and post-v1 surfaces from the shipping UI, and fixed launch bugs in
+wird progress, downloads, and review copy. `tsc` clean; web export bundles.
+
+### Removed from v1 UI
+
+- **Tafsir** — study tab and Downloads section (roadmap: not in v1). Module kept for later.
+- **Make a video** — ayah sheet no longer opens the unfinished Studio URL.
+- **Learn units 2–3** — only Unit 1 ships; later units teach rules still gated behind
+  scholarly review / default colour set.
+- **Sources entries** for tafsir catalogue and tilawa v2 model (not shipping).
+
+### Fixed
+
+- **Wird progress** counted any ayat scrolled today and advanced the cursor on skim;
+  now tracks unique portion ayahs and advances the cursor only when the portion is done.
+- **Daily ayat_read** no longer increments repeatedly for the same ayah.
+- **Cross-surah wird label** no longer shows nonsense ranges like `280–5`.
+- **Downloads translations** filtered with locale language name (`English`), not `'en'`
+  (which returned an empty list).
+- **Reciters hint** no longer promises full-surah downloads from the reader.
+- **Review** finished/empty copy and deck-size footer no longer misuse wird/due strings.
+- **Lesson quizzes** receive the UI locale; non-v1 lessons refuse to open.
+- **Bismillah** renders through `<AyahText>`; ayah a11y mentions long-press.
+- Reminder notification body is localisable via `reminders.body`.
+
+### Known issues (still block a real App Store submit)
+
+- Scholarly review of Unit 1 + tajweed/grammar copy (`docs/REVIEW-PACKET.md`).
+- Morphology GPL decision; Yusuf Ali placeholder translation permission.
+- Public HTTPS privacy policy URL; device VoiceOver / Dynamic Type pass.
+- Physical-device QA (Expo Go on App Store is behind SDK 57 — use simulator / `eas go`).
+
+---
+
 ## [0.3.0] — 2026-07-27 — App Store MVP readiness
 
 Closes the Priority-0 gaps that an agent can finish before submission. Human gates

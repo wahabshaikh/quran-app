@@ -18,9 +18,8 @@ import { useSettings } from '../../src/store/settings';
 import { getSurah, getSurahAyat, getTajweedFor } from '../../src/db/queries';
 import type { AyahFull, SurahWithName, TajweedSpan } from '../../src/db/types';
 import { recordAyahRead } from '../../src/db/userDb';
-import { setWirdCursor } from '../../src/features/wird';
+import { markWirdAyahRead } from '../../src/features/wird';
 import { useRecitation } from '../../src/features/useRecitation';
-import { arabicFontStyle } from '../../src/theme/fonts';
 
 export default function ReaderScreen() {
   const { id, ayah: ayahParam } = useLocalSearchParams<{ id: string; ayah?: string }>();
@@ -41,6 +40,7 @@ export default function ReaderScreen() {
     visibleTajweedRules,
     translationEdition,
     reciterId,
+    wirdSize,
   } = useSettings();
 
   const [surah, setSurah] = useState<SurahWithName | null>(null);
@@ -87,16 +87,21 @@ export default function ReaderScreen() {
   );
 
   /**
-   * Mark ayat read as they scroll past. This is what feeds the wird and the
-   * chain, so it must reflect genuine reading — we only count an ayah once the
-   * user has actually scrolled it into view.
+   * Mark ayat read as they scroll past. Feeds the chain and today's wird.
+   * The wird cursor only advances when the whole daily portion is finished —
+   * skimming elsewhere must not jump tomorrow's start.
+   *
+   * FlashList keeps the first callback identity; read latest db/wirdSize via ref.
    */
+  const trackRef = useRef({ db, wirdSize });
+  trackRef.current = { db, wirdSize };
   const onViewableItemsChanged = useRef(
     ({ viewableItems }: { viewableItems: { item?: AyahFull }[] }) => {
+      const { db: d, wirdSize: size } = trackRef.current;
       for (const v of viewableItems) {
         if (v.item) {
           recordAyahRead(v.item.id).catch(() => {});
-          setWirdCursor(v.item.id + 1).catch(() => {});
+          markWirdAyahRead(d, v.item.id, size).catch(() => {});
         }
       }
     }
@@ -173,32 +178,23 @@ export default function ReaderScreen() {
         ListHeaderComponent={
           showBismillah ? (
             <View style={{ paddingVertical: space.xl, paddingHorizontal: space.lg }}>
-              <Text
-                allowFontScaling={false}
-                center
-                style={{
-                  ...arabicFontStyle,
-                  fontSize: 26,
-                  lineHeight: 52,
-                  color: c.gold,
-                  writingDirection: 'rtl',
-                }}
-              >
-                بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
-              </Text>
+              <AyahText
+                text="بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ"
+                sizeIndex={arabicSizeIndex}
+              />
             </View>
           ) : null
         }
         renderItem={({ item }) => (
           <Pressable
-            accessibilityLabel={`${t('word.title')} ${item.surah}:${item.ayah}`}
+            accessibilityLabel={`${t('audio.play')} ${item.surah}:${item.ayah}. ${t('reader.longPressHint')}`}
             haptic={false}
             onPress={() => recitation.toggle(item.ayah)}
             onLongPress={() => setActiveAyah(item)}
             style={{
               paddingHorizontal: space.lg,
               paddingVertical: space.lg,
-              minHeight: 0,
+              minHeight: 44,
               backgroundColor:
                 recitation.current === item.ayah ? c.accentSoft : 'transparent',
             }}
