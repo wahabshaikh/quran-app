@@ -1,8 +1,9 @@
 /**
- * Downloads — translations, reciters, tafsirs.
+ * Downloads — translations and reciters.
  *
  * Content DB is read-only; downloaded translations live in the user DB.
- * Reciter audio and tafsir text use the filesystem caches in features/*.
+ * Reciter audio uses the filesystem cache in features/audio.ts.
+ * Tafsir is not offered in v1 (docs/ROADMAP.md).
  */
 import React, { useCallback, useEffect, useState } from 'react';
 import { ActivityIndicator, ScrollView, View } from 'react-native';
@@ -15,6 +16,7 @@ import { useTheme } from '../src/theme/ThemeProvider';
 import { radius, space } from '../src/theme/tokens';
 import { useT } from '../src/hooks/useT';
 import { useSettings } from '../src/store/settings';
+import { LOCALES, type LocaleCode } from '../src/i18n';
 import { listAllEditions, getSurah } from '../src/db/queries';
 import type { Edition } from '../src/db/types';
 import {
@@ -30,18 +32,10 @@ import {
   removeSurahAudio,
   type Reciter,
 } from '../src/features/audio';
-import {
-  cachedSurahCount,
-  listTafsirLanguages,
-  listTafsirs,
-  removeTafsir,
-  type TafsirEdition,
-} from '../src/features/tafsir';
 
-type Section = 'translations' | 'reciters' | 'tafsirs';
+type Section = 'translations' | 'reciters';
 
 export default function DownloadsScreen() {
-  const db = useSQLiteContext();
   const { c } = useTheme();
   const { t, locale } = useT();
   const router = useRouter();
@@ -52,7 +46,6 @@ export default function DownloadsScreen() {
   const tabs: { key: Section; label: string }[] = [
     { key: 'translations', label: t('downloads.translations') },
     { key: 'reciters', label: t('downloads.reciters') },
-    { key: 'tafsirs', label: t('downloads.tafsirs') },
   ];
 
   return (
@@ -111,6 +104,7 @@ export default function DownloadsScreen() {
           <TranslationsSection
             active={s.translationEdition}
             onSelect={(id) => s.set('translationEdition', id)}
+            locale={locale}
           />
         )}
         {section === 'reciters' && (
@@ -118,12 +112,6 @@ export default function DownloadsScreen() {
             active={s.reciterId}
             onSelect={(id) => s.set('reciterId', id)}
             locale={locale}
-          />
-        )}
-        {section === 'tafsirs' && (
-          <TafsirsSection
-            active={s.tafsirEdition}
-            onSelect={(id) => s.set('tafsirEdition', id)}
           />
         )}
       </ScrollView>
@@ -134,9 +122,11 @@ export default function DownloadsScreen() {
 function TranslationsSection({
   active,
   onSelect,
+  locale,
 }: {
   active: string;
   onSelect: (id: string) => void;
+  locale: LocaleCode;
 }) {
   const db = useSQLiteContext();
   const { c } = useTheme();
@@ -147,12 +137,12 @@ function TranslationsSection({
 
   const refresh = useCallback(async () => {
     const [list, ids] = await Promise.all([
-      listAllEditions(db, 'en'),
+      listAllEditions(db, LOCALES[locale].label),
       listInstalledTranslations(),
     ]);
     setEditions(list);
     setInstalled(new Set(ids));
-  }, [db]);
+  }, [db, locale]);
 
   useFocusEffect(
     useCallback(() => {
@@ -355,111 +345,6 @@ function RecitersSection({
                     </Pressable>
                   )}
                 </Row>
-              </View>
-            </View>
-          );
-        })}
-      </Card>
-    </View>
-  );
-}
-
-function TafsirsSection({
-  active,
-  onSelect,
-}: {
-  active: string;
-  onSelect: (id: string) => void;
-}) {
-  const db = useSQLiteContext();
-  const { t } = useT();
-  const [langs, setLangs] = useState<string[]>([]);
-  const [lang, setLang] = useState('english');
-  const [list, setList] = useState<TafsirEdition[]>([]);
-
-  useEffect(() => {
-    listTafsirLanguages(db).then((l) => {
-      setLangs(l);
-      if (l.includes('english')) setLang('english');
-      else if (l[0]) setLang(l[0]);
-    });
-  }, [db]);
-
-  useEffect(() => {
-    listTafsirs(db, lang).then(setList);
-  }, [db, lang]);
-
-  return (
-    <View style={{ gap: space.md }}>
-      <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-        <Row style={{ gap: space.sm }}>
-          {langs.slice(0, 20).map((l) => {
-            const on = l === lang;
-            return (
-              <Pressable
-                key={l}
-                accessibilityLabel={l}
-                accessibilityState={{ selected: on }}
-                onPress={() => setLang(l)}
-                style={{
-                  paddingHorizontal: space.md,
-                  paddingVertical: space.sm,
-                  borderRadius: radius.md,
-                  backgroundColor: on ? undefined : undefined,
-                  minHeight: 0,
-                }}
-              >
-                <Text variant="footnote" color={on ? 'accent' : 'inkMuted'}>
-                  {l}
-                </Text>
-              </Pressable>
-            );
-          })}
-        </Row>
-      </ScrollView>
-      <Card style={{ padding: 0, overflow: 'hidden' }}>
-        {list.map((tf, i) => {
-          const on = active === tf.slug;
-          const cached = cachedSurahCount(tf.slug);
-          return (
-            <View key={tf.slug}>
-              {i > 0 && <Divider />}
-              <View style={{ padding: space.lg, gap: space.sm }}>
-                <Pressable
-                  accessibilityLabel={tf.name}
-                  accessibilityState={{ selected: on }}
-                  onPress={() => onSelect(tf.slug)}
-                  style={{ minHeight: 0 }}
-                >
-                  <Row style={{ justifyContent: 'space-between' }}>
-                    <View style={{ flex: 1 }}>
-                      <Text variant="body">{tf.name}</Text>
-                      <Text variant="caption" color="inkMuted">
-                        {tf.author ?? tf.slug}
-                        {cached > 0 ? ` · ${t('tafsir.cached', { count: cached })}` : ''}
-                      </Text>
-                    </View>
-                    {on && (
-                      <Text variant="body" color="accent">
-                        ✓
-                      </Text>
-                    )}
-                  </Row>
-                </Pressable>
-                {cached > 0 && (
-                  <Pressable
-                    accessibilityLabel={t('downloads.remove')}
-                    onPress={() => {
-                      removeTafsir(tf.slug);
-                      setList((x) => [...x]);
-                    }}
-                    style={{ minHeight: 0 }}
-                  >
-                    <Text variant="footnote" color="danger">
-                      {t('downloads.remove')}
-                    </Text>
-                  </Pressable>
-                )}
               </View>
             </View>
           );

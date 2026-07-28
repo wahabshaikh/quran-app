@@ -77,16 +77,16 @@ export default function ReviewScreen() {
         </Text>
         <Card>
           <Text variant="headline">
-            {finished ? t('today.wird.complete') : t('review.empty.title')}
+            {finished ? t('review.finished.title') : t('review.empty.title')}
           </Text>
           <View style={{ height: space.sm }} />
           <Text variant="body" color="inkMuted">
-            {finished ? t('today.wird.completeBody') : t('review.empty.body')}
+            {finished ? t('review.finished.body') : t('review.empty.body')}
           </Text>
         </Card>
         {memorising > 0 && (
           <Text variant="footnote" color="inkFaint">
-            {t('review.due', { count: memorising })}
+            {t('review.deckSize', { count: memorising })}
           </Text>
         )}
       </ScrollView>

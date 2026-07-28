@@ -114,6 +114,25 @@ export async function setKV(key: string, value: string): Promise<void> {
 export async function recordAyahRead(ayahId: number): Promise<void> {
   const db = await getUserDb();
   const now = new Date().toISOString();
+  const day = today();
+
+  // Unique ayat read today — scrolling past the same ayah must not inflate the
+  // chain counter or wird-adjacent totals.
+  const seenKey = `read.${day}`;
+  const raw = await getKV(seenKey);
+  let seen: number[] = [];
+  try {
+    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+    if (Array.isArray(parsed)) seen = parsed.filter((n): n is number => typeof n === 'number');
+  } catch {
+    seen = [];
+  }
+  const firstToday = !seen.includes(ayahId);
+  if (firstToday) {
+    seen.push(ayahId);
+    await setKV(seenKey, JSON.stringify(seen));
+  }
+
   await db.runAsync(
     `INSERT INTO ayah_progress (ayah_id, mastery, read_count, updated_at)
      VALUES (?, 1, 1, ?)
@@ -124,11 +143,13 @@ export async function recordAyahRead(ayahId: number): Promise<void> {
     ayahId,
     now
   );
-  await db.runAsync(
-    `INSERT INTO daily_activity (day, ayat_read) VALUES (?, 1)
-     ON CONFLICT(day) DO UPDATE SET ayat_read = ayat_read + 1`,
-    today()
-  );
+  if (firstToday) {
+    await db.runAsync(
+      `INSERT INTO daily_activity (day, ayat_read) VALUES (?, 1)
+       ON CONFLICT(day) DO UPDATE SET ayat_read = ayat_read + 1`,
+      day
+    );
+  }
 }
 
 export type ChainState = {
