@@ -1,25 +1,22 @@
 /**
  * Qur'anic Arabic typeface.
  *
- * The mushaf must look like the mushaf people know, which means the KFGQPC
- * Uthmanic Script HAFS face. That file is licensed and is NOT in this repo —
- * see docs/ROADMAP.md P0 #15 and docs/DATA.md §Fonts.
+ * Preferred face: KFGQPC Uthmanic Script HAFS (free for commercial redistribution
+ * with attribution — see docs/DATA.md §Fonts). The official zip was unreachable
+ * from the build sandbox, so we ship Amiri Quran (OFL) as an interim mushaf-
+ * capable face that includes U+06DD (ayah end marker).
  *
- * Until it is dropped in, `ARABIC_FONT` is undefined and React Native falls back
- * to the platform Arabic face, which renders correctly but is not the mushaf
- * shape. The app is fully usable either way; nothing crashes on a missing font.
- *
- * TO ENABLE:
- *   1. Put UthmanicHafs.ttf in apps/mobile/assets/fonts/
- *   2. Uncomment the require + useFonts entry below
- *   3. Set ARABIC_FONT = 'UthmanicHafs'
+ * To switch to KFGQPC when you have the file:
+ *   1. Drop UthmanicHafs.ttf into apps/mobile/assets/fonts/
+ *   2. Point FONT_MAP + ARABIC_FONT at 'UthmanicHafs'
+ *   3. Attribute King Fahd Complex in the Sources screen
  */
 
-export const ARABIC_FONT: string | undefined = undefined;
+export const ARABIC_FONT: string | undefined = 'AmiriQuran';
 
-/** Font map for `useFonts`. Empty until the licensed file is present. */
+/** Font map for `useFonts`. */
 export const FONT_MAP: Record<string, number> = {
-  // UthmanicHafs: require('../../assets/fonts/UthmanicHafs.ttf'),
+  AmiriQuran: require('../../assets/fonts/AmiriQuran.ttf'),
 };
 
 /**

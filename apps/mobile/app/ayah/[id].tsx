@@ -238,8 +238,13 @@ function WordsTab({
               >
                 {w.text}
               </Text>
+              {w.gloss ? (
+                <Text variant="caption" color="inkMuted" style={{ marginTop: -2, maxWidth: 96 }} center>
+                  {w.gloss}
+                </Text>
+              ) : null}
               {w.root ? (
-                <Text variant="caption" color="inkFaint" style={{ marginTop: -4 }}>
+                <Text variant="caption" color="inkFaint" style={{ marginTop: 0, fontSize: 11 }}>
                   {w.root}
                 </Text>
               ) : null}
@@ -314,6 +319,12 @@ function WordDetail({ word }: { word: Word }) {
           </View>
         ) : null}
       </Row>
+
+      {word.gloss ? (
+        <Text variant="callout" color="inkMuted">
+          {word.gloss}
+        </Text>
+      ) : null}
 
       {word.root ? (
         <Row style={{ justifyContent: 'space-between' }}>

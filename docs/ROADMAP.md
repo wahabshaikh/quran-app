@@ -31,11 +31,11 @@ a daily habit around it.* No AI, no account, no server.
 | 12 | **You**: settings, theme, language, Arabic size, reminders, about, donate link | ✅ |
 | 13 | Onboarding under 45 s, no account | ✅ |
 | 14 | Share an ayah as an image, watermarked, from the reader | ✅ |
-| 15 | Mushaf font (KFGQPC Uthmanic HAFS) bundled | ⬜ *licence + asset drop* |
-| 16 | Recitation audio: stream + download per surah | ⬜ |
-| 17 | Legal: privacy policy, licences/attribution screen, App Store metadata | ⬜ |
-| 18 | Accessibility audit at largest Dynamic Type, VoiceOver pass, reduced motion | ⬜ |
-| 19 | **Scholarly review of all tajweed/grammar content** — hard gate, cannot ship without | ⬜ |
+| 15 | Mushaf font (KFGQPC Uthmanic HAFS) bundled | 🟡 *Amiri Quran interim; KFG file pending* |
+| 16 | Recitation audio: stream + download per surah | ✅ |
+| 17 | Legal: privacy policy, licences/attribution screen, App Store metadata | 🟡 *in-app + docs; public URL pending* |
+| 18 | Accessibility audit at largest Dynamic Type, VoiceOver pass, reduced motion | 🟡 *labels + reduce-motion helper; device pass pending* |
+| 19 | **Scholarly review of all tajweed/grammar content** — hard gate, cannot ship without | 🟡 *packet ready; awaiting reviewer* |
 | 20 | Device QA: iOS 16+/Android 10+, small phones, tablets | ⬜ |
 
 ### P1 — ship if ready, cut without regret
@@ -57,7 +57,7 @@ Each is a v2+ line item with its own risk.
 
 The first update, aimed at depth for people already using it daily.
 
-- ⬜ **Word-by-word gloss** from QUL, as a downloadable language pack
+- ✅ **Word-by-word gloss** (NoorBayan MIT, bundled in `words.gloss`)
 - ⬜ **Audio timestamps** → karaoke-style word highlighting during recitation
 - ⬜ Word-by-word audio
 - ⬜ Reciter library (download per reciter)

@@ -24,6 +24,25 @@ See §D3 for the recipe. Use it.
 
 ---
 
+
+## Status — 2026-07-27 App Store MVP pass
+
+Agent-completable P0/P1 work for this pass is done. Remaining hard gates are human:
+
+| Gate | Status |
+|---|---|
+| P0-1 Scholarly review | Packet ready at `docs/REVIEW-PACKET.md` — **awaiting sign-off** |
+| P0-2 WBW gloss | **Done** (NoorBayan MIT, 77429/77429) |
+| P0-3 Licence audit | Font + gloss resolved; **morphology GPL + translation permission still human** |
+| P0-4 Mushaf font | KFG licence OK; **Amiri Quran interim** until official zip obtainable |
+| P0-5 App identity assets | **Done** |
+| P0-6 Legal / store metadata | In-app + `docs/PRIVACY.md` + `docs/APP_STORE.md`; **need public HTTPS URL** |
+| P0-7 Accessibility | Labels + reduce-motion helper done; **device VoiceOver / Dynamic Type pass still needed** |
+| P0-8 Device QA | **Not run on real hardware** |
+| P1 Downloads / Reminders / Rukhsah / Share image | **Done** |
+
+---
+
 ## Priority 0 — blocks App Store submission
 
 ### P0-1 · Scholarly review of all religious content — HARD GATE

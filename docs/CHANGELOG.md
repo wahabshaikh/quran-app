@@ -7,6 +7,52 @@ Format: `## [version] — YYYY-MM-DD`, then Added / Changed / Fixed / Known issu
 
 ---
 
+## [0.3.0] — 2026-07-27 — App Store MVP readiness
+
+Closes the Priority-0 gaps that an agent can finish before submission. Human gates
+remain: scholarly sign-off (`docs/REVIEW-PACKET.md`), morphology GPL decision, and a
+permissioned modern translation.
+
+### Added
+
+- **Word-by-word English gloss** — 77,429 glosses from NoorBayan/Quranic (MIT) in
+  `words.gloss`. Shown under each word on the study screen and in the ayah sheet.
+  Build asserts ≥70k coverage.
+- **Scholarly review packet** — `docs/REVIEW-PACKET.md` exports every curriculum body,
+  tajweed description, grammar gloss, and `review`-confidence rule for a human reviewer.
+- **Brand identity assets** — illuminated chain-link / ayah-marker icon on deep ink
+  (1024 icon, splash, adaptive layers, favicon).
+- **Arabic typeface** — Amiri Quran (OFL) bundled as an interim mushaf-capable face;
+  KFGQPC licence confirmed free for commercial use with attribution (file still to swap in).
+- **Privacy policy** — `docs/PRIVACY.md` + in-app `app/privacy.tsx`.
+- **Sources & licences** — `app/sources.tsx`, linked from You.
+- **App Store metadata** — `docs/APP_STORE.md` (description, keywords, privacy nutrition
+  labels, screenshot brief, review notes).
+- **Downloads screen** — translations (user DB), reciters, tafsirs.
+- **Daily reminders** — local notification at a chosen hour; onboarding + You UI.
+- **Rukhsah** — 2/month auto-applied to a missed day; optional chain pause (never asks why).
+- **Share ayah as image** — parchment card via `react-native-view-shot` + `expo-sharing`.
+- **Tajweed labels** — colourblind / learning abbreviations above coloured spans when
+  the setting is on.
+- **Reduce-motion helper** — `useReduceMotion` / `motionMs` for celebration fades.
+
+### Changed
+
+- You tab links Downloads, Sources, Privacy; exposes reminders and rukhsah.
+- Reader passes `tajweedLabels` into `AyahText`.
+- `quran.db` rebuild includes gloss column (19.4 MB).
+
+### Known issues / human gates before submit
+
+- Scholarly review of `docs/REVIEW-PACKET.md` — hard gate.
+- Morphology corpus may be GPL — decide: replace with NoorBayan, open-source, or confirm licence.
+- Swap Amiri → KFGQPC Uthmanic HAFS when the official zip is obtainable.
+- Host privacy policy at a public HTTPS URL (`sanad.app` is not yet owned).
+- Device QA on real iOS 16+ / Android 10+ hardware.
+- Permissioned default translation (Khattab / Abdel Haleem).
+
+---
+
 ## [0.2.0] — 2026-07-27 — meaning, tafsir and reciters
 
 The meaning module, which the previous versions did not have at all. Prompted by a fair

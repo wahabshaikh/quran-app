@@ -35,7 +35,20 @@
       "favicon": "./assets/favicon.png",
       "bundler": "metro"
     },
-    "plugins": ["expo-router", "expo-localization", "expo-sqlite", "expo-font"],
+    "plugins": [
+      "expo-router",
+      "expo-localization",
+      "expo-sqlite",
+      "expo-font",
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/icon.png",
+          "color": "#0E6E5C",
+          "sounds": []
+        }
+      ]
+    ],
     "extra": {
       "router": {
         "origin": false
